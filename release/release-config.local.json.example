@@ -1,0 +1,11 @@
+{
+  "operatorName": "YOUR LEGAL NAME OR BUSINESS",
+  "supportEmail": "YOUR-SUPPORT-EMAIL@example.com",
+  "publicSiteUrl": "https://YOUR-DOMAIN.example",
+  "productionApiUrl": "https://YOUR-API-DOMAIN.example/api",
+  "android": {
+    "packageId": "com.florivow.app",
+    "versionCode": 1,
+    "versionName": "1.0.0"
+  }
+}

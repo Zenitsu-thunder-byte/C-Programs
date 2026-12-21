@@ -1,0 +1,1040 @@
+/* Phase 28 — single-screen touch bush garden */
+html.garden-one-screen-active,
+body.garden-one-screen-active {
+  height: 100%;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+body.garden-one-screen-active .app-shell-lumora {
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+body.garden-one-screen-active .lumora-workspace {
+  height: 100dvh;
+  overflow: hidden !important;
+  padding-bottom: 0 !important;
+}
+body.garden-one-screen-active .lumora-workspace > .relative {
+  height: 100%;
+}
+body.garden-one-screen-active .data-safety-banner,
+body.garden-one-screen-active .dashboard-scroll-progress {
+  display: none !important;
+}
+
+.garden-one-screen-page {
+  width: 100%;
+  height: 100dvh;
+  max-width: none !important;
+  overflow: hidden;
+  padding: 12px;
+}
+.garden-window {
+  display: grid;
+  width: 100%;
+  height: calc(100dvh - 24px);
+  min-height: 0;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(82,60,30,.22);
+  border-radius: 28px;
+  background: #6f4b24;
+  box-shadow: 0 24px 70px rgba(40,29,15,.22);
+}
+.garden-window-hud {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 10px 14px;
+  color: #fff8df;
+  background: linear-gradient(180deg,#795326,#5f3e1a);
+  box-shadow: inset 0 -1px 0 rgba(255,241,201,.12);
+}
+.garden-window-brand {
+  display: flex;
+  min-width: 185px;
+  align-items: center;
+  gap: 10px;
+}
+.garden-window-brand > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255,246,216,.18);
+  border-radius: 15px;
+  color: #e5f490;
+  background: rgba(255,255,255,.08);
+}
+.garden-window-brand small,
+.garden-window-level small {
+  display: block;
+  color: rgba(255,245,215,.58);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.garden-window-brand b {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 600;
+}
+.garden-window-resources {
+  display: flex;
+  min-width: 0;
+  justify-content: center;
+  gap: 8px;
+}
+.garden-window-resources > span {
+  display: grid;
+  min-width: 84px;
+  grid-template-columns: 20px auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255,245,215,.13);
+  border-radius: 14px;
+  background: rgba(255,255,255,.07);
+}
+.garden-window-resources svg {
+  grid-row: 1 / span 2;
+  color: #dff087;
+}
+.garden-window-resources b {
+  font-size: 14px;
+  line-height: 1;
+}
+.garden-window-resources small {
+  margin-top: 2px;
+  color: rgba(255,245,215,.52);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.garden-window-level {
+  display: grid;
+  grid-template-columns: auto 110px auto;
+  align-items: center;
+  gap: 8px;
+}
+.garden-window-level > span {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(180deg,#83bd4e,#4f8c34);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.2);
+  font-size: 12px;
+  font-weight: 900;
+}
+.garden-window-level b {
+  display: block;
+  overflow: hidden;
+  color: #fff7dc;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.garden-window-level i {
+  display: block;
+  height: 7px;
+  overflow: hidden;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.12);
+}
+.garden-window-level em {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#9dd453,#e3f18c);
+}
+
+.garden-window-body {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 68px minmax(0,1fr) 190px;
+  gap: 10px;
+  padding: 10px;
+  background: linear-gradient(180deg,#8e6735,#765329);
+}
+.garden-window-rail {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.garden-window-rail button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 58px;
+  padding: 8px 5px;
+  border: 1px solid rgba(255,239,196,.12);
+  border-radius: 17px;
+  color: #fff6dc;
+  background: linear-gradient(180deg,#93642c,#75491c);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
+}
+.garden-window-rail button:hover { transform: translateY(-1px); }
+.garden-window-rail button > span {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border-radius: 10px;
+  color: #e7f39d;
+  background: rgba(255,255,255,.09);
+}
+.garden-window-rail small {
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.bush-garden-scene {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 3px solid rgba(255,246,215,.42);
+  border-radius: 25px;
+  background: linear-gradient(180deg,#b9d8d2 0 20%,#8db276 20% 37%,#5f8d50 37% 100%);
+  box-shadow: inset 0 0 0 1px rgba(44,78,42,.18),0 12px 28px rgba(50,36,18,.16);
+  isolation: isolate;
+}
+.bush-garden-scene::before {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(circle at 12% 38%,rgba(255,244,174,.2),transparent 18%),
+    radial-gradient(circle at 86% 55%,rgba(235,255,195,.14),transparent 20%),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size: auto,auto,38px 38px,38px 38px;
+  content: '';
+}
+.bush-scene-sun {
+  position: absolute;
+  top: 18px;
+  right: 6%;
+  width: 62px;
+  height: 62px;
+  z-index: -1;
+  border-radius: 50%;
+  background: #fff0a0;
+  box-shadow: 0 0 0 12px rgba(255,238,151,.15),0 0 38px rgba(255,234,133,.46);
+}
+.bush-scene-cloud {
+  position: absolute;
+  z-index: -1;
+  width: 76px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.5);
+}
+.bush-scene-cloud::before,.bush-scene-cloud::after {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  background: inherit;
+  content: '';
+}
+.bush-scene-cloud::before { left: 14px; width: 30px; height: 30px; }
+.bush-scene-cloud::after { right: 12px; width: 36px; height: 36px; }
+.bush-scene-cloud.cloud-a { top: 36px; left: 8%; }
+.bush-scene-cloud.cloud-b { top: 60px; left: 38%; transform: scale(.72); }
+.bush-scene-house {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 96px;
+  height: 78px;
+  z-index: -1;
+  transform: translateX(-50%);
+}
+.bush-scene-house::before {
+  position: absolute;
+  right: 8px;
+  bottom: 0;
+  left: 8px;
+  height: 54px;
+  border: 3px solid #c69e65;
+  border-radius: 13px 13px 7px 7px;
+  background: #f5e7c8;
+  content: '';
+}
+.bush-scene-house::after {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  left: 4px;
+  height: 34px;
+  background: #855337;
+  clip-path: polygon(50% 0,100% 100%,0 100%);
+  content: '';
+}
+.bush-scene-house i:nth-child(1) { position:absolute; left:38px; bottom:0; width:22px; height:36px; border-radius:8px 8px 0 0; background:#855337; }
+.bush-scene-house i:nth-child(2),.bush-scene-house i:nth-child(3) { position:absolute; top:39px; width:15px; height:17px; z-index:1; border-radius:6px; background:#9dd1df; }
+.bush-scene-house i:nth-child(2) { left:18px; } .bush-scene-house i:nth-child(3) { right:18px; }
+.bush-scene-fence {
+  position: absolute;
+  top: 98px;
+  right: 0;
+  left: 0;
+  display: flex;
+  z-index: -2;
+  justify-content: space-around;
+  opacity: .44;
+}
+.bush-scene-fence::after {
+  position: absolute;
+  top: 15px;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: #735334;
+  content: '';
+}
+.bush-scene-fence i { width: 7px; height: 38px; border-radius: 5px 5px 1px 1px; background: #795a39; }
+.bush-scene-path {
+  position: absolute;
+  left: 47%;
+  bottom: -58px;
+  width: 92px;
+  height: 300px;
+  z-index: -2;
+  border-radius: 48%;
+  background: linear-gradient(180deg,#cdbc86,#a88c5f);
+  opacity: .62;
+  transform: rotate(3deg);
+}
+.bush-scene-pond {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  width: 112px;
+  height: 42px;
+  z-index: -1;
+  overflow: hidden;
+  border: 4px solid rgba(74,92,57,.36);
+  border-radius: 50%;
+  background: linear-gradient(180deg,#a6d9d0,#559e95);
+}
+.bush-scene-pond i { position:absolute; width:18px; height:7px; border-radius:50%; background:#7da95a; }
+.bush-scene-pond i:nth-child(1){left:15%;top:25%}.bush-scene-pond i:nth-child(2){left:50%;top:55%}.bush-scene-pond i:nth-child(3){right:8%;top:20%}
+
+.bush-plot-grid {
+  position: absolute;
+  inset: 116px 12px 12px;
+  display: grid;
+  min-height: 0;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-rows: repeat(2,minmax(0,1fr));
+  gap: 9px;
+}
+.bush-plot {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.52);
+  border-radius: 20px;
+  background: linear-gradient(180deg,rgba(250,253,239,.84),rgba(230,241,214,.9));
+  box-shadow: 0 9px 18px rgba(42,65,35,.16);
+  transition: transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.bush-plot:hover { transform: translateY(-2px); box-shadow: 0 13px 22px rgba(42,65,35,.22); }
+.bush-plot.is-ready { border-color: #dbef7a; box-shadow: 0 0 0 2px rgba(218,240,119,.24),0 13px 22px rgba(42,65,35,.22); }
+.bush-plot.is-locked { border-style: dashed; background: rgba(226,231,216,.82); filter: saturate(.5); }
+.bush-plot-number {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 12;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 9px;
+  color: #fff;
+  background: rgba(26,70,43,.82);
+  font-size: 8px;
+  font-weight: 900;
+}
+.bush-soil {
+  position: absolute;
+  right: -8%;
+  bottom: -28px;
+  left: -8%;
+  height: 70px;
+  z-index: 0;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg,#9b7046,#68482f);
+  box-shadow: inset 0 8px 0 rgba(207,162,101,.22);
+}
+.bush-soil i { position:absolute; width:5px; height:4px; border-radius:50%; background:rgba(239,201,136,.6); }
+.bush-soil i:nth-child(1){left:22%;top:24%}.bush-soil i:nth-child(2){left:62%;top:16%}.bush-soil i:nth-child(3){right:15%;top:38%}
+
+.bush-empty-touch,.bush-locked-touch {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  align-content: center;
+  padding: 22px 8px 42px;
+  text-align: center;
+}
+.bush-empty-canopy {
+  position: relative;
+  display: block;
+  width: 88px;
+  height: 55px;
+  margin-bottom: 2px;
+}
+.bush-empty-canopy i {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(180deg,#81bd5c,#4f9147);
+  box-shadow: inset 0 4px 8px rgba(255,255,255,.14),0 5px 9px rgba(38,70,36,.12);
+}
+.bush-empty-canopy i:nth-child(1){left:6px;bottom:0;width:40px;height:37px}.bush-empty-canopy i:nth-child(2){left:27px;bottom:10px;width:41px;height:42px}.bush-empty-canopy i:nth-child(3){right:4px;bottom:1px;width:38px;height:36px}.bush-empty-canopy i:nth-child(4){left:20px;bottom:0;width:48px;height:31px}.bush-empty-canopy i:nth-child(5){left:38px;bottom:0;width:42px;height:29px}
+.bush-empty-plus {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  z-index: 4;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 2px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  color: #285d36;
+  background: #eff7cf;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 6px 13px rgba(39,68,34,.18);
+}
+.bush-empty-touch b,.bush-locked-touch b { color:#25412c; font-family:Georgia,'Times New Roman',serif; font-size:14px; font-weight:600; }
+.bush-empty-touch small,.bush-locked-touch small { margin-top:2px; color:#708075; font-size:8px; }
+.bush-locked-touch > span { display:grid; width:45px; height:45px; margin-bottom:8px; place-items:center; border-radius:15px; color:#737c73; background:rgba(255,255,255,.62); }
+
+.bush-plant-touch {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: calc(100% - 48px);
+  min-height: 0;
+  padding: 22px 8px 0;
+}
+.bush-canopy {
+  position: absolute;
+  top: 27px;
+  left: 50%;
+  width: 112px;
+  height: 72px;
+  transform: translateX(-50%) scale(var(--bush-growth-scale,.7));
+  transform-origin: center bottom;
+}
+.bush-canopy i {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(180deg,#79bc55,#3f8441);
+  box-shadow: inset 0 5px 9px rgba(255,255,255,.15),0 5px 10px rgba(34,68,34,.14);
+}
+.bush-canopy.is-ready i { background: linear-gradient(180deg,#72b84e,#347a3a); }
+.bush-canopy.is-sprout i { opacity: .78; }
+.bush-canopy .leaf-one{left:4px;bottom:4px;width:50px;height:45px}.bush-canopy .leaf-two{left:28px;bottom:22px;width:50px;height:48px}.bush-canopy .leaf-three{right:2px;bottom:5px;width:48px;height:44px}.bush-canopy .leaf-four{left:16px;bottom:0;width:54px;height:38px}.bush-canopy .leaf-five{right:15px;bottom:0;width:54px;height:37px}.bush-canopy .leaf-six{left:42px;bottom:4px;width:46px;height:42px}
+.bush-species-picture {
+  position: absolute;
+  top: 39px;
+  left: 50%;
+  z-index: 5;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,.72);
+  border-radius: 15px;
+  background: rgba(255,251,236,.88);
+  transform: translateX(-50%);
+  box-shadow: 0 7px 14px rgba(40,64,34,.18);
+}
+.bush-species-picture > div { width:46px !important; height:46px !important; border-radius:13px !important; }
+.bush-stage-label {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  z-index: 6;
+  max-width: 72px;
+  overflow: hidden;
+  padding: 4px 6px;
+  border-radius: 999px;
+  color: #32623c;
+  background: rgba(239,247,220,.94);
+  font-size: 6px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bush-fruit-layer {
+  position: absolute;
+  top: 25px;
+  right: 15%;
+  left: 15%;
+  height: 84px;
+  z-index: 9;
+  pointer-events: none;
+}
+.bush-fruit-button {
+  position: absolute;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  pointer-events: auto;
+  border: 2px solid rgba(255,255,255,.82);
+  border-radius: 50%;
+  background: #fff8db;
+  box-shadow: 0 6px 12px rgba(35,64,32,.24);
+  cursor: pointer;
+}
+.bush-fruit-button span { font-size: 17px; filter: drop-shadow(0 3px 4px rgba(31,53,27,.14)); }
+.bush-plot-info {
+  position: absolute;
+  right: 7px;
+  bottom: 26px;
+  left: 7px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.bush-plot-info > div { min-width:0; }
+.bush-plot-info b { display:block; overflow:hidden; color:#23402c; font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
+.bush-plot-info small { display:block; margin-top:1px; color:#6f7d72; font-size:6px; font-weight:800; text-transform:uppercase; }
+.bush-water-button,.bush-collect-button {
+  display: inline-flex;
+  min-height: 29px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  color: #fff;
+  background: #194d2e;
+  font-size: 8px;
+  font-weight: 900;
+}
+.bush-water-button { background: linear-gradient(180deg,#2c7597,#1d5d7c); }
+.bush-collect-button { color:#214426; background:linear-gradient(180deg,#e8f48e,#cfe66d); }
+.bush-water-button:disabled { color:#88928b; background:#e7ebe5; }
+.bush-growth-track {
+  position: absolute;
+  right: 7px;
+  bottom: 16px;
+  left: 7px;
+  z-index: 8;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(31,74,43,.12);
+}
+.bush-growth-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#4d9951,#cde867); }
+.bush-pickup-burst {
+  position: absolute;
+  z-index: 20;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+.bush-pickup-burst b { padding:4px 7px; border-radius:999px; color:#1d4226; background:#eff8aa; box-shadow:0 6px 12px rgba(31,61,30,.2); font-size:9px; }
+.bush-pickup-burst small { margin-top:2px; color:#fff; text-shadow:0 2px 4px rgba(0,0,0,.35); font-size:7px; font-weight:900; }
+
+.garden-window-panel {
+  display: grid;
+  min-height: 0;
+  align-content: center;
+  gap: 9px;
+}
+.garden-panel-card {
+  padding: 13px;
+  border: 1px solid rgba(116,83,40,.14);
+  border-radius: 20px;
+  background: linear-gradient(180deg,#fff8e5,#f2e6c8);
+  box-shadow: 0 8px 18px rgba(63,43,20,.12);
+}
+.garden-panel-card > small { color:#8b744f; font-size:8px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
+.garden-panel-card > b { display:block; margin-top:5px; color:#3c2f1d; font-family:Georgia,'Times New Roman',serif; font-size:16px; font-weight:600; }
+.garden-panel-card > .garden-status-progress,
+.garden-panel-card > .garden-unlock-progress { height:7px; overflow:hidden; margin-top:9px; border-radius:999px; background:#ddd1b4; }
+.garden-panel-card > .garden-status-progress span,
+.garden-panel-card > .garden-unlock-progress span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#82bd4b,#ddef82); }
+.garden-panel-card p { margin:7px 0 0; color:#746750; font-size:9px; line-height:1.45; }
+.garden-panel-card.is-tip p { margin-top:5px; }
+.garden-panel-card.is-tip p b { color:#4e7a3f; }
+.garden-panel-card.is-unlock { background:linear-gradient(180deg,#f1f8cf,#e5efb6); }
+
+.garden-window-footer {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px;
+  padding: 9px 12px;
+  background: linear-gradient(180deg,#5f3f1c,#4f3215);
+  box-shadow: inset 0 1px 0 rgba(255,245,215,.1);
+}
+.garden-window-footer button {
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid rgba(255,243,205,.15);
+  border-radius: 15px;
+  color: #4a3419;
+  background: linear-gradient(180deg,#fff6da,#ead9b0);
+}
+.garden-window-footer button:disabled { opacity:.46; cursor:not-allowed; }
+.garden-window-footer button > svg { flex:0 0 auto; color:#347343; }
+.garden-window-footer button span { min-width:0; text-align:left; }
+.garden-window-footer button b { display:block; font-size:10px; }
+.garden-window-footer button small { display:block; overflow:hidden; margin-top:1px; color:#7b6c54; font-size:7px; text-overflow:ellipsis; white-space:nowrap; }
+
+@media (max-width: 1220px) {
+  .garden-window-body { grid-template-columns: 58px minmax(0,1fr); }
+  .garden-window-panel { display: none; }
+  .garden-window-resources > span { min-width:72px; }
+}
+@media (max-width: 900px) {
+  body.garden-one-screen-active .lumora-workspace { padding-bottom:0 !important; }
+  .garden-one-screen-page { height:calc(100dvh - 5.55rem); padding:8px; }
+  .garden-window { height:calc(100dvh - 5.55rem - 16px); border-radius:22px; }
+  .garden-window-hud { grid-template-columns:1fr auto; min-height:58px; padding:7px 9px; }
+  .garden-window-brand { min-width:0; }
+  .garden-window-brand > span { width:35px; height:35px; }
+  .garden-window-brand b { font-size:15px; }
+  .garden-window-resources { grid-column:1 / -1; display:grid; grid-template-columns:repeat(4,1fr); width:100%; gap:5px; }
+  .garden-window-resources > span { min-width:0; padding:5px 6px; }
+  .garden-window-level { grid-row:1; grid-column:2; grid-template-columns:auto 75px; }
+  .garden-window-level > small { display:none; }
+  .garden-window-body { grid-template-columns:1fr; padding:7px; }
+  .garden-window-rail { display:none; }
+  .bush-plot-grid { inset:100px 8px 8px; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+  .bush-plot { border-radius:15px; }
+  .bush-canopy { width:88px; height:60px; }
+  .bush-species-picture { width:39px; height:39px; }
+  .bush-species-picture > div { width:39px !important; height:39px !important; }
+  .bush-plot-info b { font-size:8px; }
+  .bush-water-button,.bush-collect-button { padding:5px 6px; font-size:7px; }
+  .garden-window-footer { min-height:54px; padding:6px 8px; }
+  .garden-window-footer button { min-height:40px; }
+}
+@media (max-width: 640px) {
+  .garden-window-resources > span:nth-child(4) { display:none; }
+  .garden-window-resources { grid-template-columns:repeat(3,1fr); }
+  .garden-window-level { display:none; }
+  .garden-window-hud { grid-template-columns:1fr; }
+  .bush-scene-house,.bush-scene-cloud.cloud-b,.bush-scene-pond { display:none; }
+  .bush-plot-grid { inset:68px 6px 6px; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr)); gap:5px; }
+  .bush-canopy { top:19px; width:76px; height:50px; }
+  .bush-species-picture { top:28px; width:35px; height:35px; }
+  .bush-species-picture > div { width:35px !important; height:35px !important; }
+  .bush-stage-label { top:5px; right:5px; font-size:5px; }
+  .bush-fruit-layer { top:16px; height:58px; }
+  .bush-fruit-button { width:24px; height:24px; }
+  .bush-fruit-button span { font-size:13px; }
+  .bush-plot-info { bottom:23px; }
+  .bush-plot-info small { display:none; }
+  .bush-soil { height:56px; }
+  .garden-window-footer { grid-template-columns:repeat(4,1fr); gap:4px; }
+  .garden-window-footer button { display:grid; justify-items:center; gap:2px; padding:4px; }
+  .garden-window-footer button span { text-align:center; }
+  .garden-window-footer button small { display:none; }
+  .garden-window-footer button b { font-size:7px; }
+}
+@media (max-height: 760px) and (min-width: 641px) {
+  .garden-window-hud { min-height:58px; }
+  .garden-window-footer { padding-block:6px; }
+  .garden-window-footer button { min-height:40px; }
+  .bush-plot-grid { inset:92px 10px 10px; }
+  .bush-scene-house { transform:translateX(-50%) scale(.78); transform-origin:top center; }
+  .bush-scene-fence { top:76px; }
+  .bush-canopy { top:21px; width:96px; height:61px; }
+  .bush-species-picture { top:31px; width:40px; height:40px; }
+  .bush-species-picture > div { width:40px !important; height:40px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bush-plot,.garden-window-rail button { transition:none !important; }
+  .bush-plot:hover,.garden-window-rail button:hover { transform:none; }
+}
+
+/* Phase 34 — organic continuous meadow plots (redesign step 1) */
+.bush-garden-scene {
+  background:
+    linear-gradient(180deg, #bfe1dc 0 19%, #a3c58d 19% 31%, #75a65f 31% 100%);
+}
+.bush-garden-scene::before {
+  z-index: -3;
+  background:
+    radial-gradient(ellipse at 10% 73%, rgba(48, 104, 52, .22) 0 7%, transparent 7.5%),
+    radial-gradient(ellipse at 90% 69%, rgba(44, 94, 48, .2) 0 8%, transparent 8.5%),
+    radial-gradient(circle at 7% 48%, rgba(255, 238, 150, .7) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 17% 58%, rgba(255, 255, 255, .7) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 76% 49%, rgba(252, 218, 147, .72) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 88% 84%, rgba(238, 230, 255, .7) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 34% 88%, rgba(255, 244, 165, .68) 0 2px, transparent 2.5px),
+    linear-gradient(180deg, transparent 0 28%, rgba(255, 255, 255, .045) 28% 29%, transparent 29%);
+  background-size: auto;
+}
+.bush-garden-scene::after {
+  position: absolute;
+  inset: 30% 0 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(102deg, transparent 0 31px, rgba(224, 246, 185, .08) 32px 34px, transparent 35px 62px),
+    radial-gradient(ellipse at 50% 118%, rgba(47, 83, 39, .22), transparent 55%);
+  content: '';
+}
+
+.bush-plot-grid {
+  inset: 108px 22px 8px;
+  gap: 7px 16px;
+}
+.bush-plot {
+  overflow: visible;
+  border: 0;
+  border-radius: 44% 54% 42% 50% / 35% 38% 30% 34%;
+  background: transparent;
+  box-shadow: none;
+  isolation: isolate;
+  transition: transform .2s ease, filter .2s ease;
+}
+.bush-plot::before {
+  position: absolute;
+  inset: 10px 5px 4px;
+  z-index: -2;
+  border: 1px solid rgba(234, 248, 199, .22);
+  border-radius: 47% 53% 42% 58% / 36% 43% 31% 39%;
+  background:
+    radial-gradient(circle at 18% 28%, rgba(239, 247, 196, .34) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 80% 33%, rgba(239, 247, 196, .26) 0 2px, transparent 2.5px),
+    linear-gradient(180deg, #669d50 0%, #4f873f 62%, #427638 100%);
+  box-shadow:
+    inset 0 6px 0 rgba(191, 224, 137, .15),
+    inset 0 -8px 13px rgba(39, 91, 42, .18),
+    0 9px 12px rgba(39, 72, 32, .16);
+  content: '';
+}
+.bush-plot::after {
+  position: absolute;
+  inset: 23px 15px 13px;
+  z-index: -1;
+  border-radius: 45% 55% 48% 52% / 41% 39% 48% 44%;
+  background: linear-gradient(180deg, rgba(220, 239, 182, .46), rgba(128, 170, 91, .14));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
+  content: '';
+}
+.bush-plot:hover {
+  transform: translateY(-3px);
+  box-shadow: none;
+  filter: brightness(1.035);
+}
+.bush-plot.is-ready {
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 0 9px rgba(223, 244, 105, .45));
+}
+.bush-plot.is-ready::before {
+  box-shadow:
+    inset 0 6px 0 rgba(211, 239, 147, .2),
+    inset 0 -8px 13px rgba(39, 91, 42, .18),
+    0 0 0 2px rgba(226, 243, 130, .36),
+    0 10px 15px rgba(39, 72, 32, .17);
+}
+.bush-plot.is-locked {
+  border: 0;
+  background: transparent;
+  filter: saturate(.55) brightness(.88);
+}
+.bush-plot.is-locked::before {
+  border-color: rgba(229, 236, 207, .2);
+  background:
+    repeating-linear-gradient(112deg, transparent 0 13px, rgba(255, 255, 255, .035) 14px 15px, transparent 16px 30px),
+    linear-gradient(180deg, #7e9870, #637b5c);
+  box-shadow: inset 0 6px 0 rgba(224, 234, 203, .1), 0 8px 12px rgba(45, 62, 40, .12);
+}
+.bush-plot.is-locked::after {
+  background:
+    linear-gradient(90deg, transparent 0 8%, rgba(75, 75, 61, .18) 8% 10%, transparent 10% 31%, rgba(75, 75, 61, .18) 31% 33%, transparent 33% 54%, rgba(75, 75, 61, .18) 54% 56%, transparent 56% 77%, rgba(75, 75, 61, .18) 77% 79%, transparent 79%),
+    linear-gradient(180deg, transparent 0 68%, rgba(108, 92, 62, .34) 68% 73%, transparent 73%),
+    linear-gradient(180deg, rgba(213, 224, 195, .28), rgba(109, 126, 96, .14));
+}
+
+.bush-plot-number {
+  top: 8px;
+  left: 13px;
+  width: 34px;
+  height: 24px;
+  overflow: visible;
+  border: 1px solid rgba(255, 232, 180, .22);
+  border-radius: 8px 8px 6px 6px;
+  color: #fff7df;
+  background: linear-gradient(180deg, #8b5e32, #68401f);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15), 0 4px 6px rgba(49, 44, 27, .18);
+  font-size: 8px;
+}
+.bush-plot-number::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 5px;
+  height: 12px;
+  border-radius: 0 0 3px 3px;
+  background: #6b4728;
+  transform: translateX(-50%);
+  content: '';
+}
+
+.bush-soil {
+  right: 12%;
+  bottom: 13px;
+  left: 12%;
+  height: 48px;
+  border: 2px solid rgba(91, 61, 34, .2);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(235, 195, 126, .7) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 64% 22%, rgba(235, 195, 126, .54) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 82% 54%, rgba(235, 195, 126, .48) 0 2px, transparent 2.5px),
+    linear-gradient(180deg, #a7794e, #714b32);
+  box-shadow: inset 0 7px 0 rgba(215, 172, 109, .22), 0 5px 0 rgba(49, 101, 47, .18);
+}
+.bush-soil i { display: none; }
+
+.bush-empty-touch,
+.bush-locked-touch {
+  padding: 28px 8px 52px;
+}
+.bush-empty-canopy {
+  width: 92px;
+  height: 58px;
+  margin-bottom: 5px;
+  filter: drop-shadow(0 7px 7px rgba(37, 78, 35, .13));
+}
+.bush-empty-plus {
+  top: 43%;
+  width: 36px;
+  height: 36px;
+  border-color: rgba(255, 255, 255, .82);
+  background: linear-gradient(180deg, #fbffe1, #e5f3ae);
+}
+.bush-empty-touch b,
+.bush-empty-touch small {
+  position: relative;
+  z-index: 6;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.bush-empty-touch b {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 11px;
+  border: 1px solid rgba(94, 75, 43, .12);
+  border-radius: 999px;
+  color: #294c30;
+  background: rgba(255, 250, 224, .92);
+  box-shadow: 0 5px 10px rgba(48, 74, 39, .12);
+  font-size: 12px;
+}
+.bush-empty-touch small {
+  margin-top: 3px;
+  color: rgba(245, 255, 230, .86);
+  text-shadow: 0 2px 4px rgba(37, 70, 32, .3);
+  font-size: 7px;
+}
+.bush-plot:hover .bush-empty-touch b,
+.bush-plot:hover .bush-empty-touch small,
+.bush-empty-touch:focus-visible b,
+.bush-empty-touch:focus-visible small {
+  opacity: 1;
+  transform: translateY(0);
+}
+.bush-empty-touch:focus-visible,
+.bush-locked-touch:focus-visible,
+.bush-plant-touch:focus-visible {
+  outline: 3px solid rgba(250, 255, 197, .9);
+  outline-offset: -4px;
+  border-radius: 45% 55% 48% 52% / 41% 39% 48% 44%;
+}
+
+.bush-locked-touch > span {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 5px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 50% 50% 44% 56%;
+  color: #59655b;
+  background: rgba(246, 246, 226, .72);
+  box-shadow: 0 6px 10px rgba(49, 63, 45, .12);
+}
+.bush-locked-touch b {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #465147;
+  background: rgba(236, 238, 218, .74);
+  font-size: 11px;
+}
+.bush-locked-touch small {
+  margin-top: 3px;
+  color: rgba(239, 245, 225, .78);
+  text-shadow: 0 2px 3px rgba(44, 57, 42, .28);
+  font-size: 7px;
+}
+
+.bush-plant-touch {
+  height: calc(100% - 45px);
+  padding-top: 22px;
+}
+.bush-canopy {
+  top: 24px;
+  filter: drop-shadow(0 8px 8px rgba(31, 70, 30, .15));
+}
+.bush-species-picture {
+  top: 37px;
+  border-radius: 50%;
+}
+.bush-species-picture > div {
+  border-radius: 50% !important;
+}
+.bush-stage-label {
+  top: 11px;
+  right: 13px;
+}
+.bush-fruit-layer {
+  top: 21px;
+  right: 18%;
+  left: 18%;
+}
+.bush-plot-info {
+  right: 13px;
+  bottom: 28px;
+  left: 13px;
+  min-height: 35px;
+  padding: 4px 5px 4px 9px;
+  border: 1px solid rgba(97, 76, 41, .11);
+  border-radius: 13px;
+  background: rgba(255, 249, 223, .9);
+  box-shadow: 0 6px 10px rgba(43, 72, 35, .13);
+}
+.bush-growth-track {
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  height: 4px;
+  background: rgba(39, 77, 42, .18);
+}
+
+@media (hover: none) {
+  .bush-empty-touch b,
+  .bush-empty-touch small {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .bush-plot-grid { inset: 96px 10px 4px; gap: 1px 5px; }
+  .bush-plot::before { inset: 6px 1px 1px; }
+  .bush-plot::after { inset: 16px 7px 8px; }
+  .bush-plot-number { left: 8px; width: 29px; height: 21px; }
+  .bush-soil { right: 8%; bottom: 9px; left: 8%; height: 42px; }
+  .bush-empty-touch,.bush-locked-touch { padding-bottom: 43px; }
+  .bush-empty-touch b { font-size: 9px; padding-inline: 7px; }
+  .bush-plot-info { right: 7px; bottom: 22px; left: 7px; padding-left: 6px; }
+  .bush-growth-track { right: 13px; bottom: 15px; left: 13px; }
+}
+
+@media (max-width: 640px) {
+  .bush-plot-grid { inset: 64px 5px 3px; gap: 0 3px; }
+  .bush-plot::before { inset: 4px 0 0; }
+  .bush-plot::after { inset: 10px 4px 5px; }
+  .bush-plot-number { top: 4px; left: 5px; width: 26px; height: 18px; border-radius: 6px; font-size: 6px; }
+  .bush-plot-number::after { height: 8px; }
+  .bush-soil { right: 9%; bottom: 5px; left: 9%; height: 34px; border-width: 1px; }
+  .bush-empty-touch,.bush-locked-touch { padding: 16px 4px 32px; }
+  .bush-empty-canopy { width: 70px; height: 45px; transform: scale(.82); }
+  .bush-empty-touch b { min-height: 19px; padding: 2px 6px; font-size: 8px; }
+  .bush-empty-touch small { display: none; }
+  .bush-locked-touch > span { width: 31px; height: 31px; margin-bottom: 2px; }
+  .bush-locked-touch b { padding: 3px 6px; font-size: 8px; }
+  .bush-locked-touch small { font-size: 6px; }
+  .bush-plant-touch { height: calc(100% - 34px); padding-top: 12px; }
+  .bush-plot-info { right: 4px; bottom: 15px; left: 4px; min-height: 26px; padding: 2px 3px 2px 5px; border-radius: 9px; }
+  .bush-plot-info b { font-size: 7px; }
+  .bush-water-button,.bush-collect-button { min-height: 21px; padding: 3px 4px; border-radius: 7px; font-size: 6px; }
+  .bush-growth-track { right: 9px; bottom: 9px; left: 9px; height: 3px; }
+}
+
+@media (max-height: 760px) and (min-width: 641px) {
+  .bush-plot-grid { inset: 86px 10px 3px; }
+  .bush-plot::before { inset: 4px 1px 1px; }
+  .bush-soil { bottom: 7px; height: 40px; }
+  .bush-plot-info { bottom: 20px; }
+  .bush-growth-track { bottom: 14px; }
+}
+
+/* Phase 68 contextual Garden switcher */
+.garden-window-body { position: relative; }
+.garden-window-section-tabs {
+  position: absolute;
+  z-index: 24;
+  top: 18px;
+  left: 50%;
+  display: flex;
+  width: min(430px, calc(100% - 190px));
+  justify-content: center;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.garden-window-section-tabs > * { pointer-events: auto; }
+
+@media (max-width: 1220px) {
+  .garden-window-section-tabs { width: min(420px, calc(100% - 110px)); }
+}
+@media (max-width: 900px) {
+  .garden-window-section-tabs {
+    top: 12px;
+    width: min(390px, calc(100% - 24px));
+  }
+}
+@media (max-width: 520px) {
+  .garden-window-section-tabs { top: 8px; width: calc(100% - 16px); }
+  .garden-window-section-tabs .workspace-section-tab { gap: 4px; padding-inline: 5px; }
+  .garden-window-section-tabs .workspace-section-tab > span { display: none; }
+}

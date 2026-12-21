@@ -1,0 +1,500 @@
+/* =========================================================
+   PHASE 39 — CONTEXTUAL GARDEN ACTIONS
+   Inventory stays in the side rail. Selecting a patch opens
+   one compact Plant / Water / Collect menu beside that patch.
+   A chosen seed is equipped and follows the pointer until it
+   is placed in any empty unlocked patch.
+   ========================================================= */
+.garden-window-rail {
+  align-content: start;
+  padding-top: 12px;
+}
+.garden-window-rail button[data-tool="seeds"] > span {
+  color: #3f8751;
+  background: linear-gradient(180deg, #eef9e7, #d9eed1);
+}
+.garden-window-rail button[data-tool="seed-bank"] > span {
+  color: #7654a3;
+  background: linear-gradient(180deg, #f5efff, #e8dcfb);
+}
+.garden-window-rail button[data-tool="basket"] > span {
+  color: #a46d29;
+  background: linear-gradient(180deg, #fff7df, #f3e3b5);
+}
+
+.bush-plot.is-selected {
+  z-index: 35;
+  filter: brightness(1.055) drop-shadow(0 8px 11px rgba(35, 76, 41, .2));
+}
+.bush-plot.is-selected::before {
+  border-color: rgba(239, 250, 179, .72);
+  box-shadow:
+    inset 0 6px 0 rgba(211, 239, 147, .2),
+    inset 0 -8px 13px rgba(39, 91, 42, .18),
+    0 0 0 3px rgba(236, 247, 154, .54),
+    0 12px 16px rgba(32, 73, 35, .2);
+}
+.bush-plot.is-seed-target::before {
+  animation: garden-seed-target-pulse 1.25s ease-in-out infinite;
+  cursor: crosshair;
+}
+.bush-plot.is-seed-target .bush-empty-touch {
+  cursor: copy;
+}
+@keyframes garden-seed-target-pulse {
+  0%, 100% { box-shadow: inset 0 6px 0 rgba(211,239,147,.18), inset 0 -8px 13px rgba(39,91,42,.18), 0 0 0 1px rgba(245,251,187,.28), 0 9px 12px rgba(39,72,32,.16); }
+  50% { box-shadow: inset 0 6px 0 rgba(211,239,147,.28), inset 0 -8px 13px rgba(39,91,42,.18), 0 0 0 4px rgba(245,251,187,.62), 0 12px 16px rgba(39,72,32,.2); }
+}
+
+.bush-action-popover {
+  position: absolute;
+  top: 50%;
+  left: calc(100% - 5px);
+  z-index: 70;
+  width: 184px;
+  padding: 9px;
+  border: 1px solid rgba(54, 92, 60, .18);
+  border-radius: 16px;
+  background: rgba(255, 253, 242, .97);
+  box-shadow: 0 15px 30px rgba(30, 63, 38, .24), inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter: blur(12px);
+  transform: translateY(-50%);
+}
+.bush-plot:nth-child(4n) .bush-action-popover {
+  right: calc(100% - 5px);
+  left: auto;
+}
+.bush-action-popover::before {
+  position: absolute;
+  top: 50%;
+  left: -7px;
+  width: 13px;
+  height: 13px;
+  border-bottom: 1px solid rgba(54, 92, 60, .14);
+  border-left: 1px solid rgba(54, 92, 60, .14);
+  background: rgba(255, 253, 242, .97);
+  content: '';
+  transform: translateY(-50%) rotate(45deg);
+}
+.bush-plot:nth-child(4n) .bush-action-popover::before {
+  right: -7px;
+  left: auto;
+  border: 0;
+  border-top: 1px solid rgba(54, 92, 60, .14);
+  border-right: 1px solid rgba(54, 92, 60, .14);
+}
+.bush-action-popover > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 1px 7px;
+}
+.bush-action-popover > header > div {
+  min-width: 0;
+}
+.bush-action-popover > header small {
+  display: block;
+  color: #759078;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.bush-action-popover > header b {
+  display: block;
+  overflow: hidden;
+  margin-top: 2px;
+  color: #294631;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bush-action-popover > header > button {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(64, 97, 68, .12);
+  border-radius: 9px;
+  color: #6a7c6d;
+  background: #f1f5ea;
+}
+.bush-action-popover > header > button:hover {
+  color: #365b3e;
+  background: #e5efde;
+}
+.bush-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.bush-action-button,
+.bush-action-popover .bush-water-button,
+.bush-action-popover .bush-collect-button {
+  display: grid;
+  min-width: 0;
+  min-height: 66px;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  padding: 7px 4px;
+  border: 1px solid rgba(73, 98, 76, .12);
+  border-radius: 12px;
+  color: #849087;
+  background: #eff2eb;
+  box-shadow: none;
+  font-size: 8px;
+  font-weight: 900;
+  opacity: .66;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background .16s ease, opacity .16s ease;
+}
+.bush-action-button > svg {
+  width: 17px;
+  height: 17px;
+}
+.bush-action-button > span {
+  line-height: 1;
+}
+.bush-action-button > small {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  color: inherit;
+  font-size: 6px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: .74;
+}
+.bush-action-button:disabled,
+.bush-action-popover .bush-water-button:disabled,
+.bush-action-popover .bush-collect-button:disabled {
+  cursor: not-allowed;
+}
+.bush-action-button.is-available {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+.bush-action-button.is-available:hover {
+  transform: translateY(-3px);
+}
+.bush-action-button.is-plant.is-available {
+  border-color: rgba(63, 137, 78, .26);
+  color: #2f7543;
+  background: linear-gradient(180deg, #edfae8, #d8efcf);
+  box-shadow: 0 7px 14px rgba(53, 120, 66, .14), inset 0 1px 0 rgba(255,255,255,.72);
+}
+.bush-action-button.is-water.is-available {
+  border-color: rgba(43, 132, 178, .28);
+  color: #1f719c;
+  background: linear-gradient(180deg, #ebf8ff, #d3effb);
+  box-shadow: 0 7px 14px rgba(38, 118, 158, .14), inset 0 1px 0 rgba(255,255,255,.72);
+}
+.bush-action-button.is-collect.is-available {
+  border-color: rgba(179, 137, 38, .26);
+  color: #8a651b;
+  background: linear-gradient(180deg, #fff9df, #f2e9a9);
+  box-shadow: 0 7px 14px rgba(141, 106, 25, .14), inset 0 1px 0 rgba(255,255,255,.72);
+}
+.bush-action-details {
+  display: inline-flex;
+  width: 100%;
+  min-height: 27px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 6px;
+  border: 1px solid rgba(66, 98, 69, .12);
+  border-radius: 9px;
+  color: #5a7160;
+  background: rgba(239, 244, 233, .72);
+  font-size: 7px;
+  font-weight: 900;
+}
+.bush-action-details:hover {
+  color: #315c3b;
+  background: #e6f0df;
+}
+
+.bush-info-state {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: 999px;
+  color: #657269;
+  background: #edf1e9;
+  font-size: 6px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.bush-info-state.is-thirsty { color: #286f94; background: #e5f5fb; }
+.bush-info-state.is-ready { color: #6e681b; background: #f2f3b7; }
+
+.garden-seed-placement-banner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 75;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 28px;
+  width: min(310px, calc(100% - 24px));
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border: 1px solid rgba(59, 111, 67, .2);
+  border-radius: 15px;
+  background: rgba(255, 254, 239, .94);
+  box-shadow: 0 11px 24px rgba(35, 75, 40, .2);
+  backdrop-filter: blur(10px);
+  transform: translateX(-50%);
+}
+.garden-seed-placement-art {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(68, 122, 72, .15);
+  border-radius: 13px;
+  background: #e9f5df;
+}
+.garden-seed-placement-art > div { width: 38px !important; height: 38px !important; }
+.garden-seed-placement-banner > div { min-width: 0; }
+.garden-seed-placement-banner small {
+  display: block;
+  color: #6b886e;
+  font-size: 6px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.garden-seed-placement-banner b {
+  display: block;
+  overflow: hidden;
+  margin-top: 1px;
+  color: #2c5335;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.garden-seed-placement-banner p {
+  margin: 2px 0 0;
+  color: #6e7d70;
+  font-size: 7px;
+}
+.garden-seed-placement-banner > button {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid rgba(71, 107, 74, .12);
+  border-radius: 9px;
+  color: #637466;
+  background: #eef3e8;
+}
+.garden-seed-cursor {
+  position: absolute;
+  z-index: 90;
+  display: grid;
+  width: 66px;
+  justify-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -108%);
+  transition: opacity .1s ease;
+  will-change: left, top;
+}
+.garden-seed-cursor > span {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,.88);
+  border-radius: 16px;
+  background: rgba(238, 248, 225, .94);
+  box-shadow: 0 9px 18px rgba(26, 65, 32, .28);
+}
+.garden-seed-cursor > span > div { width: 43px !important; height: 43px !important; }
+.garden-seed-cursor > b {
+  max-width: 78px;
+  overflow: hidden;
+  margin-top: 3px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(34, 73, 41, .84);
+  font-size: 6px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.garden-selection-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 58px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(68, 108, 73, .13);
+  background: linear-gradient(180deg, #f5f7ed, #e8eee0);
+}
+.garden-selection-summary {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+.garden-selection-summary > span {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(61, 106, 68, .12);
+  border-radius: 13px;
+  color: #66806b;
+  background: rgba(255,255,255,.68);
+}
+.garden-selection-summary.is-selected > span { color: #448355; background: #e6f2df; }
+.garden-selection-summary.is-seed-equipped > span { color: #357c49; background: #dff1d6; }
+.garden-selection-summary > div { min-width: 0; }
+.garden-selection-summary small {
+  display: block;
+  color: #748279;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.garden-selection-summary b {
+  display: block;
+  overflow: hidden;
+  margin-top: 2px;
+  color: #344b39;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.garden-selection-clear {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border: 1px solid rgba(62, 98, 66, .13);
+  border-radius: 11px;
+  color: #5b7060;
+  background: rgba(255,255,255,.66);
+  font-size: 8px;
+  font-weight: 900;
+}
+.garden-selection-clear:hover { color: #325d3b; background: #fff; }
+.garden-mobile-inventory-actions { display: none; }
+
+.bush-action-button:focus-visible,
+.bush-action-details:focus-visible,
+.garden-seed-placement-banner > button:focus-visible,
+.garden-selection-clear:focus-visible,
+.garden-mobile-inventory-actions button:focus-visible {
+  outline: 2px solid rgba(56, 130, 76, .52);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1220px) and (min-width: 901px) {
+  .bush-action-popover { width: 174px; }
+}
+
+@media (max-width: 900px) {
+  .garden-selection-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 58px;
+    padding: 6px 8px;
+  }
+  .garden-selection-summary { display: none; }
+  .garden-mobile-inventory-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .garden-mobile-inventory-actions button {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 8px;
+    border: 1px solid rgba(62, 105, 67, .13);
+    border-radius: 11px;
+    color: #467051;
+    background: rgba(255,255,255,.68);
+    font-size: 7px;
+    font-weight: 900;
+  }
+  .garden-selection-clear { min-height: 40px; }
+  .bush-action-popover {
+    top: 50%;
+    left: 50% !important;
+    right: auto !important;
+    width: min(172px, calc(100% + 34px));
+    transform: translate(-50%, -50%);
+  }
+  .bush-action-popover::before { display: none; }
+  .bush-action-button,
+  .bush-action-popover .bush-water-button,
+  .bush-action-popover .bush-collect-button {
+    min-height: 58px;
+  }
+}
+
+@media (max-width: 640px) {
+  .garden-seed-placement-banner {
+    top: 5px;
+    grid-template-columns: 34px minmax(0, 1fr) 26px;
+    width: min(270px, calc(100% - 12px));
+    padding: 5px 6px;
+    border-radius: 12px;
+  }
+  .garden-seed-placement-art { width: 34px; height: 34px; border-radius: 10px; }
+  .garden-seed-placement-art > div { width: 31px !important; height: 31px !important; }
+  .garden-seed-placement-banner p { display: none; }
+  .garden-selection-footer { gap: 5px; }
+  .garden-mobile-inventory-actions button { display: grid; justify-items: center; gap: 2px; padding: 4px; }
+  .garden-mobile-inventory-actions button span { font-size: 6px; }
+  .garden-selection-clear { padding: 5px 7px; }
+  .garden-selection-clear span { display: none; }
+  .bush-action-popover {
+    width: min(166px, calc(200% - 8px));
+    padding: 7px;
+    border-radius: 14px;
+  }
+  .bush-action-popover > header { padding-bottom: 5px; }
+  .bush-action-grid { gap: 4px; }
+  .bush-action-button,
+  .bush-action-popover .bush-water-button,
+  .bush-action-popover .bush-collect-button {
+    min-height: 50px;
+    padding: 5px 2px;
+  }
+  .bush-action-button > small { display: none; }
+  .bush-action-details { min-height: 23px; margin-top: 4px; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .garden-seed-cursor { display: none; }
+  .bush-action-button.is-available { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bush-plot.is-seed-target::before { animation: none; }
+  .bush-action-button,
+  .garden-seed-cursor { transition: none; }
+  .bush-action-button.is-available,
+  .bush-action-button.is-available:hover { transform: none; }
+}

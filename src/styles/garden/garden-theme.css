@@ -1,0 +1,301 @@
+/* =========================================================
+   PHASE 37 — FRESH MEADOW PALETTE
+   Less brown chrome, brighter meadow greens, cream surfaces,
+   blue water actions, and clear rarity colour accents.
+   ========================================================= */
+.garden-one-screen-page {
+  background:
+    radial-gradient(circle at 78% 12%, rgba(194, 231, 157, .22), transparent 28%),
+    linear-gradient(180deg, #f5f5e9, #e7efdf);
+}
+
+.garden-window {
+  border-color: rgba(46, 91, 58, .2);
+  background: #f7f4e8;
+  box-shadow: 0 24px 70px rgba(31, 73, 45, .18);
+}
+.garden-window-hud {
+  color: #f8fff4;
+  background:
+    radial-gradient(circle at 14% -35%, rgba(192, 233, 122, .18), transparent 42%),
+    linear-gradient(180deg, #285c3c, #18442d);
+  box-shadow: inset 0 -1px 0 rgba(218, 241, 195, .13);
+}
+.garden-window-brand > span {
+  border-color: rgba(220, 244, 201, .22);
+  color: #ddf58f;
+  background: rgba(225, 245, 199, .1);
+}
+.garden-window-brand small,
+.garden-window-level small {
+  color: rgba(235, 249, 222, .62);
+}
+
+.garden-window-resources > span {
+  border-color: rgba(234, 250, 224, .16);
+  background: rgba(255, 255, 255, .075);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.garden-window-resources > span[data-resource="water"] {
+  border-color: rgba(126, 211, 255, .27);
+  background: rgba(56, 155, 208, .14);
+}
+.garden-window-resources > span[data-resource="water"] svg { color: #8edcff; }
+.garden-window-resources > span[data-resource="seeds"] {
+  border-color: rgba(172, 225, 123, .25);
+  background: rgba(112, 178, 76, .13);
+}
+.garden-window-resources > span[data-resource="seeds"] svg { color: #c9ef84; }
+.garden-window-resources > span[data-resource="petals"] {
+  border-color: rgba(255, 219, 122, .25);
+  background: rgba(221, 169, 62, .12);
+}
+.garden-window-resources > span[data-resource="petals"] svg { color: #ffe08a; }
+.garden-window-resources > span[data-resource="basket"] {
+  border-color: rgba(205, 183, 255, .24);
+  background: rgba(142, 111, 204, .12);
+}
+.garden-window-resources > span[data-resource="basket"] svg { color: #d8c5ff; }
+.garden-window-resources small { color: rgba(238, 250, 229, .58); }
+
+.garden-window-level > span {
+  background: linear-gradient(180deg, #9acb55, #5f9d3d);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .24), 0 5px 12px rgba(22, 70, 38, .22);
+}
+.garden-window-level b { color: #f5ffe8; }
+.garden-window-level i { background: rgba(236, 250, 223, .15); }
+.garden-window-level em { background: linear-gradient(90deg, #8ed15a, #e4f48d); }
+
+.garden-window-body {
+  background:
+    radial-gradient(circle at 7% 8%, rgba(205, 230, 173, .42), transparent 28%),
+    linear-gradient(180deg, #e9efdc, #dce8cf);
+}
+.garden-window-rail button {
+  border-color: rgba(57, 104, 67, .14);
+  color: #31553b;
+  background: linear-gradient(180deg, #fffdf3, #e9f0dc);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .78), 0 6px 13px rgba(42, 78, 48, .1);
+}
+.garden-window-rail button:hover {
+  border-color: rgba(69, 131, 78, .26);
+  background: linear-gradient(180deg, #ffffff, #edf6dc);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 9px 16px rgba(42, 78, 48, .14);
+}
+.garden-window-rail button > span {
+  color: #4d8e54;
+  background: #edf5dc;
+}
+
+.bush-garden-scene {
+  border-color: rgba(255, 252, 231, .76);
+  box-shadow: inset 0 0 0 1px rgba(49, 91, 48, .13), 0 12px 28px rgba(38, 83, 48, .14);
+}
+.bush-scene-house::before {
+  border-color: #d7b887;
+  background: #fff3d9;
+}
+.bush-scene-house::after,
+.bush-scene-house i:nth-child(1) {
+  background: #a9794e;
+}
+.bush-scene-fence::after { background: #a57b4e; }
+.bush-scene-fence i { background: #b48a5c; }
+.bush-scene-path { background: linear-gradient(180deg, #e5d2a3, #c8aa74); }
+.bush-scene-pond {
+  border-color: rgba(58, 112, 93, .34);
+  background: linear-gradient(180deg, #b9eced, #5fb7c1);
+  box-shadow: inset 0 7px 12px rgba(255, 255, 255, .26);
+}
+
+/* Keep wood as a small accent rather than the dominant frame colour. */
+.bush-plot-number {
+  border-color: rgba(255, 239, 198, .46);
+  color: #fffaf0;
+  background: linear-gradient(180deg, #c79458, #9b6836);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 4px 7px rgba(53, 75, 40, .16);
+}
+.bush-plot-number::after { background: #9a693c; }
+.bush-soil {
+  border-color: rgba(102, 72, 40, .18);
+  background:
+    radial-gradient(circle at 25% 30%, rgba(246, 211, 153, .74) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 64% 22%, rgba(239, 199, 132, .54) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 82% 54%, rgba(239, 199, 132, .48) 0 2px, transparent 2.5px),
+    linear-gradient(180deg, #b8895b, #80583d);
+}
+
+.garden-panel-card {
+  border-color: rgba(58, 103, 66, .13);
+  background: linear-gradient(180deg, #fffef6, #edf2df);
+  box-shadow: 0 8px 18px rgba(39, 76, 45, .1);
+}
+.garden-panel-card > small { color: #66816a; }
+.garden-panel-card > b { color: #294333; }
+.garden-panel-card > .garden-status-progress,
+.garden-panel-card > .garden-unlock-progress { background: #dbe5d2; }
+.garden-panel-card > .garden-status-progress span,
+.garden-panel-card > .garden-unlock-progress span { background: linear-gradient(90deg, #64a84e, #cce66e); }
+.garden-panel-card p { color: #68786a; }
+.garden-panel-card.is-tip p b { color: #3c8450; }
+.garden-panel-card.is-unlock {
+  border-color: rgba(107, 151, 61, .18);
+  background: linear-gradient(180deg, #f4f9dc, #e6f0c5);
+}
+
+.garden-window-footer {
+  border-top: 1px solid rgba(53, 95, 61, .13);
+  background: linear-gradient(180deg, #f4f3e6, #e4ead8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .68);
+}
+.garden-window-footer button {
+  border-color: rgba(59, 102, 66, .14);
+  color: #294534;
+  background: linear-gradient(180deg, #ffffff, #edf2e3);
+  box-shadow: 0 5px 11px rgba(42, 78, 48, .08);
+}
+.garden-window-footer button:hover:not(:disabled) {
+  border-color: rgba(66, 126, 78, .25);
+  background: linear-gradient(180deg, #ffffff, #f1f7e6);
+  transform: translateY(-1px);
+}
+.garden-window-footer button > svg { color: #4c9658; }
+.garden-window-footer button small { color: #728075; }
+.garden-window-footer button[data-action="water"] {
+  border-color: rgba(40, 139, 190, .22);
+  background: linear-gradient(180deg, #f2fbff, #dceff7);
+}
+.garden-window-footer button[data-action="water"] > svg { color: #2684b3; }
+.garden-window-footer button[data-action="collect"] {
+  border-color: rgba(112, 154, 55, .2);
+  background: linear-gradient(180deg, #fbffe8, #e7f0c7);
+}
+.garden-window-footer button[data-action="seed-bank"] {
+  border-color: rgba(142, 108, 188, .18);
+  background: linear-gradient(180deg, #fdfaff, #eee7f7);
+}
+.garden-window-footer button[data-action="seed-bank"] > svg { color: #7d5ba7; }
+
+.bush-water-button {
+  border: 1px solid rgba(255, 255, 255, .32);
+  background: linear-gradient(180deg, #3f9dcc, #2479a4);
+  box-shadow: 0 5px 10px rgba(31, 117, 159, .2);
+}
+.bush-collect-button {
+  border: 1px solid rgba(147, 179, 59, .22);
+  color: #2d542d;
+  background: linear-gradient(180deg, #f0f8a0, #d8eb73);
+}
+.bush-empty-touch b {
+  border-color: rgba(57, 102, 65, .12);
+  color: #2e5738;
+  background: rgba(255, 255, 244, .94);
+}
+.bush-plot-info {
+  border-color: rgba(58, 102, 66, .13);
+  background: rgba(255, 254, 242, .92);
+  box-shadow: 0 6px 10px rgba(39, 77, 43, .11);
+}
+
+/* Rarity accents: common blue, uncommon green, rare purple, epic orange. */
+.bush-plot[data-rarity="common"] { --rarity-accent: #3b82f6; --rarity-soft: #eaf3ff; }
+.bush-plot[data-rarity="uncommon"] { --rarity-accent: #24a148; --rarity-soft: #eaf8ed; }
+.bush-plot[data-rarity="rare"] { --rarity-accent: #7c3aed; --rarity-soft: #f1ebff; }
+.bush-plot[data-rarity="epic"] { --rarity-accent: #f08a24; --rarity-soft: #fff1df; }
+.bush-plot[data-rarity="mythic"] { --rarity-accent: #e24a78; --rarity-soft: #ffeaf1; }
+.bush-plot[data-rarity="legendary"] { --rarity-accent: #d79a16; --rarity-soft: #fff6d7; }
+
+.bush-plot.is-planted::before {
+  box-shadow:
+    inset 0 6px 0 rgba(191, 224, 137, .15),
+    inset 0 -8px 13px rgba(39, 91, 42, .18),
+    0 9px 12px rgba(39, 72, 32, .16),
+    0 0 0 1px color-mix(in srgb, var(--rarity-accent, #66a752) 40%, transparent);
+}
+.bush-plot.is-planted .bush-stage-label {
+  border: 1px solid color-mix(in srgb, var(--rarity-accent, #5f9953) 26%, transparent);
+  color: color-mix(in srgb, var(--rarity-accent, #3f7545) 76%, #24432d);
+  background: color-mix(in srgb, var(--rarity-soft, #eef7dc) 88%, white);
+}
+.bush-plot.is-planted .bush-plot-info {
+  border-color: color-mix(in srgb, var(--rarity-accent, #57935b) 24%, transparent);
+  box-shadow: inset 3px 0 0 var(--rarity-accent, #57935b), 0 6px 10px rgba(39, 77, 43, .1);
+}
+.bush-plot.is-planted .bush-growth-track span {
+  background: linear-gradient(90deg, var(--rarity-accent, #4d9951), #d8ec76);
+}
+.bush-plot.is-ready::before {
+  box-shadow:
+    inset 0 6px 0 rgba(211, 239, 147, .2),
+    inset 0 -8px 13px rgba(39, 91, 42, .18),
+    0 0 0 2px color-mix(in srgb, var(--rarity-accent, #d9ef70) 44%, transparent),
+    0 10px 15px rgba(39, 72, 32, .17);
+}
+
+/* Rarity also reads clearly inside the seed picker. */
+.garden-game-picker .garden-seed-picker-grid > button[data-rarity] {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--picker-rarity, #6b8f6c) 24%, transparent);
+  background: linear-gradient(180deg, #ffffff, var(--picker-soft, #f1f5ed));
+}
+.garden-game-picker .garden-seed-picker-grid > button[data-rarity]::before {
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--picker-rarity, #6b8f6c);
+  content: '';
+}
+.garden-game-picker .garden-seed-picker-grid > button[data-rarity="common"] { --picker-rarity: #3b82f6; --picker-soft: #eef6ff; }
+.garden-game-picker .garden-seed-picker-grid > button[data-rarity="uncommon"] { --picker-rarity: #24a148; --picker-soft: #edf9ef; }
+.garden-game-picker .garden-seed-picker-grid > button[data-rarity="rare"] { --picker-rarity: #7c3aed; --picker-soft: #f3efff; }
+.garden-game-picker .garden-seed-picker-grid > button[data-rarity="epic"] { --picker-rarity: #f08a24; --picker-soft: #fff3e5; }
+.garden-game-picker .garden-seed-picker-grid > button[data-rarity="mythic"] { --picker-rarity: #e24a78; --picker-soft: #fff0f5; }
+.garden-game-picker .garden-seed-picker-grid > button[data-rarity="legendary"] { --picker-rarity: #d79a16; --picker-soft: #fff8df; }
+.garden-game-picker .garden-seed-picker-grid > button[data-rarity] .garden-picker-copy > span {
+  color: var(--picker-rarity, #59745d);
+  font-weight: 900;
+}
+
+/* Locked land keeps warm wood details, but in a lighter honey range. */
+.bush-locked-fence::before,
+.bush-locked-fence::after {
+  border-color: rgba(103, 75, 40, .13);
+  background: linear-gradient(180deg, #c69a61, #9a7045);
+}
+.bush-locked-fence i {
+  border-color: rgba(94, 65, 35, .14);
+  background: linear-gradient(90deg, #987047, #c49a63 48%, #906640);
+}
+.bush-locked-touch > .bush-locked-sign {
+  border-color: rgba(103, 72, 37, .2);
+  color: #fffaf0;
+  background:
+    linear-gradient(90deg, transparent 0 8%, rgba(255, 246, 219, .1) 8% 9%, transparent 9% 68%, rgba(88, 55, 27, .08) 68% 70%, transparent 70%),
+    linear-gradient(180deg, #bb8950, #956437);
+  box-shadow: inset 0 1px rgba(255, 246, 216, .24), 0 7px 11px rgba(29, 66, 37, .18);
+}
+.bush-locked-touch > .bush-locked-sign::after { background: #8f6137; }
+.bush-locked-sign > span {
+  border-color: rgba(255, 249, 226, .3);
+  color: #fff3c8;
+  background: rgba(91, 58, 29, .28);
+}
+.bush-locked-sign small { color: rgba(255, 246, 221, .82); }
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .bush-plot.is-planted .bush-stage-label { color: #355d3c; background: #f2f7e5; }
+  .bush-plot.is-planted .bush-plot-info { border-color: rgba(69, 111, 72, .18); }
+  .garden-game-picker .garden-seed-picker-grid > button[data-rarity] { border-color: rgba(70, 105, 73, .18); }
+}
+
+@media (max-width: 900px) {
+  .garden-window-body { background: linear-gradient(180deg, #e9efdc, #dce8cf); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-window-footer button:hover:not(:disabled) { transform: none; }
+}

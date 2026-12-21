@@ -1,0 +1,97 @@
+/* Release 1.66.1 — native Android shell only.
+   Capacitor SystemBars injects --safe-area-inset-* on Android when needed. */
+html.florivow-native-runtime {
+  --florivow-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --florivow-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --florivow-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --florivow-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  width: 100%;
+  min-height: 100%;
+  background: #f3f6e8;
+  overscroll-behavior: none;
+}
+
+html.florivow-native-runtime body {
+  width: 100%;
+  min-height: 100dvh;
+  background: #f3f6e8;
+  overscroll-behavior: none;
+}
+
+
+/* App welcome and Garden Gate already own their own full-screen compositions;
+   override their env() fallback with Capacitor's corrected inset variables. */
+html.florivow-native-runtime .florivow-app-entry {
+  padding-top: max(18px, var(--florivow-safe-top));
+  padding-right: max(18px, var(--florivow-safe-right));
+  padding-bottom: max(20px, var(--florivow-safe-bottom));
+  padding-left: max(18px, var(--florivow-safe-left));
+}
+
+html.florivow-native-runtime .lumora-auth-overlay {
+  padding-top: max(10px, var(--florivow-safe-top));
+  padding-right: max(10px, var(--florivow-safe-right));
+  padding-bottom: max(10px, var(--florivow-safe-bottom));
+  padding-left: max(10px, var(--florivow-safe-left));
+}
+
+html.florivow-native-runtime .app-chunk-loader {
+  padding-top: max(24px, var(--florivow-safe-top));
+  padding-right: max(24px, var(--florivow-safe-right));
+  padding-bottom: max(24px, var(--florivow-safe-bottom));
+  padding-left: max(24px, var(--florivow-safe-left));
+}
+
+/* Authenticated shell reserves the physical cutout/status/gesture areas while
+   keeping its desktop/sidebar flex geometry intact. */
+html.florivow-native-runtime .app-shell-lumora {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding-top: var(--florivow-safe-top);
+  padding-right: var(--florivow-safe-right);
+  padding-bottom: var(--florivow-safe-bottom);
+  padding-left: var(--florivow-safe-left);
+}
+
+html.florivow-native-runtime .mobile-dock {
+  padding-right: max(.375rem, var(--florivow-safe-right));
+  padding-bottom: max(.55rem, var(--florivow-safe-bottom));
+  padding-left: max(.375rem, var(--florivow-safe-left));
+}
+
+/* Garden is deliberately one-screen. Its old 100dvh descendants must use the
+   safe-area-adjusted parent height inside Capacitor or they overflow by the
+   status/navigation inset amount. */
+html.florivow-native-runtime body.garden-one-screen-active .app-shell-lumora {
+  height: 100dvh;
+  min-height: 100dvh;
+}
+
+html.florivow-native-runtime body.garden-one-screen-active .lumora-workspace,
+html.florivow-native-runtime body.garden-one-screen-active .lumora-workspace > .relative {
+  height: 100%;
+}
+
+html.florivow-native-runtime body.garden-one-screen-active .garden-one-screen-page {
+  height: 100%;
+}
+
+html.florivow-native-runtime body.garden-one-screen-active .garden-window {
+  height: calc(100% - 24px);
+}
+
+@media (max-width: 900px) {
+  html.florivow-native-runtime body.garden-one-screen-active .garden-one-screen-page {
+    height: calc(100% - 5.55rem);
+  }
+
+  html.florivow-native-runtime body.garden-one-screen-active .garden-window {
+    height: calc(100% - 16px);
+  }
+}
+
+@media (display-mode: standalone) {
+  html.florivow-native-runtime {
+    height: 100%;
+  }
+}

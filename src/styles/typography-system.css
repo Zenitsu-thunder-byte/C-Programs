@@ -1,0 +1,155 @@
+/* Phase 81 — one interface voice, with deliberately limited editorial accents. */
+:root {
+  --font-ui: "Manrope", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+html,
+body,
+#root,
+.lumora-landing,
+.lumora-dashboard-shell,
+.lumora-dashboard,
+.lumora-workspace {
+  font-family: var(--font-ui);
+}
+
+button,
+input,
+textarea,
+select,
+option,
+label,
+table,
+th,
+td,
+.lumora-nav,
+.lumora-card,
+.lumora-modal,
+.lumora-auth-card,
+.seed-bank-card,
+.garden-resource-hud,
+.garden-status-card {
+  font-family: inherit;
+}
+
+/* Normal interface headings stay in the shared UI typeface. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.lumora-page-title,
+.seed-bank-title h3,
+.profile-card-heading h2,
+.harvest-panel-heading h2,
+.today-section-head h2,
+.reward-wallet-card h2,
+.reward-wallet-card h3 {
+  font-family: var(--font-ui);
+  font-optical-sizing: auto;
+}
+
+/* Editorial type is reserved for moments that should feel like Florivow. */
+.font-serif,
+.lumora-hero-word-reveal,
+.lumora-masked-heading,
+.lumora-growth-copy h2,
+.lumora-auth-heading h2,
+.lumora-growth-final-brand,
+.lumora-loader-brand span,
+.lumora-public-brand b,
+.lumora-footer-brand b,
+.sidebar-brand-copy b,
+.garden-window-brand b,
+.garden-workspace-title,
+.garden-premium-title,
+.garden-status-main b,
+.garden-next-unlock-card h3,
+.garden-tour-card h2,
+.weekly-reflection-hero h2,
+.today-focus-hero h2,
+.profile-identity-card h2,
+.harvest-market-value b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+/* Functional data remains compact and scannable. */
+.font-plex,
+.lumora-kicker,
+.garden-resource-value,
+.garden-resource-hud strong,
+.garden-window-resources b,
+.garden-window-level > span,
+.garden-window-level > small,
+.garden-level-badge,
+.garden-xp-copy,
+.seed-bank-price,
+.habits-timer-value,
+.progress-heatmap-weekdays,
+.progress-heatmap-cell,
+.today-period > header > b,
+.data-value,
+code,
+kbd,
+samp {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.lumora-kicker,
+.garden-eyebrow,
+.garden-resource-label,
+.garden-status-card > header small,
+.seed-bank-card small,
+.dashboard-nav-label {
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+
+/* Prevent old phase styles from reintroducing Times/Georgia as an accidental default. */
+.garden-shell,
+.garden-shell button,
+.garden-shell input,
+.garden-shell select,
+.garden-sidebar,
+.garden-sidebar button,
+.garden-panel-card,
+.bush-empty-touch,
+.bush-locked-touch,
+.phase79-premium-workspace,
+.today-premium-layout {
+  font-family: var(--font-ui);
+}
+
+/* Section titles use consistent sizing even when their surrounding components differ. */
+.lumora-page-title,
+.seed-bank-heading h2,
+.harvest-panel-heading h2,
+.profile-card-heading h2,
+.today-section-head h2 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.seed-bank-title h3,
+.harvest-item-copy h3,
+.profile-settings-list b,
+.today-mission-row h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 700px) {
+  .lumora-page-title,
+  .seed-bank-heading h2,
+  .harvest-panel-heading h2,
+  .profile-card-heading h2,
+  .today-section-head h2 {
+    letter-spacing: -0.025em;
+  }
+}

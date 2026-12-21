@@ -1,0 +1,550 @@
+/* Phase 96 — expert glass redesign.
+   Glass is reserved for readable surfaces over botanical imagery; solid fallbacks
+   remain in place for reduced-transparency and unsupported browsers. */
+
+:root {
+  --bloom-font-ui: "Manrope", "Aptos", "Segoe UI Variable", system-ui, sans-serif;
+  --bloom-font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --bloom-font-data: "IBM Plex Mono", "Cascadia Mono", ui-monospace, monospace;
+  --bloom-glass-border: rgba(255, 255, 255, .58);
+  --bloom-glass-shadow: 0 1.25rem 3.75rem rgba(18, 52, 31, .14);
+}
+
+.lumora-landing,
+.lumora-workspace {
+  --font-ui: var(--bloom-font-ui);
+  --font-display: var(--bloom-font-display);
+  --font-data: var(--bloom-font-data);
+  font-family: var(--bloom-font-ui);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.lumora-landing .font-serif,
+.lumora-landing em,
+.lumora-landing .lumora-growth-stage-panel h2,
+.lumora-landing .lumora-footer-cta h2 {
+  font-family: var(--bloom-font-display) !important;
+}
+
+.lumora-landing .font-plex,
+.lumora-workspace .font-plex {
+  font-family: var(--bloom-font-data) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Floating glass navigation */
+.lumora-landing .lumora-public-header-inner {
+  width: min(calc(100% - 2rem), 96rem);
+  min-height: 4.55rem;
+  margin-right: auto;
+  margin-left: clamp(.75rem, calc((100vw - 96rem) / 2 - 1rem), 10rem);
+  margin-top: .8rem;
+  padding: .65rem .75rem .65rem 1rem;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 1.35rem;
+  background: rgba(7, 26, 17, .52);
+  box-shadow: 0 .9rem 2.6rem rgba(0, 18, 10, .16), inset 0 1px rgba(255,255,255,.08);
+}
+
+.lumora-landing .lumora-menu-button,
+.lumora-landing .lumora-glass-chip,
+.lumora-landing .lumora-pill--glass {
+  border-color: rgba(255,255,255,.28) !important;
+  background: rgba(9, 30, 19, .46) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 .55rem 1.5rem rgba(0,0,0,.12) !important;
+}
+
+/* Hero: clean editorial type and a real botanical cover over the source mark. */
+.lumora-landing .lumora-growth-intro h1 {
+  max-width: 11.5ch;
+  font-family: var(--bloom-font-ui) !important;
+  font-size: clamp(3rem, 5.3vw, 5.4rem) !important;
+  font-weight: 650 !important;
+  line-height: .92 !important;
+  letter-spacing: -.06em !important;
+  text-wrap: balance;
+}
+
+.lumora-landing .lumora-growth-lead {
+  max-width: 34rem;
+  font-size: clamp(.98rem, 1.12vw, 1.12rem) !important;
+  line-height: 1.52 !important;
+}
+
+.lumora-landing .lumora-growth-stage-panel {
+  border-color: rgba(255,255,255,.68) !important;
+  border-radius: 1.45rem !important;
+  background: rgba(248, 252, 237, .82) !important;
+  box-shadow: 0 1.5rem 4rem rgba(4, 29, 16, .26), inset 0 1px rgba(255,255,255,.8) !important;
+}
+
+.lumora-landing .lumora-growth-journal-mark {
+  right: clamp(1rem, 2.1vw, 2.2rem) !important;
+  bottom: clamp(6rem, 11vh, 7.2rem) !important;
+  display: grid !important;
+  grid-template-columns: 6.4rem minmax(0, 1fr);
+  width: min(20rem, 25vw);
+  min-width: 17.5rem;
+  min-height: 5.6rem;
+  overflow: hidden;
+  gap: 0;
+  padding: 0 !important;
+  border: 1px solid rgba(255,255,255,.62) !important;
+  border-radius: 1.3rem !important;
+  color: #f8fff1 !important;
+  background: #0b2d1d !important;
+  box-shadow: 0 1.2rem 3rem rgba(0,18,10,.34), inset 0 1px rgba(255,255,255,.1) !important;
+}
+
+.lumora-landing .lumora-growth-journal-mark > img {
+  width: 100%;
+  height: 100%;
+  min-height: 5.6rem;
+  object-fit: cover;
+  filter: saturate(.9) contrast(1.06) brightness(.76);
+}
+
+.lumora-landing .lumora-growth-journal-mark > div {
+  display: flex !important;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: .75rem .85rem;
+  background: linear-gradient(135deg, #123c28, #092519);
+}
+
+.lumora-landing .lumora-growth-journal-mark small {
+  margin: 0 0 .28rem !important;
+  color: #b8d58d !important;
+  font-size: .5rem !important;
+  letter-spacing: .11em !important;
+}
+
+.lumora-landing .lumora-growth-journal-mark b {
+  font-size: .8rem !important;
+  line-height: 1.2 !important;
+}
+
+.lumora-landing .lumora-growth-journal-mark > div > span {
+  display: flex;
+  align-items: center;
+  gap: .28rem;
+  margin-top: .4rem;
+  color: rgba(240,250,228,.64);
+  font-family: var(--bloom-font-data);
+  font-size: .5rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* Section rhythm: content appears quickly instead of after an empty viewport. */
+.lumora-landing .lumora-product-demo,
+.lumora-landing .lumora-system-proof,
+.lumora-landing .lumora-faq.lumora-section {
+  padding-block: clamp(4.5rem, 6.8vw, 6.5rem) !important;
+}
+
+.lumora-landing .lumora-section-heading,
+.lumora-landing .lumora-demo-heading,
+.lumora-landing .lumora-faq-heading {
+  margin-bottom: clamp(2rem, 3.4vw, 3rem) !important;
+}
+
+.lumora-landing .lumora-section-heading h2,
+.lumora-landing .lumora-system-proof .lumora-masked-heading,
+.lumora-landing .lumora-system-proof .lumora-masked-heading .lumora-title-line,
+.lumora-landing .lumora-system-proof .lumora-masked-heading .lumora-title-line > span {
+  max-width: 12ch;
+  font-size: clamp(3rem, 5.3vw, 5.1rem) !important;
+  line-height: .93 !important;
+  letter-spacing: -.055em !important;
+}
+
+/* Product preview: warm botanical canvas with layered glass cards. */
+.lumora-landing .lumora-product-demo {
+  background:
+    radial-gradient(circle at 82% 10%, rgba(198,224,126,.32), transparent 27rem),
+    radial-gradient(circle at 8% 82%, rgba(107,159,93,.13), transparent 29rem),
+    linear-gradient(155deg, #f7f4e9, #e8efe0 56%, #f5f1e7);
+}
+
+.lumora-landing .lumora-demo-layout {
+  align-items: stretch;
+  gap: clamp(1.5rem, 3.2vw, 3.25rem);
+}
+
+.lumora-landing .lumora-demo-copy {
+  align-self: stretch;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 1.75rem;
+  background: rgba(255,255,255,.46);
+  box-shadow: var(--bloom-glass-shadow), inset 0 1px rgba(255,255,255,.85);
+}
+
+.lumora-landing .lumora-demo-step {
+  min-height: 6.15rem;
+  padding: 1rem 1.1rem;
+  border-color: rgba(255,255,255,.68);
+  background: rgba(255,255,255,.38);
+}
+
+.lumora-landing .lumora-demo-step.is-active {
+  border-color: rgba(43,100,55,.22);
+  background: rgba(255,255,250,.84);
+  box-shadow: 0 .85rem 2.1rem rgba(31,68,38,.1), inset 0 1px white;
+}
+
+.lumora-landing .lumora-app-preview {
+  border-color: rgba(255,255,255,.72) !important;
+  border-radius: 2rem !important;
+  box-shadow: 0 2rem 5rem rgba(29,67,37,.16), inset 0 1px rgba(255,255,255,.9) !important;
+}
+
+/* Imperfect-week story: photo-backed botanical glass instead of a black slab. */
+.lumora-landing .lumora-return-story {
+  padding-block: clamp(4.5rem, 7vw, 6.75rem) !important;
+  background:
+    linear-gradient(110deg, rgba(5,24,15,.72), rgba(8,34,21,.38)),
+    url('/growth-reveal-garden.jpg') center 44% / cover no-repeat !important;
+}
+
+.lumora-landing .lumora-return-card {
+  border: 1px solid rgba(255,255,255,.2) !important;
+  border-radius: 2rem !important;
+  background: rgba(8, 30, 19, .54) !important;
+  box-shadow: 0 2rem 5rem rgba(0,20,10,.25), inset 0 1px rgba(255,255,255,.08) !important;
+}
+
+.lumora-landing .lumora-return-copy {
+  min-height: 32rem !important;
+  padding: clamp(2rem, 4.5vw, 4rem) !important;
+  background: linear-gradient(135deg, rgba(6,29,18,.82), rgba(10,43,26,.52)) !important;
+}
+
+.lumora-landing .lumora-return-copy h2 {
+  max-width: 9ch;
+  font-size: clamp(3.2rem, 6vw, 5.75rem) !important;
+  line-height: .94 !important;
+}
+
+.lumora-landing .lumora-return-visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 32rem;
+  color: #f8fff2 !important;
+  background: rgba(10,35,22,.38) !important;
+}
+
+.lumora-landing .lumora-return-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.84) contrast(1.05) brightness(.58);
+}
+
+.lumora-landing .lumora-return-visual::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8,31,19,.34), rgba(7,28,17,.76));
+}
+
+.lumora-landing .lumora-week-day,
+.lumora-landing .lumora-return-outcome {
+  border: 1px solid rgba(255,255,255,.2) !important;
+  background: rgba(10,35,22,.58) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.07), 0 .65rem 1.8rem rgba(0,0,0,.14) !important;
+}
+
+.lumora-landing .lumora-week-day.done { background: rgba(38,109,56,.8) !important; }
+.lumora-landing .lumora-week-day.today { color: #112d1d !important; background: rgba(224,243,188,.88) !important; }
+
+/* System proof: richer image, slimmer glass rows, less oversized type. */
+.lumora-landing .lumora-system-proof {
+  background:
+    radial-gradient(circle at 86% 8%, rgba(165,210,94,.2), transparent 30rem),
+    radial-gradient(circle at 5% 85%, rgba(64,131,76,.16), transparent 32rem),
+    linear-gradient(145deg, #061d12, #0b321e 58%, #082619) !important;
+}
+
+.lumora-landing .lumora-system-proof-grid { gap: clamp(1.1rem, 2vw, 2rem); }
+.lumora-landing .lumora-system-visual { min-height: 31rem; border-radius: 1.75rem; }
+.lumora-landing .lumora-system-list { gap: .8rem; }
+
+.lumora-landing .lumora-system-row {
+  min-height: 9.15rem;
+  padding: 1.15rem 1.3rem;
+  border-color: rgba(255,255,255,.13);
+  border-radius: 1.45rem;
+  background: rgba(255,255,255,.055);
+  box-shadow: inset 0 1px rgba(255,255,255,.05);
+}
+
+.lumora-landing .lumora-system-row.is-active {
+  border-color: rgba(204,232,114,.45);
+  background: rgba(129,171,69,.13);
+  box-shadow: 0 1rem 2.8rem rgba(0,12,6,.17), inset 0 1px rgba(255,255,255,.08);
+}
+
+.lumora-landing .lumora-system-row-icon { width: 3.75rem; height: 3.75rem; }
+.lumora-landing .lumora-system-row-copy > strong { font-size: clamp(1.3rem, 1.7vw, 1.75rem); }
+
+/* FAQ: airy, warm glass cards with more content above the fold. */
+.lumora-landing .lumora-faq {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(184,215,113,.25), transparent 24rem),
+    linear-gradient(155deg, #f4f4e9, #e8efe2) !important;
+}
+
+.lumora-landing .lumora-faq-list { gap: .8rem !important; }
+.lumora-landing .lumora-faq-item {
+  border: 1px solid rgba(255,255,255,.75) !important;
+  border-radius: 1.4rem !important;
+  background: rgba(255,255,255,.48) !important;
+  box-shadow: 0 .8rem 2.2rem rgba(30,65,38,.07), inset 0 1px rgba(255,255,255,.9) !important;
+}
+
+.lumora-landing .lumora-faq-item.is-open { background: rgba(255,255,250,.78) !important; }
+.lumora-landing .lumora-faq-trigger { min-height: 5.3rem !important; padding-block: 1rem !important; }
+.lumora-landing .lumora-faq-question { font-size: clamp(1rem, 1.2vw, 1.17rem) !important; }
+
+.lumora-landing .lumora-public-footer {
+  background:
+    linear-gradient(135deg, rgba(5,23,14,.96), rgba(9,43,25,.92)),
+    url('/florivow-growth-tree-v2.webp') 58% center / cover no-repeat !important;
+}
+
+.lumora-landing .lumora-footer-cta {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid rgba(255,255,255,.14) !important;
+  border-radius: 1.75rem;
+  background: rgba(255,255,255,.055);
+  box-shadow: inset 0 1px rgba(255,255,255,.06);
+}
+
+/* Dashboard-wide typography and quiet glass surfaces. Garden-specific gameplay
+   styles remain untouched so plot geometry and interactions stay stable. */
+.lumora-workspace {
+  --app-surface: rgba(255,255,250,.8);
+  --app-shadow-card: 0 .85rem 2.4rem rgba(24,57,33,.075);
+  background:
+    radial-gradient(circle at 94% 2%, rgba(174,210,119,.16), transparent 28rem),
+    linear-gradient(180deg, #f7f8f2, #edf2e8 65%, #f5f3e9) !important;
+}
+
+.lumora-workspace .lumora-topbar {
+  border-bottom-color: rgba(255,255,255,.68) !important;
+  background: rgba(247,249,242,.78) !important;
+  box-shadow: 0 .6rem 1.8rem rgba(29,61,36,.045);
+}
+
+.lumora-workspace .lumora-page-title {
+  max-width: 25ch;
+  font-family: var(--bloom-font-ui) !important;
+  font-size: clamp(2rem, 3.1vw, 3.25rem) !important;
+  font-weight: 650 !important;
+  line-height: .96 !important;
+  letter-spacing: -.058em !important;
+  text-wrap: balance;
+}
+
+.lumora-workspace .lumora-page-subtitle {
+  max-width: 43rem;
+  font-size: .9rem !important;
+  line-height: 1.55 !important;
+}
+
+.lumora-workspace .dashboard-title-word > span {
+  animation-duration: .65s !important;
+  animation-delay: calc(.03s + var(--dashboard-word-index, 0) * 35ms) !important;
+}
+
+.lumora-workspace .lumora-card,
+.lumora-workspace .workspace-section-card,
+.lumora-workspace .habits-workspace,
+.lumora-workspace .fitness-provider-group {
+  border-color: rgba(255,255,255,.72) !important;
+  background-color: rgba(255,255,250,.72) !important;
+  box-shadow: var(--app-shadow-card), inset 0 1px rgba(255,255,255,.88) !important;
+}
+
+.lumora-workspace .workspace-section-tabs {
+  border: 1px solid rgba(255,255,255,.72);
+  background: rgba(235,242,226,.72) !important;
+  box-shadow: 0 .55rem 1.6rem rgba(30,66,37,.055), inset 0 1px rgba(255,255,255,.8);
+}
+
+.lumora-workspace .workspace-section-tab.is-active {
+  box-shadow: 0 .5rem 1.25rem rgba(19,55,29,.14) !important;
+}
+
+.lumora-workspace .habits-toolbar h2,
+.lumora-workspace .fitness-section-heading h2,
+.lumora-workspace .progress-page h2,
+.lumora-workspace .harvest-page h2 {
+  font-family: var(--bloom-font-ui);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.lumora-workspace .workspace-empty-state,
+.lumora-workspace .progress-empty-state,
+.lumora-workspace .harvest-empty {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: rgba(255,255,255,.72) !important;
+  background:
+    linear-gradient(110deg, rgba(249,251,242,.92), rgba(237,245,226,.82)),
+    url('/florivow-growth-sprout-v2.webp') 58% center / cover no-repeat !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.9);
+}
+
+.lumora-workspace .workspace-empty-state { min-height: 10rem; }
+.lumora-workspace .harvest-empty { min-height: 18rem !important; }
+
+.lumora-workspace .fitness-provider-card {
+  overflow: hidden;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, border-color .22s ease;
+}
+
+.lumora-workspace .fitness-provider-card:hover {
+  border-color: rgba(73,125,70,.22) !important;
+  box-shadow: 0 1.1rem 2.6rem rgba(25,65,35,.11), inset 0 1px white !important;
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .lumora-landing .lumora-public-header-inner,
+  .lumora-landing .lumora-menu-button,
+  .lumora-landing .lumora-glass-chip,
+  .lumora-landing .lumora-pill--glass,
+  .lumora-landing .lumora-growth-stage-panel,
+  .lumora-landing .lumora-demo-copy,
+  .lumora-landing .lumora-demo-step,
+  .lumora-landing .lumora-return-card,
+  .lumora-landing .lumora-week-day,
+  .lumora-landing .lumora-return-outcome,
+  .lumora-landing .lumora-system-row,
+  .lumora-landing .lumora-faq-item,
+  .lumora-landing .lumora-footer-cta,
+  .lumora-workspace .lumora-topbar,
+  .lumora-workspace .lumora-card,
+  .lumora-workspace .workspace-section-card,
+  .lumora-workspace .workspace-section-tabs {
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(16px) saturate(1.15);
+  }
+}
+
+@media (max-width: 900px) {
+  .lumora-landing .lumora-public-header-inner {
+    width: calc(100% - 1rem);
+    margin-right: auto;
+    margin-left: auto;
+    min-height: 4rem;
+    margin-top: .5rem;
+    border-radius: 1.1rem;
+  }
+
+  .lumora-landing .lumora-growth-journal-mark {
+    right: .8rem !important;
+    bottom: 7.25rem !important;
+    grid-template-columns: 4rem minmax(0,1fr);
+    width: 15rem;
+    min-width: 0;
+    min-height: 4.5rem;
+  }
+
+  .lumora-landing .lumora-growth-journal-mark > img { min-height: 4.5rem; }
+  .lumora-landing .lumora-growth-journal-mark > div { display: flex !important; padding: .55rem .65rem; }
+  .lumora-landing .lumora-return-copy,
+  .lumora-landing .lumora-return-visual { min-height: 0 !important; }
+  .lumora-landing .lumora-system-visual { min-height: 27rem; }
+}
+
+@media (max-width: 640px) {
+  .lumora-landing .lumora-growth-middle {
+    justify-content: flex-end !important;
+    gap: .5rem !important;
+    padding: 0 0 .15rem !important;
+  }
+
+  .lumora-landing .lumora-growth-intro { max-width: 100%; }
+  .lumora-landing .lumora-growth-eyebrow { margin-bottom: .45rem; font-size: .58rem; }
+  .lumora-landing .lumora-growth-intro h1 {
+    max-width: 10.6ch;
+    font-size: clamp(2.05rem, 10.8vw, 2.65rem) !important;
+    line-height: .94 !important;
+    letter-spacing: -.055em !important;
+  }
+  .lumora-landing .lumora-growth-lead {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-top: .5rem !important;
+    font-size: .78rem !important;
+    line-height: 1.4 !important;
+  }
+  .lumora-landing .lumora-growth-actions { margin-top: .65rem; }
+  .lumora-landing .lumora-growth-journal-mark { display: none !important; }
+  .lumora-landing .lumora-growth-stage-panel {
+    max-width: 100%;
+    padding: .72rem .8rem !important;
+    border-radius: 1.05rem !important;
+  }
+  .lumora-landing .lumora-growth-stage-panel h2 { font-size: 1.12rem !important; }
+  .lumora-landing .lumora-growth-stage-body { -webkit-line-clamp: 2; font-size: .68rem; }
+
+  .lumora-landing .lumora-product-demo,
+  .lumora-landing .lumora-system-proof,
+  .lumora-landing .lumora-faq.lumora-section,
+  .lumora-landing .lumora-return-story { padding-block: 3.6rem !important; }
+  .lumora-landing .lumora-section-heading h2,
+  .lumora-landing .lumora-system-proof .lumora-masked-heading,
+  .lumora-landing .lumora-system-proof .lumora-masked-heading .lumora-title-line,
+  .lumora-landing .lumora-system-proof .lumora-masked-heading .lumora-title-line > span {
+    font-size: clamp(2.35rem, 11.8vw, 3.15rem) !important;
+    line-height: .95 !important;
+  }
+  .lumora-landing .lumora-demo-copy { padding: .85rem; border-radius: 1.3rem; }
+  .lumora-landing .lumora-demo-step { min-height: 0; padding: .82rem; }
+  .lumora-landing .lumora-return-card { border-radius: 1.45rem !important; }
+  .lumora-landing .lumora-return-copy { padding: 1.5rem !important; }
+  .lumora-landing .lumora-return-copy h2 { font-size: 2.85rem !important; }
+  .lumora-landing .lumora-return-visual { padding: 1rem !important; }
+  .lumora-landing .lumora-system-row { min-height: 0; }
+  .lumora-landing .lumora-faq-trigger { min-height: 4.65rem !important; }
+
+  .lumora-workspace .lumora-topbar-inner { min-height: 0 !important; padding-block: .85rem !important; }
+  .lumora-workspace .lumora-page-title { font-size: clamp(1.75rem, 8.6vw, 2.25rem) !important; line-height: 1 !important; }
+  .lumora-workspace .lumora-page-subtitle { margin-top: .35rem !important; font-size: .78rem !important; line-height: 1.42 !important; }
+  .lumora-workspace .workspace-page { gap: .8rem !important; padding-top: .9rem !important; }
+  .lumora-workspace .workspace-empty-state { min-height: 8.5rem; padding: 1.2rem; }
+  .lumora-workspace .harvest-empty { min-height: 13rem !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumora-landing .lumora-demo-step,
+  .lumora-landing .lumora-system-row,
+  .lumora-landing .lumora-faq-item,
+  .lumora-workspace .fitness-provider-card { transition: none !important; }
+}
+
+html[data-reduced-transparency="true"] .lumora-landing .lumora-public-header-inner,
+html[data-reduced-transparency="true"] .lumora-landing .lumora-demo-copy,
+html[data-reduced-transparency="true"] .lumora-landing .lumora-return-card,
+html[data-reduced-transparency="true"] .lumora-landing .lumora-system-row,
+html[data-reduced-transparency="true"] .lumora-landing .lumora-faq-item,
+html[data-reduced-transparency="true"] .lumora-workspace .lumora-topbar,
+html[data-reduced-transparency="true"] .lumora-workspace .lumora-card {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

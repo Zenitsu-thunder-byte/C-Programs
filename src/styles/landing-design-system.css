@@ -1,0 +1,1552 @@
+/* ==================================================================
+   Apple-inspired botanical system — keeps the cinematic scroll video
+   ================================================================== */
+.lumora-landing {
+  --apple-ink: #1d1d1f;
+  --apple-secondary: #6e6e73;
+  --apple-paper: #ffffff;
+  --apple-canvas: #f5f5f7;
+  --apple-wash: #e8e8ed;
+  --bloom-accent: #2f7a45;
+  --bloom-accent-hover: #246438;
+  --bloom-soft: #dcebd2;
+  --apple-radius: 28px;
+  color: var(--apple-ink);
+  background: var(--apple-paper);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  letter-spacing: -.022em;
+}
+
+.lumora-landing .font-serif,
+.lumora-landing h1,
+.lumora-landing h2,
+.lumora-landing h3,
+.lumora-landing button,
+.lumora-landing a,
+.lumora-landing input {
+  font-family: var(--font-ui);
+}
+
+.lumora-landing .font-plex {
+  font-feature-settings: "numr" 1, "tnum" 1;
+}
+
+.lumora-landing .lumora-shell {
+  width: min(calc(100% - 48px), 1200px);
+  margin-inline: auto;
+}
+
+.lumora-landing .lumora-section,
+.lumora-landing .lumora-about.lumora-section,
+.lumora-landing .lumora-process.lumora-section,
+.lumora-landing .lumora-systems.lumora-section,
+.lumora-landing .lumora-features.lumora-section,
+.lumora-landing .lumora-faq.lumora-section {
+  padding-block: clamp(100px, 9vw, 120px);
+}
+
+.lumora-landing .lumora-section-heading {
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, .55fr);
+  align-items: end;
+  gap: clamp(40px, 7vw, 96px);
+  margin-bottom: clamp(48px, 6vw, 76px);
+}
+
+.lumora-landing .lumora-section-heading h2,
+.lumora-landing .lumora-about h2,
+.lumora-landing .lumora-stats-heading h2 {
+  max-width: 12ch;
+  color: var(--apple-ink);
+  font-size: clamp(56px, 6.25vw, 80px);
+  font-weight: 700;
+  letter-spacing: clamp(-1.2px, -.018em, -.28px);
+  line-height: 1.04;
+}
+
+.lumora-landing .lumora-section-heading h2 em,
+.lumora-landing .lumora-about h2 em,
+.lumora-landing .lumora-return-copy h2 em {
+  color: inherit;
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.lumora-landing .lumora-section-heading > p,
+.lumora-landing .lumora-about-note p,
+.lumora-landing .lumora-growth-lead,
+.lumora-landing .lumora-return-copy > p:last-of-type,
+.lumora-landing .lumora-stats-heading > p {
+  color: var(--apple-secondary);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -.022em;
+}
+
+.lumora-landing .lumora-kicker-public {
+  color: var(--apple-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  text-transform: none;
+}
+
+.lumora-landing .lumora-kicker-public span {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  color: var(--bloom-accent);
+  background: var(--bloom-soft);
+  font-size: 12px;
+}
+
+/* Compact, quiet navigation over the retained scroll video. */
+.lumora-landing .lumora-public-header-inner {
+  min-height: 56px;
+}
+
+.lumora-landing .lumora-public-brand {
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.lumora-landing .lumora-public-brand > span {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255,255,255,.14);
+  box-shadow: none;
+}
+
+.lumora-landing .lumora-public-nav {
+  gap: 28px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
+
+.lumora-landing .lumora-public-nav button,
+.lumora-landing .lumora-public-nav button:hover {
+  color: rgba(255,255,255,.88);
+  text-shadow: 0 1px 12px rgba(0,0,0,.36);
+  transform: none;
+}
+
+.lumora-landing .lumora-public-nav button:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lumora-landing .lumora-clock-chip {
+  display: none !important;
+}
+
+.lumora-landing .lumora-header-cta,
+.lumora-landing .lumora-pill--dark,
+.lumora-landing .lumora-growth-video-cta,
+.lumora-landing .lumora-mobile-cta button {
+  border: 0;
+  border-radius: 999px;
+  color: #fff !important;
+  background: var(--bloom-accent);
+  box-shadow: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.lumora-landing .lumora-header-cta:hover,
+.lumora-landing .lumora-pill--dark:hover,
+.lumora-landing .lumora-growth-video-cta:hover,
+.lumora-landing .lumora-mobile-cta button:hover {
+  color: #fff !important;
+  background: var(--bloom-accent-hover);
+  transform: none;
+}
+
+.lumora-landing .lumora-pill,
+.lumora-landing .lumora-pill--ghost,
+.lumora-landing .lumora-pill--glass {
+  min-height: 44px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.lumora-landing .lumora-pill:hover {
+  transform: none;
+}
+
+/* The scroll-controlled film remains the signature hero. */
+.lumora-landing .lumora-growth-hero {
+  background: #08100b;
+}
+
+.lumora-landing .lumora-growth-ui {
+  max-width: 1200px;
+  padding-inline: 24px;
+}
+
+.lumora-landing .lumora-growth-veil {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.48) 0%, rgba(0,0,0,.12) 32%, rgba(0,0,0,.08) 54%, rgba(0,0,0,.72) 100%),
+    linear-gradient(100deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.26) 38%, transparent 68%);
+}
+
+.lumora-landing .lumora-glass-chip {
+  padding: 7px 11px;
+  border-color: rgba(255,255,255,.18);
+  border-radius: 999px;
+  color: rgba(255,255,255,.78);
+  background: rgba(0,0,0,.18);
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lumora-landing .lumora-growth-eyebrow {
+  color: rgba(255,255,255,.78);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+.lumora-landing .lumora-growth-eyebrow span {
+  background: #b6dd92;
+  box-shadow: none;
+}
+
+.lumora-landing .lumora-growth-intro {
+  max-width: 760px;
+}
+
+.lumora-landing .lumora-growth-intro h1 {
+  max-width: 10.5ch;
+  color: #fff;
+  font-size: clamp(64px, 8vw, 104px);
+  font-weight: 700;
+  letter-spacing: -1.44px;
+  line-height: 1.02;
+  text-shadow: 0 8px 34px rgba(0,0,0,.34);
+}
+
+.lumora-landing .lumora-growth-lead {
+  max-width: 580px;
+  margin-top: 20px;
+  color: rgba(255,255,255,.76);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 400;
+  text-shadow: 0 2px 14px rgba(0,0,0,.32);
+}
+
+.lumora-landing .lumora-growth-actions {
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.lumora-landing .lumora-pill--glass {
+  border-color: rgba(255,255,255,.38);
+  color: #fff !important;
+  background: rgba(255,255,255,.08);
+}
+
+.lumora-landing .lumora-pill--glass:hover {
+  background: rgba(255,255,255,.16);
+}
+
+.lumora-landing .lumora-growth-stage-panel {
+  max-width: 460px;
+  padding: 20px 22px;
+  border: 0;
+  border-radius: 28px;
+  background: rgba(18,18,18,.52);
+  box-shadow: none;
+  backdrop-filter: blur(22px);
+}
+
+.lumora-landing .lumora-growth-stage-panel h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.08;
+}
+
+.lumora-landing .lumora-growth-stage-body {
+  color: rgba(255,255,255,.68);
+  font-size: 15px;
+  line-height: 1.47;
+}
+
+.lumora-landing .lumora-growth-stage-meta p {
+  color: rgba(255,255,255,.54);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  text-transform: none;
+}
+
+.lumora-landing .lumora-growth-dots span.active,
+.lumora-landing .lumora-growth-scroll-track i {
+  background: #fff;
+}
+
+/* Alternating white and gray bands provide the page rhythm. */
+.lumora-landing .lumora-about,
+.lumora-landing .lumora-systems,
+.lumora-landing .lumora-faq {
+  background: var(--apple-paper);
+  box-shadow: none;
+}
+
+.lumora-landing .lumora-process,
+.lumora-landing .lumora-features {
+  background: var(--apple-canvas);
+  box-shadow: none;
+}
+
+.lumora-landing .lumora-about::after,
+.lumora-landing .lumora-process::before,
+.lumora-landing .lumora-process::after,
+.lumora-landing .lumora-return-copy::after {
+  display: none;
+}
+
+.lumora-landing .lumora-about-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(360px, .8fr);
+  gap: clamp(56px, 8vw, 104px);
+}
+
+.lumora-landing .lumora-about-panel {
+  margin: 0;
+  padding: 28px;
+  border: 0;
+  border-radius: var(--apple-radius);
+  color: var(--apple-ink);
+  background: var(--apple-canvas);
+  box-shadow: none;
+  transform: none !important;
+}
+
+.lumora-landing .lumora-about-panel::before,
+.lumora-landing .lumora-about-panel::after {
+  display: none;
+}
+
+.lumora-landing .lumora-about-panel-head {
+  padding: 0 0 16px;
+  border-color: #d6d6d6;
+  color: var(--apple-secondary);
+  font-size: 12px;
+  letter-spacing: -.01em;
+  text-transform: none;
+}
+
+.lumora-landing .lumora-about-panel-head b {
+  color: var(--bloom-accent);
+}
+
+.lumora-landing .lumora-belief-list article {
+  grid-template-columns: 30px 1fr auto;
+  padding: 22px 0;
+  border-color: #d6d6d6;
+  background: transparent !important;
+}
+
+.lumora-landing .lumora-belief-list article:hover {
+  padding-left: 0;
+}
+
+.lumora-landing .lumora-belief-list h3 {
+  color: var(--apple-ink);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.lumora-landing .lumora-belief-list p {
+  color: var(--apple-secondary);
+  font-size: 15px;
+}
+
+.lumora-landing .lumora-belief-list article > span,
+.lumora-landing .lumora-belief-list article > svg {
+  color: var(--apple-secondary);
+}
+
+.lumora-landing .lumora-about-panel > button {
+  justify-content: flex-start;
+  width: max-content;
+  min-height: 0;
+  margin-top: 20px;
+  padding: 0;
+  border-radius: 0;
+  color: var(--bloom-accent);
+  background: transparent;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.lumora-landing .lumora-about-panel > button:hover {
+  color: var(--bloom-accent-hover);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transform: none;
+}
+
+/* Flat cards: no elevation, no dark inversion, calm feedback. */
+.lumora-landing .lumora-process-grid,
+.lumora-landing .lumora-feature-rows {
+  gap: 20px;
+}
+
+.lumora-landing .lumora-process-card,
+.lumora-landing .lumora-feature-row {
+  border: 0;
+  border-radius: var(--apple-radius);
+  color: var(--apple-ink);
+  background: var(--apple-paper);
+  box-shadow: none;
+  transform: none;
+}
+
+.lumora-landing .lumora-process-card::before,
+.lumora-landing .lumora-feature-row::before,
+.lumora-landing .lumora-process-progress {
+  display: none;
+}
+
+.lumora-landing .lumora-process-card:hover,
+.lumora-landing .lumora-process-card.is-hovered,
+.lumora-landing .lumora-process-card.is-active,
+.lumora-landing .lumora-feature-row:hover,
+.lumora-landing .lumora-feature-row.is-hovered,
+.lumora-landing .lumora-feature-row.is-active {
+  color: var(--apple-ink);
+  border: 0;
+  background: var(--apple-paper);
+  box-shadow: none;
+  transform: scale(1.012);
+}
+
+.lumora-landing .lumora-process-card.is-active,
+.lumora-landing .lumora-feature-row.is-active {
+  outline: 2px solid rgba(47,122,69,.36);
+  outline-offset: -2px;
+}
+
+.lumora-landing .lumora-process-card h3,
+.lumora-landing .lumora-feature-row h3 {
+  color: var(--apple-ink);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: .007em;
+}
+
+.lumora-landing .lumora-process-card p,
+.lumora-landing .lumora-feature-row p,
+.lumora-landing .lumora-process-card:hover p,
+.lumora-landing .lumora-process-card.is-active p,
+.lumora-landing .lumora-feature-row:hover p,
+.lumora-landing .lumora-feature-row.is-active p {
+  color: var(--apple-secondary);
+  font-size: 17px;
+  line-height: 1.47;
+}
+
+.lumora-landing .lumora-process-icon,
+.lumora-landing .lumora-feature-icon,
+.lumora-landing .lumora-process-card:hover .lumora-process-icon,
+.lumora-landing .lumora-process-card.is-active .lumora-process-icon,
+.lumora-landing .lumora-feature-row:hover .lumora-feature-icon,
+.lumora-landing .lumora-feature-row.is-active .lumora-feature-icon {
+  color: var(--bloom-accent);
+  background: var(--bloom-soft);
+  transform: none;
+}
+
+.lumora-landing .lumora-process-result,
+.lumora-landing .lumora-process-card:hover .lumora-process-result,
+.lumora-landing .lumora-process-card.is-active .lumora-process-result {
+  border-color: #d6d6d6;
+}
+
+.lumora-landing .lumora-process-result span,
+.lumora-landing .lumora-process-card:hover .lumora-process-result span,
+.lumora-landing .lumora-process-card.is-active .lumora-process-result span,
+.lumora-landing .lumora-feature-copy small,
+.lumora-landing .lumora-feature-row:hover .lumora-feature-copy small,
+.lumora-landing .lumora-feature-row.is-active .lumora-feature-copy small {
+  color: var(--apple-secondary);
+}
+
+.lumora-landing .lumora-feature-copy strong {
+  border-color: #d6d6d6;
+  color: var(--bloom-accent);
+}
+
+.lumora-landing .lumora-loop-summary,
+.lumora-landing .lumora-mid-cta {
+  border: 0;
+  border-radius: var(--apple-radius);
+  background: var(--apple-paper);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Keep the dark story as one deliberate cinematic pause. */
+.lumora-landing .lumora-return-story {
+  padding-block: clamp(100px, 9vw, 120px);
+  background: var(--apple-paper);
+}
+
+.lumora-landing .lumora-return-card {
+  border: 0;
+  border-radius: var(--apple-radius);
+  background: #111311;
+  box-shadow: none;
+}
+
+.lumora-landing .lumora-return-copy {
+  background: #111311;
+}
+
+.lumora-landing .lumora-return-copy h2 {
+  font-size: clamp(56px, 6.25vw, 80px);
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  line-height: 1.04;
+}
+
+.lumora-landing .lumora-return-copy .lumora-kicker-public,
+.lumora-landing .lumora-return-copy > p:last-of-type {
+  color: rgba(255,255,255,.58);
+}
+
+.lumora-landing .lumora-return-chips span {
+  border-color: rgba(255,255,255,.2);
+  color: rgba(255,255,255,.72);
+  background: transparent;
+  font-size: 12px;
+}
+
+.lumora-landing .lumora-return-visual {
+  background: var(--apple-canvas);
+}
+
+.lumora-landing .lumora-week-day,
+.lumora-landing .lumora-return-outcome {
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.lumora-landing .lumora-week-day:hover,
+.lumora-landing .lumora-week-day.is-selected {
+  box-shadow: none;
+  transform: translateY(-3px);
+}
+
+.lumora-landing .lumora-week-day.done {
+  color: #fff;
+  background: var(--bloom-accent);
+}
+
+.lumora-landing .lumora-week-day.today {
+  color: var(--apple-ink);
+  background: var(--bloom-soft);
+  box-shadow: none;
+}
+
+/* Image cards remain the primary source of colour. */
+.lumora-landing .system-card {
+  border: 0;
+  border-radius: var(--apple-radius);
+  box-shadow: none;
+  transform: none;
+}
+
+.lumora-landing .system-card:hover,
+.lumora-landing .system-card.is-hovered,
+.lumora-landing .system-card.is-active {
+  border: 0;
+  box-shadow: none;
+  transform: scale(1.012);
+}
+
+.lumora-landing .system-card::after {
+  opacity: 0 !important;
+}
+
+.lumora-landing .system-card-media img,
+.lumora-landing .system-card:hover .system-card-media img,
+.lumora-landing .system-card.is-active .system-card-media img {
+  filter: saturate(.88) contrast(1.04) brightness(.9);
+}
+
+.lumora-landing .system-card-bottom h3 {
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.lumora-landing .system-card-bottom p {
+  color: rgba(255,255,255,.76);
+  font-size: 17px;
+  line-height: 1.47;
+}
+
+.lumora-landing .system-card-arrow,
+.lumora-landing .system-card:hover .system-card-arrow,
+.lumora-landing .system-card.is-active .system-card-arrow {
+  color: var(--apple-ink);
+  background: #fff;
+  transform: none;
+}
+
+/* Minimal FAQ and dark final chapter. */
+.lumora-landing .lumora-faq-item {
+  border: 0;
+  border-bottom: 1px solid #d6d6d6;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.lumora-landing .lumora-faq-trigger {
+  padding: 24px 0;
+}
+
+.lumora-landing .lumora-faq-icon {
+  color: var(--bloom-accent);
+  background: var(--bloom-soft);
+}
+
+.lumora-landing .lumora-faq-question {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.lumora-landing .lumora-faq-toggle {
+  color: var(--apple-ink);
+  background: var(--apple-wash);
+}
+
+.lumora-landing .lumora-faq-answer {
+  padding: 0 0 24px 56px;
+}
+
+.lumora-landing .lumora-faq-answer p {
+  color: var(--apple-secondary);
+  font-size: 17px;
+  line-height: 1.47;
+}
+
+.lumora-landing .lumora-stats-wrap,
+.lumora-landing .lumora-public-footer {
+  background: #111311;
+}
+
+.lumora-landing .lumora-stats-heading h2 {
+  color: #fff;
+}
+
+.lumora-landing .lumora-stats-grid {
+  border: 0;
+  border-radius: var(--apple-radius);
+  background: rgba(255,255,255,.1);
+}
+
+.lumora-landing .lumora-stats-grid > div {
+  background: #111311;
+}
+
+.lumora-landing .lumora-stats-grid strong {
+  font-size: clamp(40px, 4vw, 56px);
+  font-weight: 600;
+}
+
+.lumora-landing .lumora-stats-grid span {
+  color: rgba(255,255,255,.54);
+  font-size: 14px;
+}
+
+.lumora-landing .lumora-mobile-cta {
+  border: 0;
+  border-radius: 22px;
+  background: rgba(29,29,31,.88);
+  box-shadow: none;
+}
+
+@media (max-width: 979px) {
+  .lumora-landing .lumora-about-grid,
+  .lumora-landing .lumora-section-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .lumora-landing .lumora-section-heading {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .lumora-landing .lumora-shell,
+  .lumora-landing .lumora-about .lumora-shell,
+  .lumora-landing .lumora-process .lumora-shell,
+  .lumora-landing .lumora-return-story .lumora-shell,
+  .lumora-landing .lumora-systems .lumora-shell,
+  .lumora-landing .lumora-features .lumora-shell,
+  .lumora-landing .lumora-faq .lumora-shell,
+  .lumora-landing .lumora-stats-panel {
+    width: min(calc(100% - 24px), 1200px);
+  }
+
+  .lumora-landing .lumora-section,
+  .lumora-landing .lumora-about.lumora-section,
+  .lumora-landing .lumora-process.lumora-section,
+  .lumora-landing .lumora-systems.lumora-section,
+  .lumora-landing .lumora-features.lumora-section,
+  .lumora-landing .lumora-faq.lumora-section,
+  .lumora-landing .lumora-return-story {
+    padding-block: 76px;
+  }
+
+  .lumora-landing .lumora-section-heading h2,
+  .lumora-landing .lumora-about h2,
+  .lumora-landing .lumora-return-copy h2,
+  .lumora-landing .lumora-stats-heading h2 {
+    font-size: clamp(40px, 12vw, 56px);
+    line-height: 1.04;
+  }
+
+  .lumora-landing .lumora-growth-ui {
+    padding-inline: 16px;
+  }
+
+  .lumora-landing .lumora-growth-intro h1 {
+    font-size: clamp(48px, 13.5vw, 68px);
+    letter-spacing: -.8px;
+  }
+
+  .lumora-landing .lumora-growth-lead {
+    font-size: 16px;
+  }
+
+  .lumora-landing .lumora-process-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .lumora-landing .lumora-process-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lumora-landing .lumora-process-card {
+    min-width: min(84vw, 340px);
+    scroll-snap-align: start;
+  }
+
+  .lumora-landing .lumora-feature-rows {
+    grid-template-columns: 1fr;
+  }
+
+  .lumora-landing .lumora-feature-row {
+    min-height: auto;
+  }
+
+  .lumora-landing .lumora-week-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .lumora-landing .lumora-week-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lumora-landing .lumora-week-day {
+    min-width: 104px;
+    scroll-snap-align: start;
+  }
+
+  .lumora-landing .lumora-faq-trigger {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .lumora-landing .lumora-faq-answer {
+    padding-left: 0;
+  }
+}
+
+/* ========================================================================== */
+/* Hero placement refinement — preserves the existing composition             */
+/* ========================================================================== */
+.lumora-landing .lumora-growth-ui {
+  padding-top: clamp(74px, 9.4vh, 94px);
+  padding-bottom: clamp(12px, 1.8vh, 18px);
+}
+
+.lumora-landing .lumora-growth-middle {
+  gap: clamp(10px, 1.5vh, 16px);
+  padding-block: 2px;
+}
+
+.lumora-landing .lumora-growth-intro {
+  max-width: 720px;
+}
+
+.lumora-landing .lumora-growth-intro h1 {
+  max-width: 10.75ch;
+  font-size: clamp(56px, min(7vw, 10.5vh), 96px);
+  line-height: .98;
+  letter-spacing: clamp(-1.35px, -.017em, -.72px);
+}
+
+.lumora-landing .lumora-growth-eyebrow {
+  margin-bottom: 10px;
+}
+
+.lumora-landing .lumora-growth-lead {
+  max-width: 540px;
+  margin-top: 14px;
+  line-height: 1.44;
+}
+
+.lumora-landing .lumora-growth-actions {
+  margin-top: 16px;
+}
+
+.lumora-landing .lumora-growth-stage-panel {
+  width: min(100%, 430px);
+  max-width: 430px;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: rgba(14, 16, 14, .58);
+}
+
+.lumora-landing .lumora-growth-stage-panel h2 {
+  max-width: 17ch;
+  font-size: clamp(26px, min(2.5vw, 4.2vh), 36px);
+  line-height: 1.06;
+}
+
+.lumora-landing .lumora-growth-stage-body {
+  display: -webkit-box;
+  max-width: 400px;
+  margin-top: 7px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.42;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.lumora-landing .lumora-growth-video-cta {
+  margin-top: 10px;
+}
+
+.lumora-landing .lumora-growth-bottom {
+  gap: 8px;
+}
+
+.lumora-landing .lumora-growth-stage-tabs {
+  gap: 6px;
+}
+
+.lumora-landing .lumora-growth-stage-tabs button {
+  min-height: 42px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  background: rgba(20, 22, 20, .42);
+}
+
+.lumora-landing .lumora-growth-stage-tabs button.active {
+  box-shadow: none;
+}
+
+.lumora-landing .lumora-growth-scroll-meter {
+  max-width: 280px;
+}
+
+.lumora-landing .lumora-growth-hint {
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.lumora-landing .lumora-growth-ui.is-progressing .lumora-growth-hint {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+
+/* Protect the exact same placement on shorter laptop screens. */
+@media (min-width: 1024px) and (max-height: 900px) {
+  .lumora-landing .lumora-growth-ui {
+    padding-top: 72px;
+    padding-bottom: 12px;
+  }
+
+  .lumora-landing .lumora-growth-intro h1 {
+    font-size: clamp(58px, min(6.4vw, 10.2vh), 88px);
+  }
+
+  .lumora-landing .lumora-growth-lead {
+    max-width: 510px;
+    margin-top: 11px;
+    font-size: 16px;
+  }
+
+  .lumora-landing .lumora-growth-actions {
+    margin-top: 13px;
+  }
+
+  .lumora-landing .lumora-growth-stage-panel {
+    padding: 14px 17px;
+  }
+
+  .lumora-landing .lumora-growth-stage-panel h2 {
+    font-size: clamp(25px, min(2.35vw, 4vh), 34px);
+  }
+
+  .lumora-landing .lumora-growth-stage-meta {
+    margin-bottom: 5px;
+  }
+
+  .lumora-landing .lumora-growth-stage-tabs button {
+    min-height: 40px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 780px) {
+  .lumora-landing .lumora-growth-intro h1 {
+    font-size: clamp(54px, min(5.8vw, 9.6vh), 74px);
+  }
+
+  .lumora-landing .lumora-growth-lead {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .lumora-landing .lumora-pill {
+    min-height: 40px;
+    padding-block: 8px;
+  }
+
+  .lumora-landing .lumora-growth-stage-panel {
+    max-width: 400px;
+    padding: 12px 15px;
+  }
+
+  .lumora-landing .lumora-growth-stage-panel h2 {
+    font-size: 28px;
+  }
+
+  .lumora-landing .lumora-growth-stage-body {
+    font-size: 13px;
+  }
+
+  .lumora-landing .lumora-growth-stage-tabs button {
+    min-height: 37px;
+    padding-block: 5px;
+  }
+}
+
+@media (max-width: 767px) {
+  .lumora-landing .lumora-growth-ui {
+    padding-top: 72px;
+    padding-bottom: 12px;
+  }
+
+  .lumora-landing .lumora-growth-intro h1 {
+    max-width: 10.5ch;
+    font-size: clamp(44px, min(13vw, 9.8vh), 64px);
+  }
+
+  .lumora-landing .lumora-growth-stage-panel {
+    width: 100%;
+    max-width: 100%;
+    padding: 14px 15px;
+    border-radius: 22px;
+  }
+
+  .lumora-landing .lumora-growth-stage-panel h2 {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+
+  .lumora-landing .lumora-growth-stage-body {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
+   SYSTEM CARD CONTRAST FIX
+   Keep all image-card content readable regardless of image tone.
+   ========================================================= */
+.lumora-landing .system-card,
+.lumora-landing .system-card--forest,
+.lumora-landing .system-card--moss,
+.lumora-landing .system-card--sage,
+.lumora-landing .system-card--lime {
+  color: #fff;
+}
+
+.lumora-landing .system-card .system-card-overlay,
+.lumora-landing .system-card--forest .system-card-overlay,
+.lumora-landing .system-card--moss .system-card-overlay,
+.lumora-landing .system-card--sage .system-card-overlay,
+.lumora-landing .system-card--lime .system-card-overlay {
+  background:
+    linear-gradient(180deg,
+      rgba(4, 14, 9, .24) 0%,
+      rgba(4, 14, 9, .08) 32%,
+      rgba(4, 14, 9, .48) 58%,
+      rgba(4, 14, 9, .94) 100%);
+}
+
+.lumora-landing .system-card-top span {
+  color: rgba(255,255,255,.94);
+  border-color: rgba(255,255,255,.58);
+  background: rgba(5, 17, 10, .48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.lumora-landing .system-card-top b {
+  color: rgba(255,255,255,.82);
+  text-shadow: 0 1px 16px rgba(0,0,0,.55);
+}
+
+.lumora-landing .system-card-bottom small {
+  color: #dff4b3;
+  text-shadow: 0 1px 14px rgba(0,0,0,.6);
+}
+
+.lumora-landing .system-card-bottom h3 {
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0,0,0,.5);
+}
+
+.lumora-landing .system-card-bottom p {
+  color: rgba(255,255,255,.88);
+  text-shadow: 0 1px 14px rgba(0,0,0,.48);
+}
+
+.lumora-landing .system-card-art svg {
+  color: rgba(255,255,255,.8);
+  opacity: .1;
+}
+
+.lumora-landing .system-card:hover .system-card-art svg,
+.lumora-landing .system-card.is-hovered .system-card-art svg,
+.lumora-landing .system-card.is-active .system-card-art svg {
+  opacity: .16;
+}
+
+@media (max-width: 720px) {
+  .lumora-landing .system-card .system-card-overlay,
+  .lumora-landing .system-card--forest .system-card-overlay,
+  .lumora-landing .system-card--moss .system-card-overlay,
+  .lumora-landing .system-card--sage .system-card-overlay,
+  .lumora-landing .system-card--lime .system-card-overlay {
+    background:
+      linear-gradient(180deg,
+        rgba(4, 14, 9, .2) 0%,
+        rgba(4, 14, 9, .08) 28%,
+        rgba(4, 14, 9, .58) 56%,
+        rgba(4, 14, 9, .96) 100%);
+  }
+}
+
+/* ========================================================================== */
+/* Florivow × Savee — dark editorial chapters over Apple-light architecture */
+/* Scroll-controlled growth film and all existing functionality are retained. */
+/* ========================================================================== */
+.lumora-landing {
+  --savee-obsidian: #050505;
+  --savee-charcoal: #151515;
+  --savee-graphite: #1e1e1e;
+  --savee-paper: #fdfdfd;
+  --savee-pearl: #d4d4d4;
+  --savee-ash: #a3a3a3;
+  --savee-stone: #737373;
+  --savee-slate: #2f2f2f;
+  --savee-radius: 14px;
+  --savee-pill: 9999px;
+}
+
+/* Hero: Savee's gallery confidence, Florivow's living film. */
+.lumora-landing .lumora-growth-hero,
+.lumora-landing .lumora-growth-sticky {
+  background: var(--savee-obsidian);
+}
+
+.lumora-landing .lumora-growth-veil {
+  background:
+    linear-gradient(180deg, rgba(5,5,5,.52) 0%, rgba(5,5,5,.08) 34%, rgba(5,5,5,.12) 57%, rgba(5,5,5,.82) 100%),
+    linear-gradient(90deg, rgba(5,5,5,.72) 0%, rgba(5,5,5,.28) 42%, rgba(5,5,5,.02) 76%);
+}
+
+.lumora-landing .lumora-growth-intro h1 {
+  max-width: 10.4ch;
+  color: var(--savee-paper);
+  font-size: clamp(58px, min(7vw, 10.2vh), 96px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: .94;
+  text-shadow: 0 2px 24px rgba(0,0,0,.24);
+}
+
+.lumora-landing .lumora-growth-lead {
+  color: rgba(253,253,253,.74);
+  font-size: 18px;
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+
+.lumora-landing .lumora-growth-eyebrow,
+.lumora-landing .lumora-glass-chip {
+  color: rgba(253,253,253,.72);
+}
+
+.lumora-landing .lumora-glass-chip {
+  border-color: rgba(253,253,253,.2);
+  border-radius: var(--savee-pill);
+  background: rgba(5,5,5,.36);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.lumora-landing .lumora-growth-stage-panel {
+  width: min(100%, 430px);
+  max-width: 430px;
+  padding: 18px 20px;
+  border: 1px solid rgba(253,253,253,.1);
+  border-radius: var(--savee-radius);
+  color: var(--savee-paper);
+  background: rgba(5,5,5,.88);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.lumora-landing .lumora-growth-stage-panel h2 {
+  color: var(--savee-paper);
+  font-size: clamp(28px, min(2.7vw, 4.4vh), 38px);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.04;
+}
+
+.lumora-landing .lumora-growth-stage-body {
+  color: rgba(212,212,212,.78);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.lumora-landing .lumora-growth-stage-meta p {
+  color: var(--savee-ash);
+  font-size: 13px;
+}
+
+.lumora-landing .lumora-growth-stage-tabs button {
+  min-height: 40px;
+  border: 1px solid rgba(253,253,253,.14);
+  border-radius: var(--savee-pill);
+  color: rgba(253,253,253,.66);
+  background: rgba(21,21,21,.72);
+  box-shadow: none;
+}
+
+.lumora-landing .lumora-growth-stage-tabs button:hover {
+  color: var(--savee-paper);
+  border-color: rgba(253,253,253,.32);
+  background: var(--savee-graphite);
+  transform: none;
+}
+
+.lumora-landing .lumora-growth-stage-tabs button.active {
+  color: var(--savee-obsidian);
+  border-color: var(--savee-paper);
+  background: var(--savee-paper);
+}
+
+.lumora-landing .lumora-growth-scroll-meter {
+  color: rgba(253,253,253,.52);
+}
+
+.lumora-landing .lumora-growth-scroll-track {
+  background: rgba(253,253,253,.18);
+}
+
+.lumora-landing .lumora-growth-scroll-track i {
+  background: var(--savee-paper);
+}
+
+/* The navigation remains type floating directly over the dark film. */
+.lumora-landing .lumora-public-header {
+  color: var(--savee-paper);
+}
+
+.lumora-landing .lumora-public-header-inner {
+  min-height: 64px;
+}
+
+.lumora-landing .lumora-public-brand,
+.lumora-landing .lumora-public-nav button {
+  color: var(--savee-paper);
+}
+
+.lumora-landing .lumora-menu-button {
+  border: 1px solid rgba(253,253,253,.24);
+  border-radius: var(--savee-pill);
+  color: var(--savee-paper);
+  background: rgba(5,5,5,.34);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.lumora-landing .lumora-menu-button:hover {
+  border-color: rgba(253,253,253,.46);
+  background: var(--savee-graphite);
+  transform: none;
+}
+
+/* Apple-light architecture remains neutral and product-led. */
+.lumora-landing .lumora-about,
+.lumora-landing .lumora-systems,
+.lumora-landing .lumora-faq {
+  background: var(--apple-paper);
+}
+
+.lumora-landing .lumora-process,
+.lumora-landing .lumora-features {
+  background: var(--apple-canvas);
+}
+
+/* Savee-style editorial pause: one uninterrupted dark chapter. */
+.lumora-landing .lumora-return-story {
+  padding-block: clamp(96px, 9vw, 128px);
+  color: var(--savee-paper);
+  background: var(--savee-obsidian);
+}
+
+.lumora-landing .lumora-return-card {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--savee-radius);
+  background: var(--savee-charcoal);
+  box-shadow: none;
+}
+
+.lumora-landing .lumora-return-copy {
+  min-height: 36rem;
+  color: var(--savee-paper);
+  background: var(--savee-obsidian);
+}
+
+.lumora-landing .lumora-return-copy h2 {
+  max-width: 9ch;
+  color: var(--savee-paper);
+  font-size: clamp(60px, 7vw, 96px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: .96;
+}
+
+.lumora-landing .lumora-return-copy h2 em {
+  color: #b9dc98;
+}
+
+.lumora-landing .lumora-return-copy .lumora-kicker-public {
+  color: #b9dc98;
+}
+
+.lumora-landing .lumora-return-copy > p:last-of-type {
+  max-width: 38rem;
+  color: var(--savee-pearl);
+  font-size: clamp(18px, 1.7vw, 21px);
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+
+.lumora-landing .lumora-return-chips span {
+  padding: 8px 13px;
+  border: 1px solid rgba(253,253,253,.22);
+  border-radius: var(--savee-pill);
+  color: var(--savee-pearl);
+  background: transparent;
+}
+
+.lumora-landing .lumora-return-visual {
+  color: var(--savee-paper);
+  background: var(--savee-charcoal);
+}
+
+.lumora-landing .lumora-return-visual::after {
+  display: none;
+}
+
+.lumora-landing .lumora-week-heading span,
+.lumora-landing .lumora-week-heading b {
+  color: var(--savee-pearl);
+}
+
+.lumora-landing .lumora-week-day,
+.lumora-landing .lumora-return-outcome {
+  border: 0;
+  border-radius: var(--savee-radius);
+  color: var(--savee-paper);
+  background: var(--savee-graphite);
+  box-shadow: none;
+}
+
+.lumora-landing .lumora-week-day span,
+.lumora-landing .lumora-week-day b,
+.lumora-landing .lumora-return-outcome small,
+.lumora-landing .lumora-return-outcome strong {
+  color: inherit;
+}
+
+.lumora-landing .lumora-week-day.open {
+  color: var(--savee-ash);
+  background: #191919;
+}
+
+.lumora-landing .lumora-week-day.paused {
+  color: var(--savee-pearl);
+  background: #242424;
+}
+
+.lumora-landing .lumora-week-day.done {
+  color: var(--savee-paper);
+  background: var(--bloom-accent);
+}
+
+.lumora-landing .lumora-week-day.today {
+  color: var(--savee-obsidian);
+  background: #cfe6a3;
+}
+
+.lumora-landing .lumora-week-day:hover,
+.lumora-landing .lumora-week-day.is-selected {
+  outline: 1px solid rgba(253,253,253,.55);
+  outline-offset: 2px;
+  box-shadow: none;
+  transform: translateY(-3px);
+}
+
+.lumora-landing .lumora-return-sprout,
+.lumora-landing .lumora-return-cta {
+  color: var(--savee-paper);
+  background: var(--bloom-accent);
+}
+
+/* Dark finale: large type, flat charcoal surfaces, no elevation effects. */
+.lumora-landing .lumora-stats-wrap {
+  padding-block: clamp(96px, 9vw, 128px) clamp(72px, 7vw, 96px);
+  color: var(--savee-paper);
+  background: var(--savee-obsidian);
+}
+
+.lumora-landing .lumora-stats-panel {
+  width: min(calc(100% - 48px), 1200px);
+}
+
+.lumora-landing .lumora-stats-heading {
+  margin-bottom: 48px;
+}
+
+.lumora-landing .lumora-stats-heading h2 {
+  max-width: 11ch;
+  color: var(--savee-paper);
+  font-size: clamp(60px, 7vw, 96px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: .96;
+}
+
+.lumora-landing .lumora-stats-heading > p {
+  color: var(--savee-pearl);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.lumora-landing .lumora-stats-heading .lumora-kicker-public {
+  color: var(--savee-ash);
+}
+
+.lumora-landing .lumora-stats-grid {
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--savee-slate);
+  border-radius: var(--savee-radius);
+  background: var(--savee-slate);
+}
+
+.lumora-landing .lumora-stats-grid > div {
+  min-height: 11rem;
+  padding: 24px;
+  color: var(--savee-paper);
+  background: var(--savee-charcoal);
+}
+
+.lumora-landing .lumora-stats-grid strong {
+  color: var(--savee-paper);
+  font-size: clamp(48px, 5.2vw, 72px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.lumora-landing .lumora-stats-grid span {
+  max-width: 18ch;
+  color: var(--savee-ash);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.lumora-landing .lumora-public-footer {
+  padding-top: clamp(72px, 8vw, 112px);
+  border-top: 1px solid var(--savee-slate);
+  border-radius: 0;
+  color: var(--savee-paper);
+  background: var(--savee-obsidian);
+}
+
+.lumora-landing .lumora-footer-cta {
+  gap: clamp(32px, 6vw, 80px);
+  padding-bottom: clamp(64px, 8vw, 96px);
+  border-color: var(--savee-slate);
+}
+
+.lumora-landing .lumora-footer-cta h2 {
+  max-width: 11ch;
+  color: var(--savee-paper);
+  font-size: clamp(60px, 7vw, 96px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: .96;
+}
+
+.lumora-landing .lumora-footer-cta p {
+  color: var(--savee-pearl);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.lumora-landing .lumora-footer-button {
+  color: var(--savee-paper) !important;
+  background: var(--bloom-accent);
+}
+
+.lumora-landing .lumora-footer-button:hover {
+  color: var(--savee-paper) !important;
+  background: var(--bloom-accent-hover);
+}
+
+.lumora-landing .lumora-footer-links {
+  border-color: var(--savee-slate);
+}
+
+.lumora-landing .lumora-footer-links > div > span,
+.lumora-landing .lumora-footer-bottom {
+  color: var(--savee-stone);
+}
+
+.lumora-landing .lumora-footer-links button,
+.lumora-landing .lumora-footer-links a {
+  color: var(--savee-pearl);
+}
+
+.lumora-landing .lumora-footer-links button:hover,
+.lumora-landing .lumora-footer-links a:hover {
+  color: var(--savee-paper);
+}
+
+.lumora-landing .lumora-footer-watermark {
+  color: rgba(253,253,253,.025);
+}
+
+/* Full-screen menu uses Savee's near-black gallery canvas. */
+.lumora-landing .lumora-nav-overlay {
+  color: var(--savee-paper);
+  background: var(--savee-obsidian);
+}
+
+.lumora-landing .lumora-overlay-header {
+  border-color: var(--savee-slate);
+}
+
+.lumora-landing .lumora-overlay-header > button {
+  border: 1px solid rgba(253,253,253,.22);
+  border-radius: var(--savee-pill);
+  color: var(--savee-paper);
+  background: transparent;
+}
+
+.lumora-landing .lumora-overlay-content nav button {
+  border-color: var(--savee-slate);
+  color: var(--savee-paper);
+}
+
+.lumora-landing .lumora-overlay-content nav button:hover {
+  color: #b9dc98;
+}
+
+.lumora-landing .lumora-overlay-note {
+  color: var(--savee-ash);
+}
+
+/* Mobile keeps the same hierarchy while avoiding oversized dark chapters. */
+@media (max-width: 760px) {
+  .lumora-landing .lumora-growth-intro h1 {
+    font-size: clamp(46px, min(13vw, 9.6vh), 64px);
+    line-height: .96;
+  }
+
+  .lumora-landing .lumora-growth-stage-panel {
+    border-radius: var(--savee-radius);
+  }
+
+  .lumora-landing .lumora-growth-stage-tabs button {
+    border-radius: var(--savee-pill);
+  }
+
+  .lumora-landing .lumora-return-copy {
+    min-height: 30rem;
+  }
+
+  .lumora-landing .lumora-return-copy h2,
+  .lumora-landing .lumora-stats-heading h2,
+  .lumora-landing .lumora-footer-cta h2 {
+    font-size: clamp(48px, 14vw, 64px);
+    line-height: .96;
+  }
+
+  .lumora-landing .lumora-return-story,
+  .lumora-landing .lumora-stats-wrap {
+    padding-block: 80px;
+  }
+
+  .lumora-landing .lumora-stats-panel {
+    width: min(calc(100% - 24px), 1200px);
+  }
+
+  .lumora-landing .lumora-stats-grid > div {
+    min-height: 9rem;
+  }
+}

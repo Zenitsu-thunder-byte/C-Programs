@@ -1,0 +1,4568 @@
+/* Florivow 1.61 — final workspace compatibility layer.
+ * Exact source order is preserved. Future edits belong in domain owners;
+ * this bridge exists so legacy release files no longer grow the manifest.
+ */
+
+/* Source: phase104-expert-ux-repair.css */
+/* Florivow 1.49 — focused expert UX repair.
+   Activity photography belongs to Today/Habits; botanical artwork remains in Garden.
+   The Garden ecosystem navigation now has identical geometry on every route. */
+
+/* --- Habit photography and expanded detail clarity --- */
+.habit-list-card .habit-card-image > img {
+  object-position: center 34% !important;
+}
+
+.habit-detail-media {
+  min-height: 12.5rem !important;
+  background: #173522;
+}
+
+.habit-detail-media img {
+  object-position: center 34% !important;
+  filter: saturate(.96) brightness(.76) contrast(1.02) !important;
+}
+
+.habit-detail-media::after {
+  background:
+    linear-gradient(90deg, rgba(5, 22, 12, .82) 0%, rgba(5, 22, 12, .5) 43%, rgba(5, 22, 12, .08) 100%),
+    linear-gradient(0deg, rgba(5, 22, 12, .36), transparent 58%) !important;
+}
+
+.habit-detail-media > div {
+  min-height: 12.5rem !important;
+  max-width: 28rem;
+  padding: 1.2rem 1.35rem !important;
+}
+
+.habit-detail-media > div > span {
+  display: grid;
+  width: 2.45rem;
+  height: 2.45rem;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: .82rem;
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(8px);
+}
+
+.habit-detail-media > div small {
+  margin-top: .75rem !important;
+  color: rgba(255,255,255,.7) !important;
+}
+
+.habit-detail-media > div b {
+  max-width: 23rem;
+  font-size: clamp(1.25rem, 2vw, 1.7rem) !important;
+  line-height: 1.08;
+}
+
+.habit-detail-media > div em {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .55rem;
+  padding: .36rem .55rem;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px;
+  color: rgba(255,255,255,.78);
+  background: rgba(7,28,15,.34);
+  font-size: .61rem;
+  font-style: normal;
+  font-weight: 750;
+  backdrop-filter: blur(8px);
+}
+
+/* --- One Garden ecosystem bar on Garden, Seed Bank and Harvest --- */
+.garden-window-section-tabs {
+  display: block !important;
+  width: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.garden-window-section-tabs .garden-ecosystem-tabs.workspace-section-tabs {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 3.65rem !important;
+  padding: .32rem !important;
+  border: 1px solid rgba(50, 91, 58, .1) !important;
+  border-radius: 1.15rem !important;
+  background: rgba(246, 250, 237, .92) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.92), 0 .65rem 1.45rem rgba(34,75,43,.07) !important;
+}
+
+/* Garden-only status is separated from navigation and floats over the scene. */
+.bush-garden-scene > .garden-window-context-bar {
+  position: absolute !important;
+  top: .65rem;
+  
+  z-index: 34 !important;
+  display: flex;
+  align-items: center;
+  gap: .38rem;
+  
+  border: 1px solid rgba(255,255,255,.7);
+  
+  background: rgba(250, 252, 243, .86);
+  box-shadow: 0 .5rem 1.25rem rgba(31,72,40,.12);
+  backdrop-filter: blur(12px) saturate(125%);
+}
+
+.bush-garden-scene > .garden-window-context-bar .garden-live-summary {
+  padding: 0;
+}
+
+.bush-garden-scene > .garden-window-context-bar .garden-live-summary > span {
+  min-width: 3.65rem;
+  background: rgba(232, 240, 222, .9);
+}
+
+.bush-garden-scene > .garden-window-context-bar .garden-ambience-toggle {
+  min-height: 2.35rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .habit-detail-media,
+  .habit-detail-media > div {  }
+
+  .bush-garden-scene > .garden-window-context-bar {
+    top: .45rem;
+    right: .45rem;
+    gap: .22rem;
+    padding: .22rem;
+  }
+
+  .bush-garden-scene > .garden-window-context-bar .garden-live-summary > span {
+    min-width: 2.35rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .habit-detail-media img { object-position: center 28% !important; }
+
+  .garden-window-section-tabs .garden-ecosystem-tabs.workspace-section-tabs {
+    min-height: 3.1rem !important;
+    padding: .24rem !important;
+    border-radius: .95rem !important;
+  }
+
+  .bush-garden-scene > .garden-window-context-bar .garden-live-summary {
+    display: none;
+  }
+
+  .bush-garden-scene > .garden-window-context-bar .garden-ambience-toggle span {
+    display: none;
+  }
+
+  .bush-garden-scene > .garden-window-context-bar .garden-ambience-toggle {
+    width: 2.3rem;
+    min-width: 2.3rem;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .habit-list-card .habit-card-image > img { transition: none !important; }
+}
+
+/* Source: release-150-polish.css */
+/* Florivow 1.50 — consolidated release polish.
+   This file owns the final geometry for activity photography, the Garden
+   ecosystem switcher, and high-frequency interactive controls. */
+
+/* Activity photography is always presented as an activity, never as plant art. */
+.habit-manager-list {
+  display: grid !important;
+  
+  
+}
+
+.habit-manager-row.habit-list-card {
+  width: 100%;
+  
+}
+
+.habit-list-card .habit-card-image,
+.today-mission-photo-wrap,
+.today-focus-photo {
+  isolation: isolate;
+  background: #eaf1e7;
+}
+
+.habit-list-card .habit-card-image > img,
+.habit-detail-media img,
+.today-mission-photo,
+.today-focus-photo-image {
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+.habit-list-card .habit-card-image > img,
+.today-mission-photo,
+.today-focus-photo-image {
+  filter: saturate(1.02) contrast(1.015);
+}
+
+.habit-detail-media {
+  overflow: hidden;
+}
+
+/* Keep Today useful at a glance instead of allowing the focus card to dominate. */
+.today-focus-card {
+  
+  
+  
+}
+
+.today-focus-photo {
+  
+  
+}
+
+.today-focus-card h2 {
+  
+  
+}
+
+.today-mission-card {
+  
+}
+
+/* Garden route navigation now uses the same normal-flow bar as Seed Bank and Harvest. */
+.garden-route-tabs-shell {
+  position: relative;
+  z-index: 36;
+  
+  
+}
+
+.garden-route-tabs-shell .garden-ecosystem-tabs.workspace-section-tabs {
+  
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.garden-window-body.is-streamlined {
+  
+  padding-top: .72rem;
+}
+
+/* Frequent actions must feel immediate and remain touch-safe. */
+.habit-card-start,
+.today-mission-action,
+.garden-action-dock__actions button,
+.bush-patch-action-menu button,
+.garden-ambience-toggle {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.habit-card-start:active,
+.today-mission-action:active,
+.garden-action-dock__actions button:active,
+.bush-patch-action-menu button:active {
+  transform: scale(.98);
+}
+
+/* Avoid paying layout/paint cost for large catalogue cards before they approach view. */
+.seed-bank-card,
+.collection-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 26rem;
+}
+
+@media (max-width: 1080px) {
+  .today-focus-card {
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  }
+
+  .today-focus-progress {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .today-focus-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .today-focus-photo {
+    min-height: 12.5rem;
+    max-height: 15rem;
+  }
+
+  .garden-route-tabs-shell {
+    padding: .5rem .5rem 0;
+  }
+
+  .garden-route-tabs-shell .garden-ecosystem-tabs .workspace-section-tab small {
+    display: none !important;
+  }
+
+  .garden-window-body.is-streamlined {
+    padding-top: .5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .habit-list-info {
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+  }
+
+  .habit-list-card .habit-card-image {
+    width: 4.6rem;
+    height: 4.6rem;
+  }
+
+  .garden-route-tabs-shell .garden-ecosystem-tabs .workspace-section-tab {
+    grid-template-columns: 1.5rem minmax(0, 1fr) !important;
+    gap: .35rem !important;
+    padding-inline: .38rem !important;
+  }
+
+  .garden-route-tabs-shell .garden-ecosystem-tabs .workspace-section-tab > span {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .habit-card-start:active,
+  .today-mission-action:active,
+  .garden-action-dock__actions button:active,
+  .bush-patch-action-menu button:active {
+    transform: none;
+  }
+}
+
+/* Source: phase105-tile-workspace-redesign.css */
+/* Florivow 1.51 — all-at-a-glance tile workspaces.
+   This final layer restores the photo-tile system that earlier release
+   overrides flattened into horizontal rows. */
+
+/* Today: compact overview followed by every mission in a responsive grid. */
+.today-dashboard {
+  gap: 1.2rem;
+}
+
+.today-overview-grid {
+  grid-template-columns: minmax(0, 1.55fr) minmax(17rem, .75fr);
+  gap: 1rem;
+}
+
+.today-focus-card {
+  min-height: 15.5rem;
+  grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr) minmax(10rem, 13rem);
+  gap: 1.15rem;
+  padding: 1rem;
+  border-radius: 24px;
+}
+
+.today-focus-photo {
+  min-height: 13.5rem;
+  max-height: 13.5rem;
+  border-radius: 18px;
+}
+
+.today-focus-card h2 {
+  max-width: 18ch;
+  margin-top: .65rem;
+  font-size: clamp(1.75rem, 2.45vw, 2.8rem);
+  line-height: .98;
+}
+
+.today-focus-card > .today-focus-copy > p {
+  margin-top: .75rem;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+.today-focus-action {
+  min-height: 2.9rem;
+  margin-top: 1rem;
+}
+
+.today-focus-summary {
+  margin-top: 1rem;
+}
+
+.today-missions-section {
+  gap: .9rem;
+}
+
+.today-filter-row,
+.habits-filter-tabs {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.today-mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.today-mission-card {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: start;
+  gap: 0;
+  overflow: visible;
+  padding: 0;
+  border: 1px solid rgba(45, 78, 51, .14);
+  border-radius: 20px;
+  background: rgba(255, 255, 253, .98);
+  box-shadow: 0 12px 28px rgba(30, 54, 34, .075);
+}
+
+.today-mission-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px rgba(30, 54, 34, .12);
+}
+
+.today-mission-card.is-expanded {
+  grid-column: 1 / -1;
+  transform: none;
+  border-color: rgba(38, 94, 51, .34);
+  box-shadow: 0 20px 44px rgba(27, 60, 35, .13);
+}
+
+.today-mission-card-main {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 19px 19px 0 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+}
+
+.today-mission-card-main:focus-visible {
+  outline: 3px solid rgba(45, 122, 69, .4);
+  outline-offset: 3px;
+}
+
+.today-mission-photo-wrap {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.55 / 1;
+  overflow: hidden;
+  border-radius: 19px 19px 0 0;
+}
+
+.today-mission-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .42s cubic-bezier(.2, .7, .2, 1);
+}
+
+.today-mission-card:hover .today-mission-photo {
+  transform: scale(1.035);
+}
+
+.today-mission-content {
+  display: block;
+  min-width: 0;
+  padding: .85rem .9rem .7rem;
+}
+
+.today-mission-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+
+.today-mission-title-row svg {
+  flex: 0 0 auto;
+  color: #72907a;
+  transition: transform .2s ease;
+}
+
+.today-mission-card.is-expanded .today-mission-title-row svg {
+  transform: rotate(90deg);
+}
+
+.today-mission-card h4 {
+  margin-top: .6rem;
+  font-size: 1rem;
+}
+
+.today-mission-note {
+  display: -webkit-box;
+  min-height: 2.4rem;
+  margin-top: .38rem;
+  overflow: hidden;
+  color: var(--dashboard-muted);
+  font-size: .75rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.today-mission-meta {
+  gap: .45rem .75rem;
+  font-size: .75rem;
+}
+
+.today-mission-timer-state > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  font-size: .75rem;
+}
+
+.today-mission-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem;
+  padding: .7rem .9rem .9rem;
+  border-top: 1px solid rgba(45, 78, 51, .08);
+}
+
+.today-mission-action {
+  min-width: 0;
+  min-height: 2.85rem;
+  width: 100%;
+}
+
+.today-mission-menu-trigger {
+  width: 2.85rem;
+  height: 2.85rem;
+}
+
+.today-mission-detail {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(13rem, 1.2fr) minmax(20rem, 1.5fr) auto;
+  align-items: center;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 1rem;
+  border-top: 1px solid rgba(45, 78, 51, .12);
+  border-radius: 0 0 19px 19px;
+  background: linear-gradient(135deg, #f8faf5, #eef5e8);
+}
+
+.today-mission-detail-copy small,
+.habit-detail-description small {
+  display: block;
+  color: #4a7c55;
+  font-size: .75rem;
+  font-weight: 850;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.today-mission-detail-copy h5 {
+  margin: .25rem 0 0;
+  color: #19301f;
+  font-size: 1.15rem;
+}
+
+.today-mission-detail-copy p,
+.habit-detail-description p {
+  margin: .4rem 0 0;
+  color: #657169;
+  font-size: .82rem;
+  line-height: 1.6;
+}
+
+.today-mission-detail-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+}
+
+.today-mission-detail-meta > span {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto 1fr;
+  gap: .15rem .4rem;
+  align-items: center;
+  padding: .65rem;
+  border: 1px solid rgba(45, 78, 51, .1);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .74);
+}
+
+.today-mission-detail-meta svg {
+  grid-row: 1 / span 2;
+  color: #3f7c4d;
+}
+
+.today-mission-detail-meta small {
+  color: #7c887f;
+  font-size: .75rem;
+}
+
+.today-mission-detail-meta b {
+  overflow: hidden;
+  color: #263e2c;
+  font-size: .75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.today-mission-detail-actions {
+  display: grid;
+  min-width: 10rem;
+  gap: .5rem;
+}
+
+.today-mission-detail-actions button {
+  min-height: 2.8rem;
+  justify-content: center;
+}
+
+/* Habits: image tiles by default; the selected tile becomes the full-width detail. */
+.habit-manager-list {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)) !important;
+  gap: 1rem !important;
+  padding: 1rem !important;
+  background: linear-gradient(180deg, #fafcf7, #f2f6ed);
+}
+
+.habit-manager-row.habit-list-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(31, 57, 35, .075);
+}
+
+.habit-manager-row.habit-list-card.is-open {
+  grid-column: 1 / -1;
+  border-color: rgba(38, 94, 51, .32);
+  box-shadow: 0 20px 44px rgba(27, 60, 35, .13);
+}
+
+.habit-list-summary {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+}
+
+.habit-list-info {
+  display: block;
+  min-width: 0;
+  text-align: left;
+}
+
+.habit-list-card .habit-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.45 / 1;
+  border: 0;
+  border-radius: 19px 19px 0 0;
+}
+
+.habit-list-copy {
+  display: block;
+  padding: .85rem .9rem .7rem;
+}
+
+.habit-list-copy > b {
+  font-size: 1rem;
+}
+
+.habit-list-copy > em {
+  display: -webkit-box;
+  min-height: 2.25rem;
+  margin-top: .4rem;
+  overflow: hidden;
+  font-size: .74rem;
+  line-height: 1.5;
+  text-overflow: initial;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.habit-list-badges small,
+.habit-list-reward,
+.habit-list-progress-label {
+  font-size: .75rem;
+}
+
+.habit-list-progress {
+  width: 100%;
+}
+
+.habit-list-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem;
+  margin-top: auto;
+  padding: .7rem .9rem .9rem;
+  border-top: 1px solid rgba(45, 78, 51, .08);
+}
+
+.habit-list-card .habit-card-start {
+  min-width: 0;
+  min-height: 2.85rem;
+  width: 100%;
+  margin: 0;
+  white-space: normal;
+}
+
+.habit-list-menu {
+  width: 2.85rem;
+  height: 2.85rem;
+}
+
+.habit-list-card .habit-manager-detail {
+  position: static;
+  display: grid !important;
+  grid-template-columns: minmax(14rem, .7fr) minmax(0, 1.5fr);
+  overflow: hidden;
+  border-top: 1px solid rgba(45, 78, 51, .12);
+  border-radius: 0 0 19px 19px;
+  background: linear-gradient(135deg, #f8faf5, #edf5e8);
+}
+
+.habit-detail-media,
+.habit-detail-media > div {
+  min-height: 18rem !important;
+}
+
+.habit-detail-content {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.habit-detail-description {
+  padding-bottom: .85rem;
+  border-bottom: 1px solid rgba(45, 78, 51, .11);
+}
+
+.habit-detail-week,
+.habit-detail-actions {
+  margin-top: 0;
+}
+
+.habit-detail-actions {
+  grid-template-columns: minmax(12rem, auto) minmax(0, 1fr);
+}
+
+.habit-detail-actions > .lumora-primary-button {
+  min-height: 3rem;
+  justify-content: center;
+}
+
+.habit-secondary-actions {
+  justify-content: flex-end;
+}
+
+/* Garden: one dominant plot canvas and one compact status system. */
+.garden-window {
+  
+}
+
+.garden-window-body.is-streamlined {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  
+  gap: .5rem;
+  
+  
+}
+
+.garden-window-panel {
+  display: none !important;
+}
+
+.bush-garden-scene {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  
+}
+
+.bush-garden-scene > .garden-window-context-bar {
+  right: .75rem;
+  left: .75rem;
+  min-height: 3.15rem;
+  padding: .42rem .5rem;
+  border-radius: 15px;
+}
+
+.garden-live-summary {
+  flex-wrap: wrap;
+  gap: .3rem;
+}
+
+.garden-live-summary > span {
+  min-width: 4.45rem;
+  min-height: 2.25rem;
+  padding: .35rem .5rem;
+}
+
+.garden-live-summary > span.is-thirsty {
+  color: #246988;
+  background: #e5f4f8;
+}
+
+.garden-live-summary > span.is-thirsty svg {
+  color: #2f86aa;
+}
+
+.garden-live-summary small,
+.bush-plot-info small,
+.bush-info-state {
+  font-size: .75rem;
+}
+
+.bush-plot-grid {
+  
+  
+  
+  
+}
+
+.bush-plot {
+  min-width: 0;
+  
+  
+}
+
+.bush-plot::before {
+  border-color: rgba(244, 250, 225, .72) !important;
+  
+  
+}
+
+.bush-plot.is-selected::before {
+  
+  
+}
+
+.bush-plot.is-ready::before {
+  
+}
+
+.bush-plot-info {
+  
+  
+  
+  
+  
+}
+
+.bush-plot-info b {
+  
+}
+
+.bush-info-state {
+  min-height: 1.8rem;
+  padding: .35rem .5rem;
+}
+
+.bush-empty-touch,
+.bush-plant-touch,
+.bush-locked-touch,
+.bush-fruit-button,
+.bush-patch-action-menu button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.garden-action-dock {
+  min-height: 4.4rem;
+  border-radius: 0 0 20px 20px;
+}
+
+@media (max-width: 1180px) {
+  .today-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .today-focus-card {
+    grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
+  }
+
+  .today-focus-progress {
+    grid-column: 1 / -1;
+  }
+
+  .today-mission-detail {
+    grid-template-columns: minmax(12rem, 1fr) minmax(18rem, 1.5fr);
+  }
+
+  .today-mission-detail-actions {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .garden-window-resources > button:nth-last-child(-n + 2) small {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .today-mission-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .today-mission-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .today-mission-detail-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .habit-manager-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .habit-list-card .habit-manager-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .habit-detail-media,
+  .habit-detail-media > div {
+    min-height: 14rem !important;
+  }
+
+  .bush-plot-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  body.garden-one-screen-active .demo-garden-banner ~ .dashboard-route-stage .garden-one-screen-page {
+    height: calc(100dvh - 9.9rem);
+  }
+
+  .demo-garden-banner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .5rem;
+    margin: .5rem .55rem 0;
+    padding: .5rem;
+    border-radius: 14px;
+  }
+
+  .demo-garden-banner__icon {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .demo-garden-banner__copy b {
+    font-size: .78rem;
+  }
+
+  .demo-garden-banner__copy p {
+    display: none;
+  }
+
+  .demo-garden-banner__actions {
+    grid-column: auto;
+    width: auto;
+  }
+
+  .demo-garden-banner__primary {
+    min-height: 2.5rem;
+    flex: 0 0 auto;
+    padding-inline: .65rem;
+    font-size: .72rem;
+  }
+
+  .demo-garden-banner__dismiss {
+    width: 2.5rem;
+    min-height: 2.5rem;
+  }
+
+  .garden-window {
+    
+    border-radius: 18px;
+  }
+
+  .garden-window-hud {
+    grid-template-columns: auto minmax(0, 1fr);
+    
+    gap: .45rem;
+    padding: .4rem .5rem;
+  }
+
+  .garden-window-brand {
+    grid-column: 1;
+    min-width: 0;
+    gap: .35rem;
+  }
+
+  .garden-window-brand > span {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .garden-window-brand small {
+    display: none;
+  }
+
+  .garden-window-brand b {
+    max-width: 5.5rem;
+    overflow: hidden;
+    font-size: .78rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .garden-window-resources {
+    grid-column: 2;
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .25rem;
+  }
+
+  .garden-window-resources > button {
+    display: grid;
+    min-width: 0;
+    
+    grid-template-columns: auto;
+    grid-template-rows: auto auto;
+    justify-items: center;
+    gap: .1rem;
+    padding: .25rem;
+    
+  }
+
+  .garden-window-resources > button:nth-child(n + 5) {
+    display: none;
+  }
+
+  .garden-window-resources > button svg {
+    grid-row: auto;
+    width: .85rem;
+    height: .85rem;
+  }
+
+  .garden-window-resources > button b {
+    font-size: .72rem;
+  }
+
+  .garden-window-resources > button small {
+    display: none;
+  }
+
+  .garden-route-tabs-shell {
+    
+  }
+
+  .garden-route-tabs-shell .garden-ecosystem-tabs.workspace-section-tabs {
+    
+  }
+
+  .garden-window-body.is-streamlined {
+    min-height: 0;
+    
+  }
+
+  .today-dashboard {
+    gap: .9rem;
+  }
+
+  .today-focus-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: .8rem;
+  }
+
+  .today-focus-photo {
+    min-height: 11rem;
+    max-height: 11rem;
+  }
+
+  .today-focus-progress {
+    display: none;
+  }
+
+  .today-section-head {
+    align-items: stretch;
+  }
+
+  .today-section-actions {
+    width: 100%;
+  }
+
+  .today-section-actions button {
+    flex: 1;
+  }
+
+  .today-mission-grid {
+    gap: .65rem;
+  }
+
+  .today-mission-content {
+    padding: .68rem;
+  }
+
+  .today-mission-tags span {
+    padding: .25rem .35rem;
+    font-size: .75rem;
+  }
+
+  .today-mission-card h4 {
+    font-size: .9rem;
+  }
+
+  .today-mission-note {
+    min-height: 2.15rem;
+    font-size: .75rem;
+  }
+
+  .today-mission-meta {
+    display: grid;
+    gap: .28rem;
+    font-size: .75rem;
+  }
+
+  .today-mission-actions {
+    padding: .55rem .65rem .65rem;
+  }
+
+  .today-mission-action {
+    min-height: 2.75rem;
+    padding-inline: .5rem;
+    font-size: .75rem;
+  }
+
+  .today-mission-detail-meta,
+  .today-mission-detail-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .habit-manager-list {
+    gap: .65rem !important;
+    padding: .65rem !important;
+  }
+
+  .habit-list-copy {
+    padding: .68rem;
+  }
+
+  .habit-list-copy > b {
+    font-size: .9rem;
+  }
+
+  .habit-list-copy > em {
+    font-size: .75rem;
+  }
+
+  .habit-list-badges small,
+  .habit-list-reward,
+  .habit-list-progress-label {
+    font-size: .75rem;
+  }
+
+  .habit-list-actions {
+    padding: .55rem .65rem .65rem;
+  }
+
+  .habit-list-card .habit-card-start {
+    min-height: 2.75rem;
+    padding-inline: .45rem;
+    font-size: .75rem;
+  }
+
+  .habit-detail-content {
+    padding: 1rem;
+  }
+
+  .habit-detail-week {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .habit-detail-week > div:last-child {
+    flex-wrap: wrap;
+  }
+
+  .habit-detail-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .habit-secondary-actions {
+    justify-content: flex-start;
+  }
+
+  .bush-garden-scene > .garden-window-context-bar {
+    right: .4rem;
+    left: .4rem;
+    min-height: 2.8rem;
+  }
+
+  .garden-live-summary > span {
+    min-width: 2.3rem;
+    min-height: 2rem;
+  }
+
+  .garden-live-summary small {
+    display: none;
+  }
+
+  .bush-plot-grid {
+    position: relative;
+    inset: auto;
+    
+    
+    
+    
+  }
+
+  .bush-garden-scene {
+    overflow-x: hidden;
+    overflow-y: auto;
+    
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .bush-garden-scene::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bush-plot-info {
+    right: .25rem;
+    bottom: .3rem;
+    left: .25rem;
+    
+    
+  }
+
+  .bush-plot-info b,
+  .bush-info-state {
+    font-size: .75rem;
+  }
+}
+
+/* Release 1.55 — Seed Bank collectible gallery.
+   Large artwork leads each card, discovery controls remain available during
+   browsing, and every purchase decision exposes growth, yield, XP and effort. */
+.seed-bank-page {
+  row-gap: 1rem !important;
+  padding-top: 1rem !important;
+}
+
+.seed-bank-overview-v2 {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(30rem, .75fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2.4rem) !important;
+  border: 1px solid rgba(208, 235, 180, .16) !important;
+  border-radius: 1.65rem !important;
+  color: #f7f9ef;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(154, 207, 92, .2), transparent 35%),
+    radial-gradient(circle at 92% 115%, rgba(119, 181, 109, .22), transparent 39%),
+    linear-gradient(135deg, #102f22 0%, #19472e 58%, #123a27 100%) !important;
+  box-shadow: 0 1.1rem 3rem rgba(19, 55, 32, .16) !important;
+}
+
+.seed-bank-overview-v2::after {
+  position: absolute;
+  top: -5rem;
+  right: 21%;
+  width: 15rem;
+  height: 15rem;
+  border: 1px solid rgba(230, 244, 199, .08);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem rgba(230, 244, 199, .025), 0 0 0 5rem rgba(230, 244, 199, .018);
+  content: "";
+  pointer-events: none;
+}
+
+.seed-bank-overview-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.seed-bank-overview-copy .lumora-kicker {
+  color: #d6ef9d !important;
+}
+
+.seed-bank-overview-copy h2 {
+  max-width: 14ch;
+  margin: .5rem 0 0;
+  color: #fffef5;
+  font-size: clamp(2rem, 3vw, 3.4rem);
+  font-weight: 650;
+  letter-spacing: -.055em;
+  line-height: .98;
+}
+
+.seed-bank-overview-copy > p:last-of-type {
+  max-width: 60ch;
+  margin: .9rem 0 0;
+  color: rgba(244, 249, 235, .7) !important;
+  font-size: .9rem;
+  line-height: 1.65;
+}
+
+.seed-bank-progress {
+  display: grid;
+  max-width: 34rem;
+  grid-template-columns: minmax(8rem, 1fr) auto;
+  gap: .8rem;
+  align-items: center;
+  margin-top: 1.2rem;
+}
+
+.seed-bank-progress > span {
+  height: .45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .15);
+}
+
+.seed-bank-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8ac453, #d7ef80);
+  box-shadow: 0 0 1rem rgba(197, 232, 112, .35);
+}
+
+.seed-bank-progress small {
+  color: rgba(247, 249, 239, .72) !important;
+  font-size: .75rem !important;
+  font-style: normal;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.seed-bank-overview-metrics {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+}
+
+.seed-bank-overview-metrics > div {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid rgba(242, 251, 220, .12);
+  border-radius: 1.15rem;
+  background: rgba(8, 34, 23, .36);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.seed-bank-overview-metrics > div > span {
+  display: grid;
+  width: 2.3rem;
+  height: 2.3rem;
+  place-items: center;
+  border-radius: .8rem;
+  color: #d7ef9f;
+  background: rgba(210, 238, 157, .1);
+}
+
+.seed-bank-overview-metrics p {
+  margin: .8rem 0 0;
+}
+
+.seed-bank-overview-metrics b,
+.seed-bank-overview-metrics small {
+  display: block;
+}
+
+.seed-bank-overview-metrics b {
+  color: #fffef6;
+  font-size: 1.1rem;
+  letter-spacing: -.025em;
+}
+
+.seed-bank-overview-metrics small {
+  margin-top: .25rem;
+  overflow: hidden;
+  color: rgba(245, 249, 237, .57) !important;
+  font-size: .72rem !important;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
+
+.seed-bank-starter {
+  min-height: 5rem;
+  padding: 1rem 1.2rem !important;
+}
+
+.seed-bank-discovery {
+  position: sticky !important;
+  top: 5.9rem !important;
+  z-index: 90 !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: .65rem !important;
+  padding: .8rem !important;
+  border: 1px solid rgba(39, 81, 49, .1) !important;
+  border-radius: 1.35rem !important;
+  background: rgba(252, 253, 247, .94) !important;
+  box-shadow: 0 .8rem 2.2rem rgba(25, 61, 36, .12) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  backdrop-filter: blur(18px) saturate(1.12);
+}
+
+.seed-bank-discovery-main {
+  display: grid;
+  grid-template-columns: minmax(20rem, 1fr) auto auto;
+  gap: .65rem;
+  align-items: center;
+}
+
+.seed-bank-discovery .seed-search,
+.seed-bank-discovery .seed-sort {
+  min-height: 44px;
+  border: 1px solid rgba(43, 78, 51, .075);
+  background: #f1f5ed;
+}
+
+.seed-bank-discovery .seed-search input {
+  font-size: .82rem;
+}
+
+.seed-bank-discovery .seed-search > button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: .6rem;
+  color: #53695b;
+}
+
+.seed-bank-discovery .seed-filter-group {
+  min-height: 44px;
+  align-items: center;
+}
+
+.seed-bank-discovery .seed-filter-group button {
+  min-height: 36px;
+  font-size: .75rem;
+}
+
+.seed-bank-discovery .seed-sort select {
+  min-width: 10.5rem;
+  font-size: .75rem;
+}
+
+.seed-category-filter {
+  display: flex;
+  gap: .45rem;
+  overflow-x: auto;
+  padding: .1rem 0 .2rem;
+  scrollbar-width: thin;
+}
+
+.seed-category-filter button {
+  display: inline-flex;
+  min-width: max-content;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: 0 .9rem;
+  border: 1px solid rgba(44, 83, 51, .09);
+  border-radius: .85rem;
+  color: #52675a;
+  background: rgba(238, 244, 232, .72);
+  font-size: .75rem;
+  font-weight: 760;
+  transition: border-color .18s ease, color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.seed-category-filter button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(37, 81, 48, .22);
+  color: #214d32;
+}
+
+.seed-category-filter button.is-active {
+  border-color: #1d5334;
+  color: #fff;
+  background: #1d5334;
+  box-shadow: 0 .35rem .9rem rgba(29, 83, 52, .18);
+}
+
+.seed-bank-results {
+  display: flex;
+  min-height: 1.6rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 .25rem;
+}
+
+.seed-bank-results p {
+  margin: 0;
+  color: #657269 !important;
+  font-size: .75rem !important;
+}
+
+.seed-bank-results b {
+  color: #1d4d30;
+}
+
+.seed-bank-results button {
+  min-height: 32px;
+  padding: 0 .6rem;
+  border-radius: .6rem;
+  color: #2e6240;
+  background: #edf3e8;
+  font-size: .72rem;
+  font-weight: 780;
+}
+
+.seed-bank-grid {
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)) !important;
+  gap: 1rem !important;
+}
+
+.seed-bank-card {
+  position: relative;
+  min-height: 31rem;
+  border-radius: 1.45rem !important;
+  box-shadow: 0 .8rem 2.4rem rgba(25, 58, 35, .075) !important;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 31rem;
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), box-shadow .28s ease, border-color .28s ease;
+}
+
+.seed-bank-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1.35rem 3.2rem rgba(25, 58, 35, .15) !important;
+}
+
+.seed-bank-card.rarity-rare,
+.seed-bank-card.rarity-epic,
+.seed-bank-card.rarity-mythic,
+.seed-bank-card.rarity-legendary {
+  box-shadow: 0 .8rem 2.6rem rgba(65, 51, 84, .1) !important;
+}
+
+.seed-bank-card.rarity-legendary:hover {
+  box-shadow: 0 1.4rem 3.4rem rgba(188, 126, 27, .21) !important;
+}
+
+.seed-bank-visual {
+  height: 13.75rem !important;
+  isolation: isolate;
+}
+
+.seed-bank-visual::after {
+  position: absolute;
+  inset: auto 12% 7% 12%;
+  z-index: -1;
+  height: 18%;
+  border-radius: 50%;
+  background: rgba(35, 72, 43, .13);
+  filter: blur(1.1rem);
+  content: "";
+  pointer-events: none;
+}
+
+.seed-bank-visual > div:not(.seed-bank-badge-row) {
+  width: min(88%, 15rem) !important;
+  height: 10.7rem !important;
+  margin-top: 1.25rem !important;
+  border-radius: 1.25rem !important;
+  background: transparent !important;
+}
+
+.seed-bank-visual img {
+  object-fit: contain !important;
+  filter: drop-shadow(0 1rem 1rem rgba(28, 58, 33, .16));
+}
+
+.seed-bank-card.is-unlocked .seed-bank-visual:hover img {
+  transform: scale(1.075) translateY(-2px) !important;
+}
+
+.seed-bank-badge-row {
+  top: .75rem !important;
+  right: .75rem !important;
+  left: .75rem !important;
+}
+
+.seed-bank-category-badge,
+.seed-bank-rarity-badge,
+.seed-bank-lock-badge,
+.seed-bank-owned-badge {
+  min-height: 1.75rem !important;
+  padding: .4rem .65rem !important;
+  font-size: .65rem !important;
+  letter-spacing: .055em;
+}
+
+.seed-bank-owned-badge {
+  position: absolute;
+  bottom: .75rem;
+  left: .75rem;
+  z-index: 31;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  border: 1px solid rgba(37, 94, 49, .13);
+  border-radius: 999px;
+  color: #205934;
+  background: rgba(240, 249, 228, .94);
+  box-shadow: 0 .4rem 1rem rgba(33, 73, 40, .1);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.seed-bank-lock-badge {
+  right: .75rem !important;
+  bottom: .75rem !important;
+}
+
+.seed-bank-card-copy {
+  padding: 1rem !important;
+}
+
+.seed-bank-title small {
+  color: #587260 !important;
+  font-size: .7rem !important;
+}
+
+.seed-bank-title h3 {
+  margin-top: .25rem !important;
+  font-size: 1.25rem !important;
+}
+
+.seed-bank-price {
+  min-width: 3.7rem !important;
+  padding: .55rem .65rem !important;
+  font-size: 1rem !important;
+}
+
+.seed-bank-price span {
+  font-size: .65rem !important;
+}
+
+.seed-bank-card-copy > p {
+  min-height: 2.7rem !important;
+  margin-top: .65rem !important;
+  color: #657169 !important;
+  font-size: .78rem !important;
+  line-height: 1.55 !important;
+}
+
+.seed-bank-facts {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem !important;
+  margin-top: .8rem !important;
+}
+
+.seed-bank-facts span {
+  display: grid !important;
+  min-width: 0;
+  grid-template-columns: 1.2rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: .35rem !important;
+  align-items: center;
+  padding: .55rem .65rem !important;
+  border: 1px solid rgba(37, 79, 46, .06);
+  border-radius: .8rem !important;
+  background: #f1f5ed !important;
+}
+
+.seed-bank-facts span > svg {
+  grid-row: 1 / 3;
+  color: #39704a;
+}
+
+.seed-bank-facts small,
+.seed-bank-facts b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seed-bank-facts small {
+  color: #77827a !important;
+  font-size: .65rem !important;
+  font-weight: 650;
+}
+
+.seed-bank-facts b {
+  color: #263b2d;
+  font-size: .75rem;
+}
+
+.seed-bank-harvest-pattern {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .6rem;
+  color: #53705d;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.seed-bank-actions {
+  gap: .5rem !important;
+  padding-top: .8rem !important;
+}
+
+.seed-bank-actions button {
+  min-height: 44px !important;
+  padding-inline: .75rem !important;
+  border-radius: .8rem !important;
+  font-size: .73rem !important;
+}
+
+.seed-bank-actions button.is-primary:not(:disabled) {
+  box-shadow: 0 .45rem 1rem rgba(24, 60, 44, .16);
+}
+
+.seed-detail-modal {
+  width: min(54rem, 100%) !important;
+}
+
+.seed-detail-layout {
+  grid-template-columns: minmax(18rem, .85fr) minmax(22rem, 1.15fr) !important;
+  gap: 1rem !important;
+}
+
+.seed-detail-art {
+  position: relative;
+  min-height: 24rem !important;
+  background: radial-gradient(circle at 50% 35%, #fff 0%, #eff5e9 72%) !important;
+}
+
+.seed-detail-art > span {
+  position: absolute;
+  right: .8rem;
+  bottom: .8rem;
+  left: .8rem;
+  padding: .65rem .8rem;
+  border: 1px solid rgba(38, 76, 46, .08);
+  border-radius: .8rem;
+  color: #375b42;
+  background: rgba(250, 252, 244, .9);
+  font-size: .72rem;
+  font-weight: 750;
+  text-align: center;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.seed-detail-artwork {
+  width: min(100%, 22rem) !important;
+  height: 19rem !important;
+  margin-bottom: 2.7rem;
+}
+
+.seed-detail-data {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: .6rem !important;
+}
+
+.seed-detail-data > div {
+  min-height: 5.25rem;
+  padding: 1rem !important;
+  border: 1px solid rgba(37, 74, 45, .06);
+  background: #f3f6ef !important;
+}
+
+.seed-detail-data small {
+  font-size: .68rem !important;
+}
+
+.seed-detail-data b {
+  font-size: .85rem !important;
+}
+
+.seed-detail-footer p {
+  font-size: .78rem !important;
+}
+
+.seed-detail-footer button {
+  min-height: 44px !important;
+  font-size: .75rem !important;
+}
+
+.seed-bank-page :where(button, input, select):focus-visible,
+.seed-detail-modal :where(button, input, select):focus-visible {
+  outline: 3px solid rgba(67, 121, 76, .28) !important;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1600px) {
+  .seed-bank-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 1180px) {
+  .seed-bank-overview-v2 {
+    grid-template-columns: 1fr;
+  }
+
+  .seed-bank-overview-metrics {
+    max-width: 48rem;
+  }
+
+  .seed-bank-discovery-main {
+    grid-template-columns: minmax(15rem, 1fr) auto;
+  }
+
+  .seed-bank-discovery .seed-sort {
+    grid-column: 1 / -1;
+  }
+
+  .seed-bank-discovery .seed-sort select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .seed-bank-page {
+    padding: .75rem !important;
+  }
+
+  .seed-bank-overview-v2 {
+    gap: 1.2rem;
+    padding: 1.3rem !important;
+    border-radius: 1.25rem !important;
+  }
+
+  .seed-bank-overview-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .seed-bank-overview-metrics > div {
+    display: grid;
+    grid-template-columns: 2.3rem 1fr;
+    gap: .7rem;
+    align-items: center;
+  }
+
+  .seed-bank-overview-metrics p {
+    margin: 0;
+  }
+
+  .seed-bank-progress {
+    grid-template-columns: 1fr;
+    gap: .45rem;
+  }
+
+  .seed-bank-discovery {
+    position: static !important;
+  }
+
+  .seed-bank-discovery-main {
+    grid-template-columns: 1fr;
+  }
+
+  .seed-bank-discovery .seed-sort {
+    grid-column: auto;
+  }
+
+  .seed-bank-discovery .seed-filter-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .seed-bank-results span {
+    display: none;
+  }
+
+  .seed-bank-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .seed-detail-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .seed-detail-art {
+    min-height: 18rem !important;
+  }
+
+  .seed-detail-artwork {
+    height: 14.5rem !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .seed-bank-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .seed-bank-card {
+    min-height: 30rem;
+  }
+
+  .seed-bank-visual {
+    height: 13rem !important;
+  }
+
+  .seed-detail-data {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seed-bank-card,
+  .seed-bank-visual img,
+  .seed-category-filter button {
+    transition: none !important;
+  }
+
+  .seed-bank-card:hover,
+  .seed-category-filter button:hover {
+    transform: none !important;
+  }
+}
+
+/* Release 1.56 — Today-to-Garden product loop.
+   Mission rewards now explain what changed and offer the next useful Garden
+   action, while mission creation starts from visual, editable templates. */
+.today-reward-bridge {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(16rem, 1fr) auto auto;
+  gap: 1rem;
+  align-items: center;
+  overflow: hidden;
+  padding: 1rem 3rem 1rem 1rem;
+  border: 1px solid rgba(74, 120, 61, .22);
+  border-radius: 1.35rem;
+  color: #eef9df;
+  background:
+    radial-gradient(circle at 78% -40%, rgba(212, 242, 129, .22), transparent 44%),
+    linear-gradient(120deg, #143b27, #1d5634 60%, #17452d);
+  box-shadow: 0 1rem 2.6rem rgba(22, 65, 37, .16);
+}
+
+.today-reward-bridge::after {
+  position: absolute;
+  right: 20%;
+  bottom: -3.5rem;
+  width: 9rem;
+  height: 9rem;
+  border: 1px solid rgba(235, 251, 194, .09);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.7rem rgba(235, 251, 194, .025), 0 0 0 3.4rem rgba(235, 251, 194, .018);
+  content: "";
+  pointer-events: none;
+}
+
+.today-reward-bridge__celebration {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 3.2rem;
+  height: 3.2rem;
+  place-items: center;
+  border: 1px solid rgba(228, 248, 176, .2);
+  border-radius: 1rem;
+  color: #ddf49c;
+  background: rgba(219, 244, 157, .1);
+  box-shadow: 0 0 1.3rem rgba(202, 235, 116, .12);
+}
+
+.today-reward-bridge__copy,
+.today-reward-bridge__rewards,
+.today-reward-bridge__actions {
+  position: relative;
+  z-index: 1;
+}
+
+.today-reward-bridge__copy small {
+  display: block;
+  color: #cfe98d !important;
+  font-size: .68rem !important;
+  font-weight: 850;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.today-reward-bridge__copy h2 {
+  margin: .2rem 0 0;
+  color: #fffef5;
+  font-size: 1rem;
+  letter-spacing: -.02em;
+}
+
+.today-reward-bridge__copy p {
+  margin: .25rem 0 0;
+  color: rgba(243, 249, 230, .63) !important;
+  font-size: .75rem !important;
+  line-height: 1.45;
+}
+
+.today-reward-bridge__rewards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(5rem, 1fr));
+  gap: .45rem;
+}
+
+.today-reward-bridge__rewards > span {
+  display: grid;
+  min-width: 5rem;
+  grid-template-columns: auto 1fr;
+  gap: 0 .35rem;
+  align-items: center;
+  padding: .6rem .7rem;
+  border: 1px solid rgba(239, 251, 211, .1);
+  border-radius: .85rem;
+  background: rgba(6, 31, 19, .24);
+}
+
+.today-reward-bridge__rewards svg {
+  grid-row: 1 / 3;
+  color: #d9ef9c;
+}
+
+.today-reward-bridge__rewards b,
+.today-reward-bridge__rewards small {
+  display: block;
+}
+
+.today-reward-bridge__rewards b {
+  color: #fffef5;
+  font-size: .85rem;
+}
+
+.today-reward-bridge__rewards small {
+  color: rgba(243, 249, 230, .55) !important;
+  font-size: .64rem !important;
+}
+
+.today-reward-bridge__actions {
+  display: flex;
+  gap: .45rem;
+}
+
+.today-reward-bridge__actions button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: 0 .85rem;
+  border: 1px solid rgba(237, 249, 211, .14);
+  border-radius: .8rem;
+  color: rgba(246, 250, 236, .78);
+  background: rgba(255, 255, 255, .06);
+  font-size: .72rem;
+  font-weight: 780;
+  white-space: nowrap;
+}
+
+.today-reward-bridge__actions button.is-primary {
+  border-color: #d9ef9c;
+  color: #153a26;
+  background: #d9ef9c;
+  box-shadow: 0 .45rem 1rem rgba(5, 28, 17, .2);
+}
+
+.today-reward-bridge__close {
+  position: absolute;
+  top: .55rem;
+  right: .55rem;
+  z-index: 2;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: .65rem;
+  color: rgba(245, 250, 234, .62);
+}
+
+.today-focus-reward-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+  margin-top: .7rem;
+}
+
+.today-focus-reward-preview > span {
+  display: inline-flex;
+  min-height: 1.9rem;
+  align-items: center;
+  gap: .3rem;
+  padding: .35rem .55rem;
+  border: 1px solid rgba(225, 244, 183, .12);
+  border-radius: 999px;
+  color: #deefa9;
+  background: rgba(237, 248, 211, .075);
+  font-size: .68rem;
+  font-weight: 760;
+}
+
+.today-focus-reward-preview > small {
+  color: rgba(245, 249, 237, .5) !important;
+  font-size: .66rem !important;
+}
+
+.mission-template-picker {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid rgba(35, 78, 45, .09);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #f7faF4, #eef5e8);
+}
+
+.mission-template-picker > div:first-child small,
+.mission-template-picker > div:first-child b {
+  display: block;
+}
+
+.mission-template-picker > div:first-child small {
+  color: #4d7b57;
+  font-size: .66rem;
+  font-weight: 850;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.mission-template-picker > div:first-child b {
+  margin-top: .2rem;
+  color: #23372a;
+  font-size: .88rem;
+}
+
+.mission-template-picker > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .45rem;
+}
+
+.mission-template-picker button {
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  gap: .35rem;
+  padding: .45rem .55rem;
+  border: 1px solid rgba(43, 80, 50, .09);
+  border-radius: .75rem;
+  color: #4b5f50;
+  background: rgba(255, 255, 255, .75);
+  font-size: .67rem;
+  font-weight: 730;
+  text-align: left;
+}
+
+.mission-template-picker button span {
+  flex: 0 0 auto;
+  font-size: 1rem;
+}
+
+.mission-template-picker button.is-selected {
+  border-color: #28623b;
+  color: #fff;
+  background: #28623b;
+}
+
+.mission-editor-preview {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: .75rem;
+  border: 1px solid rgba(40, 78, 48, .1);
+  border-radius: 1rem;
+  background: #fbfcf8;
+}
+
+.mission-editor-preview-art {
+  position: relative;
+  height: 7rem;
+  overflow: hidden;
+  border-radius: .8rem;
+  background: #e9f0e5;
+}
+
+.mission-editor-preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mission-editor-preview-art > span {
+  position: absolute;
+  right: .45rem;
+  bottom: .45rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: .65rem;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 .3rem .8rem rgba(30, 56, 35, .12);
+}
+
+.mission-editor-preview > div:last-child > small {
+  color: #4f805a;
+  font-size: .65rem;
+  font-weight: 850;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.mission-editor-preview h3 {
+  margin: .2rem 0 0;
+  color: #203327;
+  font-size: 1rem;
+}
+
+.mission-editor-preview p {
+  margin: .3rem 0 0;
+  color: #6c776f;
+  font-size: .72rem;
+  line-height: 1.45;
+}
+
+.mission-editor-preview > div:last-child > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: .55rem;
+}
+
+.mission-editor-preview > div:last-child > div span {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .3rem .45rem;
+  border-radius: 999px;
+  color: #496452;
+  background: #edf3e9;
+  font-size: .65rem;
+  font-weight: 720;
+}
+
+@media (max-width: 1100px) {
+  .today-reward-bridge {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .today-reward-bridge__rewards {
+    grid-column: 2;
+  }
+
+  .today-reward-bridge__actions {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    flex-direction: column;
+  }
+
+  .mission-template-picker > div:last-child {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .today-reward-bridge {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: .85rem;
+    padding-top: 2.7rem;
+  }
+
+  .today-reward-bridge__rewards,
+  .today-reward-bridge__actions {
+    grid-column: 1 / -1;
+  }
+
+  .today-reward-bridge__actions {
+    grid-row: auto;
+    flex-direction: row;
+  }
+
+  .today-reward-bridge__actions button {
+    flex: 1;
+  }
+
+  .mission-template-picker > div:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mission-editor-preview {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .mission-editor-preview-art {
+    height: 6.5rem;
+  }
+}
+
+@media (max-width: 460px) {
+  .today-reward-bridge__rewards,
+  .today-reward-bridge__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .today-reward-bridge__actions {
+    display: grid;
+  }
+
+  .mission-template-picker > div:last-child {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-editor-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-editor-preview-art {
+    height: 8.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .today-reward-bridge,
+  .today-focus-reward-preview,
+  .mission-template-picker button {
+    transition: none !important;
+  }
+}
+
+/* Release 1.57 — Progress depth and personal records.
+   The journal now connects behavioural progress to Garden XP, exposes factual
+   all-time records, and improves dense chart controls for touch and reading. */
+.progress-page {
+  row-gap: 1rem !important;
+}
+
+.progress-page small {
+  font-size: .75rem !important;
+  line-height: 1.4;
+}
+
+.progress-page p {
+  font-size: max(.78rem, 1em);
+}
+
+.progress-page :where(button, [role="button"]):focus-visible {
+  outline: 3px solid rgba(49, 106, 63, .28) !important;
+  outline-offset: 3px;
+}
+
+.progress-range-control button,
+.progress-reflection-focus > button,
+.progress-garden-actions button {
+  min-height: 44px !important;
+}
+
+.progress-depth-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(22rem, .84fr);
+  gap: 1rem;
+}
+
+.progress-garden-journey,
+.progress-personal-records {
+  min-width: 0;
+  padding: clamp(1.15rem, 2.4vw, 1.6rem) !important;
+  border-radius: 1.45rem !important;
+}
+
+.progress-garden-journey {
+  position: relative;
+  overflow: hidden;
+  color: #f7faef;
+  background:
+    radial-gradient(circle at 88% -20%, rgba(190, 225, 126, .22), transparent 39%),
+    linear-gradient(140deg, #102f20, #194a2d 63%, #123822) !important;
+  box-shadow: 0 1.15rem 3rem rgba(18, 56, 31, .15) !important;
+}
+
+.progress-garden-journey::after {
+  position: absolute;
+  right: -4rem;
+  bottom: -6rem;
+  width: 16rem;
+  height: 16rem;
+  border: 1px solid rgba(227, 244, 190, .08);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.4rem rgba(227, 244, 190, .024), 0 0 0 5rem rgba(227, 244, 190, .016);
+  content: "";
+  pointer-events: none;
+}
+
+.progress-garden-journey .progress-card-heading,
+.progress-garden-journey > * {
+  position: relative;
+  z-index: 1;
+}
+
+.progress-garden-journey .lumora-kicker {
+  color: #cee899 !important;
+}
+
+.progress-garden-journey .progress-card-heading h2 {
+  color: #fffef6;
+  font-size: clamp(1.8rem, 3vw, 2.75rem);
+}
+
+.progress-garden-journey .progress-card-heading p {
+  color: rgba(245, 249, 235, .62) !important;
+}
+
+.progress-garden-journey .progress-card-heading > span {
+  border: 1px solid rgba(228, 244, 194, .14);
+  color: #d8eea7;
+  background: rgba(228, 244, 194, .08);
+}
+
+.progress-garden-level {
+  margin-top: 1.2rem;
+}
+
+.progress-garden-level > div {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.progress-garden-level strong {
+  color: #fffef6;
+  font-size: 1.55rem;
+  letter-spacing: -.04em;
+}
+
+.progress-garden-level strong small {
+  color: rgba(245, 249, 235, .5) !important;
+  font-weight: 650;
+}
+
+.progress-garden-level > div > span {
+  color: rgba(245, 249, 235, .6);
+  font-size: .75rem;
+  text-align: right;
+}
+
+.progress-garden-level > i {
+  display: block;
+  height: .55rem;
+  margin-top: .6rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .13);
+}
+
+.progress-garden-level > i > em {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7fbe58, #dcf18d);
+  box-shadow: 0 0 1rem rgba(212, 240, 137, .35);
+}
+
+.progress-garden-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin-top: 1rem;
+}
+
+.progress-garden-stats > span {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto 1fr;
+  column-gap: .4rem;
+  align-items: center;
+  padding: .7rem;
+  border: 1px solid rgba(238, 249, 215, .1);
+  border-radius: .9rem;
+  background: rgba(4, 28, 16, .23);
+}
+
+.progress-garden-stats svg {
+  grid-row: 1 / 3;
+  color: #d3eb9e;
+}
+
+.progress-garden-stats b {
+  color: #fffef6;
+  font-size: .85rem;
+}
+
+.progress-garden-stats small {
+  overflow: hidden;
+  color: rgba(245, 249, 235, .48) !important;
+  font-size: .65rem !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress-level-path {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(4.5rem, 1fr));
+  gap: .3rem;
+  margin-top: 1rem;
+}
+
+.progress-level-path > span {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .4rem;
+  color: rgba(245, 249, 235, .38);
+  text-align: center;
+}
+
+.progress-level-path > span::before {
+  position: absolute;
+  top: .95rem;
+  right: 50%;
+  left: -50%;
+  height: 2px;
+  background: rgba(245, 249, 235, .1);
+  content: "";
+}
+
+.progress-level-path > span:first-child::before {
+  display: none;
+}
+
+.progress-level-path > span.is-complete::before,
+.progress-level-path > span.is-current::before {
+  background: #9ccc6c;
+}
+
+.progress-level-path i {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border: 1px solid rgba(245, 249, 235, .16);
+  border-radius: 50%;
+  background: #244a32;
+  font-size: .7rem;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.progress-level-path .is-complete i {
+  border-color: #9ccc6c;
+  color: #173822;
+  background: #b9df82;
+}
+
+.progress-level-path .is-current i {
+  border: 3px solid #d9eeaa;
+  color: #fff;
+  background: #397248;
+  box-shadow: 0 0 0 .25rem rgba(217, 238, 170, .1);
+}
+
+.progress-level-path .is-complete small,
+.progress-level-path .is-current small {
+  color: rgba(246, 250, 237, .75) !important;
+}
+
+.progress-level-path small {
+  font-size: .62rem !important;
+  line-height: 1.25;
+}
+
+.progress-garden-actions {
+  display: flex;
+  gap: .5rem;
+  margin-top: 1.1rem;
+}
+
+.progress-garden-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: 0 .85rem;
+  border: 1px solid rgba(235, 247, 208, .15);
+  border-radius: .85rem;
+  color: #eef8dc;
+  background: rgba(255, 255, 255, .07);
+  font-size: .75rem;
+  font-weight: 780;
+}
+
+.progress-garden-actions button:first-child {
+  border-color: #d8eda5;
+  color: #173822;
+  background: #d8eda5;
+}
+
+.progress-personal-records {
+  background: linear-gradient(145deg, #fffef9, #f4f0e5) !important;
+}
+
+.progress-record-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin-top: 1.1rem;
+}
+
+.progress-record-grid article {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .65rem;
+  align-items: start;
+  padding: .8rem;
+  border: 1px solid rgba(45, 78, 51, .09);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, .72);
+}
+
+.progress-record-grid article > span {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: .8rem;
+  color: #2c6940;
+  background: #e7f0df;
+}
+
+.progress-record-grid small {
+  color: #66816e !important;
+  font-size: .66rem !important;
+  font-weight: 820;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.progress-record-grid b {
+  display: block;
+  margin-top: .2rem;
+  overflow: hidden;
+  color: #213427;
+  font-size: .9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress-record-grid p {
+  margin: .2rem 0 0;
+  color: #6b766e !important;
+  font-size: .7rem !important;
+  line-height: 1.45;
+}
+
+.progress-heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .3rem;
+  margin-top: .65rem;
+  color: #778079;
+  font-size: .68rem;
+}
+
+.progress-heatmap-legend i {
+  display: block;
+  width: .8rem;
+  height: .8rem;
+  border-radius: .25rem;
+  background: #eef0ed;
+}
+
+.progress-heatmap-legend i.level-1 { background: #dcead7; }
+.progress-heatmap-legend i.level-2 { background: #acd09f; }
+.progress-heatmap-legend i.level-3 { background: #65a273; }
+.progress-heatmap-legend i.level-4 { background: #27633c; }
+
+.progress-heatmap-cell {
+  min-height: 2.5rem;
+  aspect-ratio: auto !important;
+  border-radius: .65rem !important;
+  font-size: .68rem !important;
+}
+
+.progress-heatmap-grid .is-blank {
+  min-height: 2.5rem;
+  aspect-ratio: auto !important;
+}
+
+.progress-day-details li > span,
+.progress-day-details li b,
+.progress-day-details li small,
+.progress-habit-name b,
+.progress-habit-name small,
+.progress-habit-score strong,
+.progress-habit-score small,
+.progress-milestone-list b,
+.progress-badge-grid b,
+.progress-badge-grid small {
+  font-size: .75rem !important;
+}
+
+@media (max-width: 1180px) {
+  .progress-depth-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .progress-page {
+    padding: .75rem !important;
+  }
+
+  .progress-garden-stats,
+  .progress-record-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .progress-level-path {
+    grid-template-columns: repeat(6, minmax(4.75rem, 1fr));
+    overflow-x: auto;
+    padding: .35rem .2rem .5rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .progress-level-path > span {
+    scroll-snap-align: center;
+  }
+
+  .progress-heatmap-cell,
+  .progress-heatmap-grid .is-blank {
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .progress-garden-level > div {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .progress-garden-level > div > span {
+    text-align: left;
+  }
+
+  .progress-garden-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .progress-record-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-heatmap-weekdays,
+  .progress-heatmap-grid {
+    gap: .22rem !important;
+  }
+
+  .progress-heatmap-cell,
+  .progress-heatmap-grid .is-blank {
+    min-height: 2.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-level-path i,
+  .progress-garden-level em,
+  .progress-heatmap-cell {
+    transition: none !important;
+  }
+
+  .progress-heatmap-cell:hover {
+    transform: none !important;
+  }
+}
+
+/* Release 1.54.2 — plot-anchored action dock.
+   Actions now live inside the selected tile, removing all dependency on the
+   Garden footer row while keeping the controls beside the plant they affect. */
+body.garden-one-screen-active .garden-window.has-selected-plot .bush-plot-grid {
+  bottom: .75rem !important;
+}
+
+.bush-context-dock {
+  position: absolute;
+  right: .5rem;
+  bottom: 3.95rem;
+  left: .5rem;
+  z-index: 220;
+  display: flex;
+  width: auto;
+  max-width: none;
+  align-items: center;
+  justify-content: center;
+  gap: .38rem;
+  padding: .42rem;
+  border: 1px solid rgba(246, 250, 225, .72);
+  border-radius: 1rem;
+  background: rgba(249, 250, 235, .96);
+  box-shadow: 0 .85rem 1.8rem rgba(20, 51, 28, .24), inset 0 1px rgba(255, 255, 255, .86);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  backdrop-filter: blur(16px) saturate(1.08);
+}
+
+.bush-plot.is-selected {
+  z-index: 70 !important;
+}
+
+.bush-context-dock.is-empty {
+  bottom: 1.15rem;
+}
+
+.bush-context-dock button {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: .65rem .78rem;
+  border: 1px solid rgba(47, 88, 54, .14);
+  border-radius: .78rem;
+  color: #31583c;
+  background: rgba(255, 255, 255, .88);
+  font-size: .75rem;
+  font-weight: 850;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 .25rem .6rem rgba(28, 57, 33, .08);
+}
+
+.bush-context-dock button.is-plant {
+  min-width: 9rem;
+  color: #fff;
+  border-color: #1d6939;
+  background: linear-gradient(180deg, #2d874d, #1f683a);
+}
+
+.bush-context-dock button.is-water {
+  color: #fff;
+  border-color: #277a99;
+  background: linear-gradient(180deg, #3b94b4, #26728f);
+}
+
+.bush-context-dock button.is-collect {
+  color: #fff;
+  border-color: #6a4b91;
+  background: linear-gradient(180deg, #8261ad, #624587);
+}
+
+.bush-context-dock button.is-close {
+  width: 44px;
+  padding: 0;
+  color: #526a58;
+  background: #edf2e5;
+}
+
+.bush-context-dock button small {
+  font-size: .7rem;
+  font-weight: 800;
+  opacity: .78;
+}
+
+.bush-context-dock button:disabled {
+  cursor: not-allowed;
+  opacity: .56;
+}
+
+.bush-context-dock button:not(:disabled):hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1100px) {
+  .bush-context-dock {
+    max-width: calc(100% - .6rem);
+    flex-wrap: wrap;
+    gap: .28rem;
+    padding: .32rem;
+  }
+
+  .bush-context-dock button {
+    min-height: 42px;
+    padding: .55rem .62rem;
+  }
+}
+
+@media (max-width: 700px) {
+  body.garden-one-screen-active .garden-window.has-selected-plot .bush-garden-scene {
+    
+  }
+
+  .bush-context-dock {
+    right: .35rem;
+    bottom: 3.35rem;
+    left: .35rem;
+    width: auto;
+    max-width: none;
+    flex-wrap: wrap;
+  }
+
+  .bush-context-dock.is-empty {
+    bottom: .65rem;
+  }
+
+  .bush-context-dock button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding-inline: .55rem;
+  }
+
+  .bush-context-dock button small {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bush-context-dock button {
+    transition: none !important;
+  }
+
+  .bush-context-dock button:not(:disabled):hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 460px) {
+  .demo-garden-banner__primary svg {
+    display: none;
+  }
+
+  .demo-garden-banner__primary {
+    padding-inline: .5rem;
+  }
+
+  .garden-window-brand > div {
+    display: none;
+  }
+
+  .garden-window-brand > span {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .garden-window-hud {
+    grid-template-columns: 2.1rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 390px) {
+  .today-mission-grid,
+  .habit-manager-list {
+    gap: .5rem !important;
+  }
+
+  .today-mission-photo-wrap,
+  .habit-list-card .habit-card-image {
+    aspect-ratio: 1.2 / 1;
+  }
+
+  .today-mission-menu-trigger,
+  .habit-list-menu {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .today-mission-card,
+  .today-mission-photo,
+  .today-mission-title-row svg,
+  .habit-manager-row.habit-list-card,
+  .habit-list-card .habit-card-image > img {
+    transition: none !important;
+  }
+
+  .today-mission-card:hover,
+  .habit-manager-row.habit-list-card:hover {
+    transform: none;
+  }
+}
+
+/* Release 1.52 — approved premium meadow direction.
+   The photographic garden is the canvas; interface chrome stays compact and
+   plots read as translucent, playable windows rather than opaque dashboard cards. */
+.garden-window {
+  grid-template-rows: auto auto minmax(0, 1fr);
+  border: 1px solid rgba(231, 242, 213, .72);
+  background:
+    linear-gradient(180deg, rgba(247, 250, 229, .05), rgba(20, 61, 35, .1)),
+    url("/garden-meadow-v2.webp") center / cover no-repeat;
+  box-shadow: 0 1.4rem 3.5rem rgba(25, 57, 34, .16);
+}
+
+.garden-window-hud {
+  min-height: 6.4rem;
+  min-width: 0;
+  grid-template-columns: minmax(10rem, .8fr) minmax(30rem, 2fr) minmax(14rem, .9fr);
+  gap: 1.35rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid rgba(214, 238, 189, .1);
+  background:
+    radial-gradient(circle at 12% -30%, rgba(199, 228, 129, .14), transparent 36%),
+    linear-gradient(110deg, rgba(8, 44, 29, .98), rgba(17, 69, 42, .97) 58%, rgba(10, 50, 32, .98));
+  box-shadow: 0 .75rem 2rem rgba(16, 54, 31, .16);
+}
+
+.garden-window-brand {
+  min-width: 0;
+  gap: .75rem;
+}
+
+.garden-window-brand > span {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(218, 240, 157, .24);
+  border-radius: 1rem;
+  color: #d7f27c;
+  background: rgba(192, 224, 119, .08);
+}
+
+.garden-window-brand small {
+  color: rgba(238, 247, 221, .62);
+  font-size: .75rem;
+  letter-spacing: .14em;
+}
+
+.garden-window-brand b {
+  margin-top: .18rem;
+  color: #fffdf3;
+  font-size: 1.14rem;
+  font-weight: 650;
+}
+
+.garden-window-resources {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  padding: .3rem .45rem;
+  border: 1px solid rgba(234, 246, 218, .1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .035);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .045);
+}
+
+.garden-window-resources > button {
+  min-width: 0;
+  min-height: 3rem;
+  grid-template-columns: 1.15rem auto;
+  grid-template-rows: auto auto;
+  column-gap: .42rem;
+  padding: .35rem .55rem;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.garden-window-resources > button + button {
+  border-left: 1px solid rgba(237, 248, 224, .09) !important;
+}
+
+.garden-window-resources > button:hover,
+.garden-window-resources > button:focus-visible {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .075) !important;
+  transform: none;
+}
+
+.garden-window-resources > button b {
+  color: #fbfff4;
+  font-size: .96rem;
+}
+
+.garden-window-resources > button small {
+  color: rgba(234, 246, 218, .56);
+  font-size: .75rem;
+  letter-spacing: .055em;
+}
+
+.garden-window-level {
+  grid-template-columns: auto minmax(7rem, 1fr);
+  grid-template-rows: auto auto;
+  gap: .25rem .85rem;
+}
+
+.garden-window-level > span {
+  grid-row: 1 / 3;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 3px solid rgba(218, 239, 135, .75);
+  color: #f8ffe9;
+  background: linear-gradient(180deg, #88b94c, #4f8335);
+}
+
+.garden-window-level > div {
+  align-self: end;
+}
+
+.garden-window-level > div b {
+  color: #f9fff2;
+  font-size: .82rem;
+}
+
+.garden-window-level > small {
+  align-self: start;
+  color: rgba(233, 245, 217, .6);
+  font-size: .75rem;
+}
+
+.garden-route-tabs-shell {
+  display: flex;
+  align-items: center;
+  
+  min-width: 0;
+  overflow: hidden;
+  padding: .75rem .8rem .4rem;
+  background: transparent;
+}
+
+.garden-route-tabs-shell .garden-ecosystem-tabs.workspace-section-tabs {
+  width: min(46rem, 65%) !important;
+  min-width: 0 !important;
+  min-height: 3.9rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: .3rem;
+  border: 1px solid rgba(255, 255, 247, .52);
+  border-radius: 1.15rem;
+  background: rgba(250, 249, 235, .82);
+  box-shadow: 0 .7rem 1.6rem rgba(29, 62, 36, .13), inset 0 1px rgba(255, 255, 255, .84);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  backdrop-filter: blur(16px) saturate(1.08);
+}
+
+.garden-route-tabs-shell .garden-ecosystem-tabs .workspace-section-tab {
+  min-height: 3.25rem;
+  border-radius: .9rem;
+}
+
+.garden-route-tabs-shell .garden-ecosystem-tabs .workspace-section-tab.is-active {
+  color: #f8fff0;
+  background: linear-gradient(110deg, #0c4a2e, #174f34);
+  box-shadow: 0 .45rem 1rem rgba(14, 62, 37, .2), inset 0 1px rgba(255, 255, 255, .08);
+}
+
+.garden-window-body.is-streamlined {
+  min-height: 0;
+  overflow: hidden;
+  padding: .35rem .75rem .75rem;
+  background: transparent;
+}
+
+.garden-window-context-bar,
+.garden-action-dock {
+  display: none !important;
+}
+
+.bush-garden-scene {
+  border: 0 !important;
+  border-radius: 1.15rem;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.bush-garden-scene::before {
+  background: linear-gradient(180deg, rgba(253, 250, 225, .02), rgba(21, 58, 31, .08));
+}
+
+.bush-plot-grid {
+  inset: .45rem .2rem auto;
+  width: auto;
+  height: calc(100% - .65rem);
+  max-height: 34rem !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bush-plot {
+  overflow: visible;
+  width: auto;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  border-radius: 1.35rem;
+  background: transparent !important;
+  filter: drop-shadow(0 .8rem 1rem rgba(24, 50, 29, .12));
+}
+
+.bush-plot::before {
+  border: 1px solid rgba(252, 251, 224, .46) !important;
+  border-radius: 1.35rem !important;
+  background:
+    linear-gradient(145deg, rgba(249, 248, 221, .28), rgba(205, 220, 174, .2) 58%, rgba(151, 180, 126, .26)) !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .42), 0 .85rem 1.8rem rgba(27, 61, 33, .12) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(.92);
+  backdrop-filter: blur(10px) saturate(.92);
+}
+
+.bush-plot::after {
+  inset: .28rem;
+  border: 1px solid rgba(255, 255, 240, .1) !important;
+  border-radius: 1.08rem !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .08), transparent 38%) !important;
+}
+
+.bush-plot:hover {
+  filter: brightness(1.025) drop-shadow(0 1rem 1.35rem rgba(24, 54, 30, .18));
+  transform: translateY(-.22rem);
+}
+
+.bush-plot.is-selected::before {
+  border-color: rgba(239, 232, 160, .8) !important;
+  box-shadow: inset 0 0 0 1px rgba(62, 105, 53, .34), 0 0 0 3px rgba(225, 231, 153, .5), 0 1rem 2rem rgba(27, 65, 34, .18) !important;
+}
+
+.bush-plot.is-ready::before {
+  border-color: rgba(230, 218, 139, .72) !important;
+}
+
+.bush-plot-number {
+  top: -.55rem;
+  left: .75rem;
+  z-index: 18;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
+  border: 1px solid rgba(255, 225, 184, .36) !important;
+  border-radius: .8rem .8rem .8rem .28rem;
+  color: #fffaf0 !important;
+  background: linear-gradient(180deg, #bf7c4a, #94592e) !important;
+  box-shadow: 0 .38rem .8rem rgba(73, 43, 21, .2) !important;
+}
+
+.premium-plot-state {
+  position: absolute;
+  top: .72rem;
+  right: .72rem;
+  z-index: 18;
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+  padding: .25rem .55rem;
+  border: 1px solid rgba(255, 255, 245, .16);
+  border-radius: 999px;
+  color: rgba(255, 255, 244, .9);
+  background: rgba(26, 54, 33, .55);
+  box-shadow: 0 .25rem .65rem rgba(25, 46, 27, .12);
+  font-size: .75rem;
+  font-weight: 850;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.premium-plot-state.is-thirsty {
+  color: #e9f8ff;
+  background: rgba(29, 91, 112, .64);
+}
+
+.premium-plot-state.is-ready {
+  color: #fff9d8;
+  background: rgba(85, 88, 36, .68);
+}
+
+.premium-plot-state.is-open,
+.premium-plot-state.is-locked {
+  background: rgba(62, 68, 51, .48);
+}
+
+.bush-plant-touch,
+.bush-empty-touch,
+.bush-locked-touch {
+  inset: .2rem;
+  border-radius: 1.15rem;
+}
+
+.bush-plant-touch {
+  overflow: hidden;
+}
+
+.premium-plot-artwork-shell {
+  position: absolute;
+  inset: 1.55rem .35rem 2.8rem;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 90%;
+  pointer-events: none;
+}
+
+.premium-plot-artwork-shell.is-seed {
+  inset: 2.45rem 15% 3.35rem;
+}
+
+.premium-plot-artwork-shell.is-sprout,
+.premium-plot-artwork-shell.is-growing {
+  inset: 1.95rem .75rem 3.05rem;
+}
+
+.premium-plot-artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 .9rem .8rem rgba(30, 48, 24, .2));
+  user-select: none;
+}
+
+.premium-seed-stage-shell {
+  position: absolute;
+  inset: 2.7rem 22% 3.7rem;
+  z-index: 8;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.premium-seed-stage-shell > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 .7rem .65rem rgba(31, 50, 26, .18));
+}
+
+.bush-stage-label,
+.bush-growth-status,
+.bush-stage-steps,
+.bush-soil,
+.bush-fruit-layer {
+  display: none !important;
+}
+
+.bush-plot-info {
+  right: .45rem;
+  bottom: .42rem;
+  left: .45rem;
+  z-index: 15;
+  min-height: 3.2rem;
+  align-items: flex-end;
+  padding: .8rem .55rem .48rem;
+  border: 0 !important;
+  border-radius: .35rem .35rem .9rem .9rem;
+  color: #fffdf4 !important;
+  background: linear-gradient(180deg, transparent, rgba(19, 48, 28, .6)) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.bush-plot-info b {
+  color: #fffdf4 !important;
+  font-size: .94rem;
+  font-weight: 750;
+  text-shadow: 0 1px 8px rgba(12, 33, 20, .24);
+}
+
+.bush-plot-info small {
+  margin-top: .12rem;
+  color: rgba(249, 252, 231, .78) !important;
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+.bush-info-state {
+  display: none !important;
+}
+
+.bush-growth-track {
+  right: 1rem;
+  bottom: .35rem;
+  left: 1rem;
+  z-index: 17;
+  height: .24rem;
+  background: rgba(21, 48, 27, .28);
+}
+
+.bush-growth-track > span {
+  background: linear-gradient(90deg, #b9d85d, #e3ef91);
+}
+
+.premium-empty-soil {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  z-index: 6;
+  width: 82%;
+  height: 54%;
+  object-fit: contain;
+  filter: drop-shadow(0 .75rem .7rem rgba(43, 42, 24, .2));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.bush-empty-canopy,
+.bush-empty-touch > b,
+.bush-empty-touch > small {
+  display: none !important;
+}
+
+.bush-empty-plus {
+  top: 42%;
+  z-index: 10;
+  width: 3.9rem;
+  height: 3.9rem;
+  border: 2px solid rgba(255, 255, 240, .8);
+  color: #35643f;
+  background: rgba(246, 250, 211, .9);
+  box-shadow: 0 .75rem 1.3rem rgba(38, 65, 34, .15);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.bush-locked-landscape {
+  inset: 1.6rem .4rem 2.8rem;
+  display: grid;
+  place-items: center;
+  opacity: .68;
+}
+
+.bush-locked-landscape .premium-plot-artwork {
+  width: 100%;
+  height: 100%;
+  object-position: center bottom;
+  filter: grayscale(.18) saturate(.72) drop-shadow(0 .75rem .8rem rgba(31, 42, 25, .18));
+}
+
+.bush-locked-fog,
+.bush-locked-fence,
+.bush-locked-vines,
+.bush-locked-stones {
+  display: none !important;
+}
+
+.bush-locked-sign {
+  right: 50%;
+  bottom: .55rem;
+  left: auto;
+  z-index: 16;
+  min-width: 7.3rem;
+  padding: .45rem .6rem;
+  border: 1px solid rgba(255, 221, 166, .3);
+  border-radius: .75rem;
+  color: #fff7e7;
+  background: linear-gradient(180deg, rgba(151, 99, 52, .94), rgba(112, 68, 34, .96));
+  box-shadow: 0 .55rem 1rem rgba(69, 43, 24, .2);
+  transform: translateX(50%);
+}
+
+.bush-locked-sign > span {
+  background: rgba(255, 247, 216, .18);
+}
+
+.bush-locked-sign b,
+.bush-locked-sign small {
+  color: inherit !important;
+}
+
+.bush-patch-action-menu {
+  top: 32%;
+  right: .5rem;
+  left: .5rem;
+  z-index: 30;
+  width: auto;
+  border: 1px solid rgba(253, 250, 224, .64);
+  background: rgba(250, 249, 232, .94);
+  box-shadow: 0 1rem 2rem rgba(24, 58, 32, .22);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+@media (max-width: 700px) {
+  .bush-patch-action-menu {
+    top: 29%;
+    right: .28rem;
+    left: .28rem;
+  }
+}
+
+@media (max-width: 1280px) {
+  .garden-window-hud {
+    grid-template-columns: minmax(11rem, .75fr) minmax(32rem, 1.8fr) minmax(15rem, .8fr);
+    gap: .75rem;
+    padding-inline: .8rem;
+  }
+
+  .garden-window-resources > button {
+    padding-inline: .35rem;
+  }
+
+  .garden-window-level > small {
+    font-size: .75rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .garden-window-hud {
+    min-height: 4.1rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: .45rem .55rem;
+  }
+
+  .garden-window-level {
+    display: none;
+  }
+
+  .garden-window-resources {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-radius: 1rem;
+  }
+
+  .garden-window-resources > button:nth-child(n + 5) {
+    display: none;
+  }
+
+  .garden-window-resources > button:nth-child(5) {
+    border-left: 0 !important;
+  }
+
+  .garden-route-tabs-shell .garden-ecosystem-tabs.workspace-section-tabs {
+    width: 100% !important;
+  }
+
+  .bush-plot-grid {
+    gap: .65rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .garden-window {
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+
+  .garden-window-hud {
+    min-height: 3.55rem;
+  }
+
+  .garden-window-resources {
+    padding: .18rem;
+  }
+
+  .garden-window-resources > button {
+    min-height: 2.45rem;
+    border-radius: .75rem;
+  }
+
+  .garden-route-tabs-shell {
+    padding: .38rem .42rem .25rem;
+  }
+
+  .garden-route-tabs-shell .garden-ecosystem-tabs.workspace-section-tabs {
+    min-height: 2.85rem;
+    border-radius: .9rem;
+  }
+
+  .garden-route-tabs-shell .garden-ecosystem-tabs .workspace-section-tab {
+    min-height: 2.35rem;
+    border-radius: .7rem;
+  }
+
+  .garden-window-body.is-streamlined {
+    padding: .2rem .35rem .35rem;
+  }
+
+  .bush-garden-scene {
+    padding: .35rem;
+  }
+
+  .bush-plot-grid {
+    width: 100%;
+    height: auto;
+    min-height: 46rem;
+    max-height: none !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, 10.9rem);
+    gap: .65rem;
+  }
+
+  .bush-plot-number {
+    left: .45rem;
+    min-width: 2.2rem;
+    min-height: 2.2rem;
+  }
+
+  .premium-plot-state {
+    top: .55rem;
+    right: .45rem;
+    min-height: 1.55rem;
+    padding: .2rem .4rem;
+    font-size: .75rem;
+  }
+
+  .premium-plot-artwork-shell {
+    inset: 1.15rem .15rem 2.35rem;
+  }
+
+  .premium-plot-artwork-shell.is-seed {
+    inset: 1.95rem 12% 2.75rem;
+  }
+
+  .premium-plot-artwork-shell.is-sprout,
+  .premium-plot-artwork-shell.is-growing {
+    inset: 1.5rem .4rem 2.6rem;
+  }
+
+  .premium-seed-stage-shell {
+    inset: 2.1rem 17% 3rem;
+  }
+
+  .bush-plot-info {
+    min-height: 2.8rem;
+    padding: .65rem .38rem .42rem;
+  }
+
+  .bush-plot-info b {
+    font-size: .8rem;
+  }
+
+  .bush-plot-info small {
+    font-size: .75rem;
+  }
+
+  .premium-empty-soil {
+    width: 88%;
+  }
+
+  .bush-empty-plus {
+    width: 3.15rem;
+    height: 3.15rem;
+  }
+}
+
+/* Release 1.53.1 — final Garden viewport guard.
+   This must remain at the end of the authenticated cascade. Older desktop
+   rules assign the meadow to row two and restore the retired side panel with
+   !important, producing a blank band and pushing plots below the viewport. */
+body.garden-one-screen-active .garden-window {
+  
+}
+
+body.garden-one-screen-active .garden-window-body.is-streamlined {
+  grid-row: 3 !important;
+  display: grid !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  overflow: hidden !important;
+}
+
+body.garden-one-screen-active .garden-window-body.is-streamlined > .garden-window-panel {
+  display: none !important;
+}
+
+body.garden-one-screen-active .garden-window-body.is-streamlined > .bush-garden-scene {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+@media (min-width: 701px) {
+  body.garden-one-screen-active .bush-plot-grid {
+    inset: .45rem .2rem !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Release 1.54 — expert Garden tile field.
+   The selected plot now uses one stable action dock. The eight plots own the
+   meadow height, so artwork and status remain readable without wasting space. */
+body.garden-one-screen-active .garden-window {
+  grid-template-rows: auto auto minmax(0, 1fr) auto !important;
+}
+
+body.garden-one-screen-active .garden-route-tabs-shell {
+  padding: .55rem .8rem .35rem !important;
+}
+
+body.garden-one-screen-active .garden-route-tabs-shell .garden-ecosystem-tabs.workspace-section-tabs {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 3.35rem !important;
+}
+
+body.garden-one-screen-active .garden-route-tabs-shell .garden-ecosystem-tabs .workspace-section-tab {
+  min-height: 2.8rem !important;
+}
+
+body.garden-one-screen-active .garden-window-body.is-streamlined {
+  padding: .25rem .75rem .55rem !important;
+}
+
+body.garden-one-screen-active .bush-garden-scene {
+  overflow: hidden !important;
+}
+
+body.garden-one-screen-active .bush-plot-grid {
+  position: absolute !important;
+  inset: .75rem !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  align-content: stretch !important;
+  gap: clamp(.65rem, 1vw, 1rem) !important;
+  padding: 0 !important;
+}
+
+body.garden-one-screen-active .bush-plot {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+body.garden-one-screen-active .premium-plot-artwork-shell {
+  inset: 2rem .65rem 3.35rem !important;
+}
+
+body.garden-one-screen-active .premium-plot-artwork-shell.is-seed {
+  inset: 2.55rem 15% 3.6rem !important;
+}
+
+body.garden-one-screen-active .premium-plot-artwork-shell.is-sprout,
+body.garden-one-screen-active .premium-plot-artwork-shell.is-growing {
+  inset: 2.15rem .9rem 3.45rem !important;
+}
+
+body.garden-one-screen-active .premium-plot-artwork {
+  object-position: center bottom !important;
+}
+
+body.garden-one-screen-active .premium-plot-state {
+  min-height: 1.85rem;
+  padding: .32rem .62rem;
+  font-size: .7rem;
+}
+
+body.garden-one-screen-active .bush-plot-info {
+  min-height: 3.35rem;
+  padding: .85rem .65rem .55rem;
+}
+
+body.garden-one-screen-active .bush-plot-info b {
+  font-size: 1rem;
+}
+
+body.garden-one-screen-active .bush-plot-info small {
+  font-size: .75rem;
+  line-height: 1.2;
+}
+
+body.garden-one-screen-active .garden-action-dock {
+  grid-row: 4 !important;
+  display: grid !important;
+  min-height: 4.65rem;
+  grid-template-columns: minmax(13rem, 1fr) auto auto;
+  border-radius: 0 0 1.2rem 1.2rem;
+  background: rgba(248, 250, 238, .96);
+  box-shadow: 0 -.75rem 1.7rem rgba(20, 55, 30, .1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  backdrop-filter: blur(16px) saturate(1.08);
+}
+
+body.garden-one-screen-active .garden-action-dock__summary small,
+body.garden-one-screen-active .garden-action-dock__summary em,
+body.garden-one-screen-active .garden-action-dock__actions button {
+  font-size: .75rem;
+}
+
+body.garden-one-screen-active .garden-action-dock__summary b {
+  font-size: .95rem;
+}
+
+body.garden-one-screen-active .garden-action-dock__actions button,
+body.garden-one-screen-active .garden-action-dock__close {
+  min-height: 44px;
+}
+
+@media (max-width: 900px) and (min-width: 701px) {
+  body.garden-one-screen-active .garden-action-dock {
+    grid-template-columns: minmax(10rem, 1fr) auto auto;
+    gap: .45rem;
+    padding-inline: .55rem;
+  }
+}
+
+@media (max-width: 700px) {
+  body.garden-one-screen-active .garden-window {
+    grid-template-rows: auto auto minmax(0, 1fr) auto !important;
+  }
+
+  body.garden-one-screen-active .garden-window-body.is-streamlined {
+    overflow: hidden !important;
+    padding: .2rem .35rem .35rem !important;
+  }
+
+  body.garden-one-screen-active .bush-garden-scene {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: .35rem !important;
+  }
+
+  body.garden-one-screen-active .bush-plot-grid {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 46rem !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(4, 10.9rem) !important;
+    gap: .65rem !important;
+  }
+
+  body.garden-one-screen-active .premium-plot-artwork-shell {
+    inset: 1.35rem .25rem 2.85rem !important;
+  }
+
+  body.garden-one-screen-active .premium-plot-artwork-shell.is-seed {
+    inset: 2rem 13% 3.05rem !important;
+  }
+
+  body.garden-one-screen-active .premium-plot-artwork-shell.is-sprout,
+  body.garden-one-screen-active .premium-plot-artwork-shell.is-growing {
+    inset: 1.65rem .45rem 3rem !important;
+  }
+
+  body.garden-one-screen-active .premium-plot-state {
+    min-height: 1.55rem;
+    font-size: .64rem;
+  }
+
+  body.garden-one-screen-active .bush-plot-info b,
+  body.garden-one-screen-active .bush-plot-info small {
+    font-size: .75rem;
+  }
+
+  body.garden-one-screen-active .garden-action-dock {
+    min-height: 4rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .4rem;
+    padding: .45rem;
+    border-radius: 0 0 1rem 1rem;
+  }
+
+  body.garden-one-screen-active .garden-action-dock__summary {
+    display: none;
+  }
+
+  body.garden-one-screen-active .garden-action-dock__actions {
+    min-width: 0;
+    justify-content: stretch;
+  }
+
+  body.garden-one-screen-active .garden-action-dock__actions button {
+    flex: 1;
+    padding-inline: .6rem;
+  }
+}
+
+/* Release 1.54.1 — selected-plot action visibility guard.
+   The dock is anchored inside the Garden viewport because older container
+   sizing can clip a fourth grid row. Space is reserved only after selection. */
+body.garden-one-screen-active .garden-window.has-selected-plot {
+  position: relative !important;
+}
+
+body.garden-one-screen-active .garden-window.has-selected-plot .garden-action-dock {
+  position: absolute !important;
+  right: .75rem !important;
+  bottom: .65rem !important;
+  left: .75rem !important;
+  z-index: 200 !important;
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1;
+  border: 1px solid rgba(47, 91, 55, .16);
+  border-radius: 1.1rem;
+}
+
+@media (min-width: 701px) {
+  body.garden-one-screen-active .garden-window.has-selected-plot .bush-plot-grid {
+    bottom: 5.8rem !important;
+  }
+}
+
+/* Release 1.58 — Profile control center.
+   Replaces the horizontal settings flow with descriptive tiles and connects
+   the account overview to the canonical Garden progression state. */
+.profile-page {
+  --profile-surface: #ffffff;
+  --profile-soft: #f3f7ee;
+  --profile-line: rgba(39, 76, 48, .14);
+  --profile-ink: #163a25;
+  --profile-muted: #627069;
+}
+
+.profile-page p,
+.profile-page small,
+.profile-page button,
+.profile-page input,
+.profile-page textarea {
+  font-size: max(.75rem, 1em);
+}
+
+.profile-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .65rem;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.profile-tabs button {
+  display: grid;
+  min-width: 0;
+  min-height: 5.35rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .72rem;
+  align-items: center;
+  justify-content: stretch;
+  padding: .85rem;
+  border: 1px solid var(--profile-line);
+  border-radius: 1.15rem;
+  color: var(--profile-muted);
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 8px 24px rgba(35, 67, 42, .055);
+  text-align: left;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.profile-tabs button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(49, 104, 61, .3);
+  box-shadow: 0 13px 30px rgba(35, 67, 42, .09);
+}
+
+.profile-tabs button.is-active {
+  color: #f7fff1;
+  border-color: #174b2c;
+  background: linear-gradient(145deg, #123e25, #1f5d35);
+  box-shadow: 0 14px 32px rgba(18, 62, 37, .2);
+}
+
+.profile-tabs button > span:nth-child(2) {
+  min-width: 0;
+}
+
+.profile-tabs button b,
+.profile-tabs button small {
+  display: block;
+}
+
+.profile-tabs button b {
+  color: var(--profile-ink);
+  font-size: .86rem;
+  line-height: 1.15;
+}
+
+.profile-tabs button small {
+  margin-top: .22rem;
+  overflow: hidden;
+  color: var(--profile-muted);
+  font-size: .72rem;
+  font-weight: 560;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
+
+.profile-tabs button.is-active b,
+.profile-tabs button.is-active small {
+  color: inherit;
+}
+
+.profile-tabs button.is-active small {
+  opacity: .72;
+}
+
+.profile-tab-icon {
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  place-items: center;
+  border-radius: .85rem;
+  color: #285d39;
+  background: #e4f0d9;
+}
+
+.profile-tabs button.is-active .profile-tab-icon {
+  color: #174b2c;
+  background: #d9efbd;
+}
+
+.profile-tabs button:focus-visible,
+.profile-card-action:focus-visible,
+.profile-account-actions button:focus-visible,
+.profile-achievement-grid article:focus-within {
+  outline: 3px solid rgba(93, 166, 101, .42);
+  outline-offset: 3px;
+}
+
+.profile-hero-status {
+  display: grid;
+  gap: .75rem;
+}
+
+.profile-level-badge {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .7rem;
+  align-items: center;
+}
+
+.profile-level-badge > span {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 2px solid rgba(220, 246, 180, .46);
+  border-radius: 50%;
+  color: #153f26;
+  background: linear-gradient(145deg, #e5f8bd, #95c95e);
+  box-shadow: 0 8px 22px rgba(135, 187, 79, .2);
+  font-size: .76rem;
+  font-weight: 850;
+}
+
+.profile-level-badge small,
+.profile-level-badge strong {
+  display: block;
+}
+
+.profile-level-badge small {
+  color: rgba(255, 255, 255, .55);
+  font-size: .7rem;
+}
+
+.profile-level-badge strong {
+  margin-top: .1rem;
+  color: #fff;
+  font-size: .9rem;
+}
+
+.profile-hero-xp > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .7rem;
+}
+
+.profile-hero-xp b,
+.profile-hero-xp small {
+  color: rgba(255, 255, 255, .8);
+  font-size: .7rem;
+}
+
+.profile-hero-xp > div,
+.profile-garden-progress {
+  height: .55rem;
+  margin-top: .42rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+}
+
+.profile-hero-xp i,
+.profile-garden-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #83c96a, #d7ef78);
+}
+
+.profile-hero-status .profile-goal {
+  padding: .82rem .92rem;
+  border-color: rgba(226, 247, 205, .18);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .10), rgba(216, 239, 188, .055));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+.profile-hero-status .profile-goal small {
+  color: rgba(244, 255, 236, .72);
+}
+
+.profile-hero-status .profile-goal strong {
+  color: #f8fff3;
+  font-weight: 700;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .14);
+}
+
+.profile-hero-status .profile-level-badge small,
+.profile-hero-status .profile-hero-xp b,
+.profile-hero-status .profile-hero-xp small {
+  color: rgba(247, 255, 241, .78);
+}
+
+.profile-tab-grid.is-account-only.profile-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(20rem, .8fr);
+  gap: 1rem;
+  max-width: none;
+}
+
+.profile-garden-story-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(56, 104, 60, .18);
+  background: linear-gradient(150deg, #f7fbf1 0%, #eef6e5 62%, #e4f0d7 100%);
+}
+
+.profile-garden-story-card::after {
+  position: absolute;
+  right: -4rem;
+  bottom: -5rem;
+  width: 14rem;
+  height: 14rem;
+  border: 1px solid rgba(71, 118, 71, .1);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.8rem rgba(71, 118, 71, .035), 0 0 0 5.5rem rgba(71, 118, 71, .02);
+  content: "";
+}
+
+.profile-garden-story-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.profile-garden-level-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .85rem;
+  align-items: center;
+  margin-top: 1.2rem;
+}
+
+.profile-garden-level-row > span {
+  display: grid;
+  width: 4.4rem;
+  height: 4.4rem;
+  place-items: center;
+  border-radius: 1.3rem;
+  color: #f6ffe9;
+  background: linear-gradient(145deg, #16492a, #347d47);
+  box-shadow: 0 12px 26px rgba(27, 81, 43, .2);
+  font-size: 1rem;
+  font-weight: 850;
+}
+
+.profile-garden-level-row small,
+.profile-garden-level-row b,
+.profile-garden-level-row p {
+  display: block;
+  margin: 0;
+}
+
+.profile-garden-level-row small {
+  color: #68806e;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.profile-garden-level-row b {
+  margin-top: .12rem;
+  color: #173f26;
+  font-size: 1.15rem;
+}
+
+.profile-garden-level-row p {
+  margin-top: .2rem;
+  color: #69776d;
+  font-size: .74rem;
+}
+
+.profile-garden-progress {
+  background: rgba(31, 78, 43, .1);
+}
+
+.profile-garden-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .55rem;
+  margin-top: 1rem;
+}
+
+.profile-garden-stat-grid > span {
+  display: grid;
+  min-width: 0;
+  gap: .15rem;
+  padding: .75rem;
+  border: 1px solid rgba(51, 94, 56, .11);
+  border-radius: .95rem;
+  background: rgba(255, 255, 255, .64);
+}
+
+.profile-garden-stat-grid svg {
+  color: #39734a;
+}
+
+.profile-garden-stat-grid b {
+  margin-top: .2rem;
+  color: #183d25;
+  font-size: 1rem;
+}
+
+.profile-garden-stat-grid small {
+  color: #68766d;
+  font-size: .68rem;
+}
+
+.profile-card-action {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  margin-top: 1rem;
+  padding: .68rem 1rem;
+  border-radius: 999px;
+  color: #fff;
+  background: #18542f;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.profile-card-action.is-secondary {
+  color: #1e5432;
+  background: #e8f2df;
+}
+
+.profile-achievement-shelf {
+  background: #fffdf6;
+}
+
+.profile-achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin-top: 1.1rem;
+}
+
+.profile-achievement-grid article {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .55rem;
+  align-items: center;
+  padding: .72rem;
+  border: 1px solid rgba(68, 92, 56, .12);
+  border-radius: .9rem;
+  background: #f7f6ef;
+}
+
+.profile-achievement-grid article.is-locked {
+  filter: saturate(.45);
+  opacity: 1;
+  border-color: rgba(68, 92, 56, .10);
+  background: #f5f5ef;
+}
+
+.profile-achievement-grid article.is-locked > span,
+.profile-achievement-grid article.is-locked svg {
+  opacity: .62;
+}
+
+.profile-achievement-grid article.is-locked b {
+  color: #536253;
+}
+
+.profile-achievement-grid article.is-locked small {
+  color: #7a8379;
+}
+
+.profile-achievement-grid article > span {
+  font-size: 1.25rem;
+}
+
+.profile-achievement-grid b,
+.profile-achievement-grid small {
+  display: block;
+}
+
+.profile-achievement-grid b {
+  color: #2c432e;
+  font-size: .75rem;
+}
+
+.profile-achievement-grid small {
+  margin-top: .12rem;
+  color: #6c756c;
+  font-size: .67rem;
+  line-height: 1.35;
+}
+
+.profile-achievement-grid svg {
+  color: #448154;
+}
+
+.profile-account-card {
+  grid-column: 1 / -1;
+}
+
+.profile-account-card .profile-account-person,
+.profile-account-card .profile-account-state {
+  max-width: 38rem;
+}
+
+.profile-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: .9rem;
+}
+
+.profile-account-actions .lumora-secondary-button,
+.profile-logout-button,
+.profile-provider-list button,
+.profile-disconnect-button,
+.profile-export-button,
+.profile-restore-button,
+.profile-delete-button,
+.profile-time-setting input,
+.profile-toggle-row {
+  min-height: 2.75rem;
+}
+
+.profile-account-card .profile-logout-button {
+  width: auto;
+  min-width: 12rem;
+}
+
+.profile-preferences-summary {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .85rem;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+  border-color: rgba(55, 102, 61, .16);
+  background: linear-gradient(135deg, #f5faef, #edf6e6);
+}
+
+.profile-preferences-summary > span {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: .9rem;
+  color: #245d37;
+  background: #dfeecf;
+}
+
+.profile-preferences-summary h2,
+.profile-preferences-summary p {
+  margin: 0;
+}
+
+.profile-preferences-summary h2 {
+  margin-top: .25rem;
+  color: #173c24;
+  font-size: 1.15rem;
+}
+
+.profile-preferences-summary p:last-child {
+  margin-top: .25rem;
+  color: #66736a;
+  font-size: .72rem;
+}
+
+.profile-preferences-summary > strong {
+  display: grid;
+  width: 3.4rem;
+  height: 3.4rem;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #1f5d35;
+  font-size: .85rem;
+}
+
+@media (max-width: 1180px) {
+  .profile-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-tab-grid.is-account-only.profile-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-account-card {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .profile-identity-content {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 1.1rem;
+  }
+
+  .profile-identity-avatar {
+    width: 5.75rem;
+    height: 5.75rem;
+    border-radius: 1.3rem;
+  }
+
+  .profile-identity-copy h2 {
+    font-size: clamp(1.8rem, 9vw, 2.65rem);
+  }
+
+  .profile-hero-status {
+    grid-column: 1 / -1;
+  }
+
+  .profile-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    border-radius: 0;
+    scroll-snap-type: none;
+  }
+
+  .profile-tabs button {
+    min-width: 0;
+    min-height: 5.8rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    scroll-snap-align: none;
+  }
+
+  .profile-tabs button > svg:last-child {
+    display: none;
+  }
+
+  .profile-garden-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .profile-page {
+    padding: .85rem;
+  }
+
+  .profile-tabs {
+    gap: .5rem;
+  }
+
+  .profile-tabs button {
+    min-height: 5.25rem;
+    grid-template-columns: 1fr;
+    gap: .45rem;
+    align-content: center;
+  }
+
+  .profile-tab-icon {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  .profile-tabs button small {
+    display: none;
+  }
+
+  .profile-achievement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-preferences-summary {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .profile-preferences-summary > strong {
+    display: none;
+  }
+
+  .profile-toggle-row,
+  .profile-time-setting {
+    gap: .55rem;
+    padding: .7rem;
+  }
+
+  .profile-card-action,
+  .profile-account-card .profile-logout-button,
+  .profile-account-actions .lumora-secondary-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-tabs button,
+  .profile-toggle-row > i span,
+  .profile-hero-xp i,
+  .profile-garden-progress i {
+    transition: none;
+  }
+
+  .profile-tabs button:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 700px) {
+  body.garden-one-screen-active .garden-window.has-selected-plot .bush-garden-scene {
+    padding-bottom: 4.9rem !important;
+  }
+
+  body.garden-one-screen-active .garden-window.has-selected-plot .garden-action-dock {
+    right: .4rem !important;
+    bottom: .4rem !important;
+    left: .4rem !important;
+    max-width: calc(100% - .8rem);
+  }
+}

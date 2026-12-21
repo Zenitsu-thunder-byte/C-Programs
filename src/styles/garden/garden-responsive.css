@@ -1,0 +1,330 @@
+/* =========================================================
+   PHASE 41 — GARDEN READABILITY & RESPONSIVE SAFETY
+   Keeps the meadow compact on standard screens without
+   sacrificing readable labels, keyboard focus, or touch size.
+   Short windows and high zoom receive a controlled page-scroll
+   fallback rather than progressively smaller interface text.
+   ========================================================= */
+
+/* Primary HUD information must remain readable at a glance. */
+.garden-window-brand small,
+.garden-window-level small,
+.garden-window-resources small {
+  font-size: 10px;
+  line-height: 1.15;
+}
+.garden-window-resources b { font-size: 15px; }
+.garden-window-level b { font-size: 12px; }
+.garden-window-rail small {
+  font-size: 11px;
+  line-height: 1.15;
+}
+
+/* Plot labels: retain the plant name and state, remove needless micro-copy. */
+.bush-plot-number { font-size: 10px; }
+.bush-plot-info b {
+  font-size: 12px;
+  line-height: 1.15;
+}
+.bush-plot-info small {
+  font-size: 10px;
+  line-height: 1.15;
+}
+.bush-info-state {
+  min-height: 24px;
+  padding-inline: 8px;
+  font-size: 10px;
+  line-height: 1;
+}
+.bush-empty-touch b,
+.bush-locked-sign b { font-size: 12px; }
+.bush-empty-touch small,
+.bush-locked-sign small { font-size: 10px; }
+.bush-pickup-burst b { font-size: 11px; }
+.bush-pickup-burst small { font-size: 10px; }
+
+/* Context menu: all actions stay legible and comfortably clickable. */
+.bush-action-popover {
+  width: 216px;
+  padding: 11px;
+}
+.bush-action-popover > header small { font-size: 10px; }
+.bush-action-popover > header b { font-size: 12px; }
+.bush-action-popover > header > button {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.bush-action-grid { gap: 7px; }
+.bush-action-button,
+.bush-action-popover .bush-water-button,
+.bush-action-popover .bush-collect-button {
+  min-height: 72px;
+  gap: 5px;
+  padding: 9px 5px;
+  font-size: 11px;
+}
+.bush-action-button > svg {
+  width: 19px;
+  height: 19px;
+}
+.bush-action-button > small {
+  font-size: 10px;
+  line-height: 1.15;
+}
+.bush-action-details {
+  min-height: 44px;
+  font-size: 11px;
+}
+
+/* Sidebar cards use normal supporting-text sizes instead of 6–8px copy. */
+.garden-panel-card-head > small,
+.garden-guide-title small,
+.garden-unlock-head small {
+  font-size: 10px;
+  line-height: 1.15;
+}
+.garden-guide-toggle,
+.garden-guide-first-step {
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 10px;
+}
+.garden-panel-card.is-status > p,
+.garden-unlock-card > p,
+.garden-panel-card p {
+  font-size: 11px;
+  line-height: 1.45;
+}
+.garden-guide-title b { font-size: 12px; }
+.garden-guide-steps li {
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+}
+.garden-guide-steps li > span {
+  width: 28px;
+  height: 28px;
+  font-size: 10px;
+}
+.garden-guide-steps p b { font-size: 11px; }
+.garden-guide-steps p small {
+  font-size: 10px;
+  line-height: 1.35;
+}
+.garden-guide-done {
+  min-height: 44px;
+  font-size: 11px;
+}
+.garden-unlock-meta span,
+.garden-unlock-meta b { font-size: 10px; }
+
+/* Selection and placement feedback must be readable without zooming. */
+.garden-seed-placement-banner {
+  grid-template-columns: 46px minmax(0, 1fr) 44px;
+  width: min(360px, calc(100% - 24px));
+  padding: 8px 10px;
+}
+.garden-seed-placement-art {
+  width: 46px;
+  height: 46px;
+}
+.garden-seed-placement-banner small { font-size: 10px; }
+.garden-seed-placement-banner b { font-size: 12px; }
+.garden-seed-placement-banner p { font-size: 10px; }
+.garden-seed-placement-banner > button {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.garden-seed-cursor > b { font-size: 10px; }
+.garden-selection-summary small { font-size: 10px; }
+.garden-selection-summary b { font-size: 12px; }
+.garden-selection-clear {
+  min-height: 44px;
+  font-size: 11px;
+}
+
+/* Seed picker and modal controls follow the same readable scale. */
+.garden-picker-categories button {
+  min-height: 44px;
+  padding: 9px 13px;
+  font-size: 11px;
+}
+.garden-game-picker .garden-picker-copy > span,
+.garden-game-picker .garden-picker-copy > small { font-size: 10px; }
+.garden-game-picker .garden-picker-copy h3 { font-size: 14px; }
+.garden-game-picker .garden-picker-copy p {
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* Tablet widths: hide less-important descriptions instead of shrinking them. */
+@media (max-width: 1220px) and (min-width: 901px) {
+  .bush-action-popover { width: 204px; }
+  .garden-window-resources small { font-size: 9px; }
+}
+
+/* Mobile and narrow tablet: preserve 44px targets and simplify secondary copy. */
+@media (max-width: 900px) {
+  .garden-window-brand small,
+  .garden-window-resources small { font-size: 9px; }
+  .garden-window-resources b { font-size: 14px; }
+  .garden-mobile-inventory-actions button,
+  .garden-selection-clear {
+    min-height: 44px;
+    font-size: 10px;
+  }
+  .garden-mobile-inventory-actions button span { font-size: 10px; }
+  .bush-action-popover {
+    width: min(220px, calc(100% + 58px));
+    padding: 10px;
+  }
+  .bush-action-button,
+  .bush-action-popover .bush-water-button,
+  .bush-action-popover .bush-collect-button {
+    min-height: 64px;
+    font-size: 10px;
+  }
+  .bush-action-button > small { display: none; }
+  .bush-plot-info b { font-size: 11px; }
+  .bush-plot-info small { display: none; }
+  .bush-info-state { font-size: 9px; }
+}
+
+@media (max-width: 640px) {
+  .garden-window-hud { min-height: 66px; }
+  .garden-window-brand b { font-size: 16px; }
+  .garden-window-brand small { font-size: 9px; }
+  .garden-window-resources > span { padding: 6px 7px; }
+  .garden-window-resources small { font-size: 9px; }
+  .garden-window-resources b { font-size: 14px; }
+
+  .bush-plot-number {
+    width: 28px;
+    height: 22px;
+    font-size: 9px;
+  }
+  .bush-plot-info {
+    min-height: 30px;
+    padding: 3px 5px;
+  }
+  .bush-plot-info b { font-size: 10px; }
+  .bush-info-state {
+    min-height: 22px;
+    padding-inline: 6px;
+    font-size: 8px;
+  }
+  .bush-empty-touch b,
+  .bush-locked-sign b { font-size: 11px; }
+  .bush-empty-touch small,
+  .bush-locked-sign small { display: none; }
+
+  .garden-seed-placement-banner {
+    top: 6px;
+    grid-template-columns: 38px minmax(0, 1fr) 44px;
+    width: min(310px, calc(100% - 12px));
+    padding: 6px 7px;
+  }
+  .garden-seed-placement-art {
+    width: 38px;
+    height: 38px;
+  }
+  .garden-seed-placement-banner small { font-size: 9px; }
+  .garden-seed-placement-banner b { font-size: 11px; }
+  .garden-seed-placement-banner p { display: none; }
+
+  .garden-mobile-inventory-actions button {
+    display: inline-flex;
+    gap: 4px;
+    padding: 6px;
+  }
+  .garden-mobile-inventory-actions button span { font-size: 9px; }
+  .garden-selection-clear { padding-inline: 10px; }
+
+  .bush-action-popover {
+    width: min(226px, calc(220% - 8px));
+    padding: 9px;
+  }
+  .bush-action-popover > header small { font-size: 9px; }
+  .bush-action-popover > header b { font-size: 11px; }
+  .bush-action-grid { gap: 5px; }
+  .bush-action-button,
+  .bush-action-popover .bush-water-button,
+  .bush-action-popover .bush-collect-button {
+    min-height: 58px;
+    padding: 7px 3px;
+    font-size: 10px;
+  }
+  .bush-action-details {
+    min-height: 44px;
+    margin-top: 5px;
+    font-size: 10px;
+  }
+}
+
+/*
+ * Short viewport / high zoom fallback.
+ * A compact desktop remains one screen above this threshold. Below it, the
+ * document can scroll and the garden receives a dependable minimum canvas.
+ */
+@media (max-height: 700px) {
+  html.garden-one-screen-active,
+  body.garden-one-screen-active {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: auto;
+    scrollbar-gutter: stable;
+  }
+  body.garden-one-screen-active .app-shell-lumora {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  body.garden-one-screen-active .lumora-workspace {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible !important;
+  }
+  body.garden-one-screen-active .lumora-workspace > .relative {
+    height: auto;
+    min-height: 100%;
+  }
+  .garden-one-screen-page {
+    height: auto;
+    min-height: 760px;
+    overflow: visible;
+  }
+  .garden-window {
+    height: auto;
+    min-height: 736px;
+    overflow: hidden;
+  }
+  .garden-window-body { min-height: 585px; }
+  .garden-guide-card {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-height: 700px) and (max-width: 900px) {
+  .garden-one-screen-page {
+    min-height: 790px;
+    padding-bottom: 12px;
+  }
+  .garden-window {
+    min-height: 770px;
+  }
+  .garden-window-body { min-height: 630px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-window-rail button,
+  .bush-action-button,
+  .garden-guide-toggle,
+  .garden-selection-clear {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}

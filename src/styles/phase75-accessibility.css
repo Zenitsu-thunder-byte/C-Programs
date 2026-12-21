@@ -1,0 +1,373 @@
+/* ============================================================================
+   Phase 75 — Mobile comfort and accessibility
+   Final safeguards for touch, zoom, contrast, transparency, motion and
+   constrained devices. Loaded last on both public and authenticated surfaces.
+   ============================================================================ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.route-announcer,
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+[role="tab"],
+[role="switch"] {
+  touch-action: manipulation;
+}
+
+[id] { scroll-margin-top: 6rem; }
+
+.dashboard-modal-backdrop,
+.profile-modal,
+.lumora-auth-form-scroll,
+.reward-wallet-panel,
+.data-save-status-popover {
+  overscroll-behavior: contain;
+}
+
+/* Clear keyboard focus remains visible over both paper and cinematic surfaces. */
+.app-shell-lumora :focus-visible,
+.lumora-landing :focus-visible {
+  scroll-margin: 5.5rem;
+}
+
+@media (pointer: coarse), (hover: none) {
+  .mobile-dock-link,
+  .lumora-icon-button,
+  .sidebar-collapse-button,
+  .resource-chip,
+  .garden-ecosystem-tab,
+  .workspace-section-tabs button,
+  .profile-tabs button,
+  .progress-range-control button,
+  .today-filter-row button,
+  .today-mission-action,
+  .today-focus-action,
+  .lumora-primary-button,
+  .lumora-secondary-button,
+  .profile-toggle-row,
+  .data-save-status-chip,
+  .lumora-auth-close,
+  .lumora-auth-tabs button,
+  .lumora-auth-primary,
+  .lumora-auth-demo,
+  .lumora-auth-switch-prompt {
+    min-height: 44px;
+  }
+
+  .lumora-icon-button,
+  .sidebar-collapse-button,
+  .lumora-auth-close {
+    min-width: 44px;
+  }
+
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+  }
+
+  .dashboard-title-word:hover > span,
+  .resource-chip:hover,
+  .resource-chip:hover .resource-emoji,
+  .sidebar-nav-link:hover .sidebar-nav-icon,
+  .today-metrics-panel > div:hover .today-metric-icon,
+  .today-support-card:hover .today-support-icon,
+  .garden-metric-card:hover > span,
+  .habits-stat-card:hover > span {
+    transform: none !important;
+  }
+
+  .resource-chip::after,
+  .dashboard-pointer-aura {
+    display: none !important;
+  }
+}
+
+@media (max-width: 899px) {
+  .lumora-workspace {
+    padding-bottom: calc(6.25rem + env(safe-area-inset-bottom));
+  }
+
+  .lumora-topbar {
+    top: env(safe-area-inset-top);
+  }
+
+  .lumora-topbar-inner {
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  }
+
+  .resource-row {
+    display: flex;
+    max-width: 100%;
+    gap: .55rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    padding: .15rem .1rem .35rem;
+  }
+
+  .resource-chip {
+    flex: 0 0 auto;
+    min-width: 7rem;
+    scroll-snap-align: start;
+  }
+
+  .mobile-dock {
+    padding-right: max(.45rem, env(safe-area-inset-right));
+    padding-left: max(.45rem, env(safe-area-inset-left));
+  }
+
+  .mobile-dock-link {
+    min-height: 3.65rem;
+    gap: .2rem;
+    font-size: .7rem;
+    line-height: 1.1;
+  }
+
+  .mobile-dock-link svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mobile-dock-link.is-active {
+    box-shadow: inset 0 0 0 1px rgba(47, 112, 66, .14);
+  }
+
+  .dashboard-ambient,
+  .dashboard-pointer-aura {
+    display: none !important;
+  }
+
+  .dashboard-reveal-item,
+  .dashboard-reveal-item.is-dashboard-visible {
+    opacity: 1;
+    translate: none;
+    scale: 1;
+    transition-duration: .18s;
+    transition-delay: 0ms;
+  }
+}
+
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea,
+  .lumora-auth-field input {
+    font-size: 16px !important;
+  }
+
+  .lumora-page-title {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .lumora-topbar-inner {
+    gap: .85rem;
+    padding-block: .9rem;
+  }
+
+  .data-save-status-popover,
+  .reward-wallet-panel {
+    max-height: min(72dvh, 38rem);
+    overflow-y: auto;
+  }
+
+  .profile-modal,
+  .lumora-modal {
+    width: calc(100% - 1rem);
+    max-height: calc(100dvh - 1rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .mobile-dock-link {
+    font-size: .64rem;
+  }
+
+  .mobile-dock-link svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .resource-chip {
+    min-width: 6.6rem;
+  }
+
+  .demo-garden-banner {
+    padding: .7rem;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .lumora-topbar {
+    position: relative;
+    top: auto;
+  }
+
+  .lumora-auth-overlay {
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .lumora-auth-shell,
+  .profile-modal,
+  .lumora-modal {
+    margin-block: .5rem;
+    max-height: calc(100dvh - 1rem);
+    overflow-y: auto;
+  }
+}
+
+/* User-controlled readability preferences. */
+html[data-comfortable-text="true"] {
+  font-size: 112.5%;
+}
+
+html[data-comfortable-text="true"] .app-shell-lumora [class*="text-[10px]"],
+html[data-comfortable-text="true"] .app-shell-lumora [class*="text-[9px]"],
+html[data-comfortable-text="true"] .app-shell-lumora [class*="text-[11px]"] {
+  font-size: .78rem !important;
+  line-height: 1.45 !important;
+}
+
+@media (prefers-contrast: more) {
+  .app-shell-lumora {
+    --dashboard-muted: #3f4d43;
+    --dashboard-faint: #4f5c53;
+    --dashboard-line: rgba(11, 36, 22, .24);
+  }
+
+  .lumora-card,
+  .lumora-feature-card,
+  .profile-section-card,
+  .today-mission-card,
+  .garden-metric-card,
+  .seed-bank-card,
+  .resource-chip {
+    border-color: rgba(11, 36, 22, .24) !important;
+  }
+
+  .app-shell-lumora :focus-visible,
+  .lumora-landing :focus-visible {
+    outline: 4px solid #0b5f2d !important;
+    outline-offset: 3px !important;
+  }
+}
+
+html[data-high-contrast="true"] .app-shell-lumora {
+  --dashboard-muted: #3f4d43;
+  --dashboard-faint: #4f5c53;
+  --dashboard-line: rgba(11, 36, 22, .24);
+}
+
+html[data-high-contrast="true"] .lumora-card,
+html[data-high-contrast="true"] .lumora-feature-card,
+html[data-high-contrast="true"] .profile-section-card,
+html[data-high-contrast="true"] .today-mission-card,
+html[data-high-contrast="true"] .garden-metric-card,
+html[data-high-contrast="true"] .seed-bank-card,
+html[data-high-contrast="true"] .resource-chip {
+  border-color: rgba(11, 36, 22, .24) !important;
+}
+
+html[data-high-contrast="true"] .app-shell-lumora :focus-visible,
+html[data-high-contrast="true"] .lumora-landing :focus-visible {
+  outline: 4px solid #0b5f2d !important;
+  outline-offset: 3px !important;
+}
+
+/* Transparency reduction works from either OS preference or Profile settings. */
+@media (prefers-reduced-transparency: reduce) {
+  .lumora-topbar,
+  .mobile-dock,
+  .data-save-status-chip,
+  .lumora-auth-shell,
+  .lumora-auth-tabs,
+  .lumora-auth-field input {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .lumora-topbar,
+  .mobile-dock { background: #fffdf8 !important; }
+  .data-save-status-chip { background: #f8faf4 !important; }
+}
+
+html[data-reduced-transparency="true"] .lumora-topbar,
+html[data-reduced-transparency="true"] .mobile-dock,
+html[data-reduced-transparency="true"] .data-save-status-chip,
+html[data-reduced-transparency="true"] .lumora-auth-shell,
+html[data-reduced-transparency="true"] .lumora-auth-tabs,
+html[data-reduced-transparency="true"] .lumora-auth-field input {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-reduced-transparency="true"] .lumora-topbar,
+html[data-reduced-transparency="true"] .mobile-dock { background: #fffdf8 !important; }
+html[data-reduced-transparency="true"] .data-save-status-chip { background: #f8faf4 !important; }
+html[data-reduced-transparency="true"] .lumora-auth-shell {
+  background: rgba(20, 45, 28, .94) !important;
+}
+
+@media (prefers-reduced-data: reduce) {
+  .dashboard-ambient,
+  .dashboard-pointer-aura,
+  .lumora-gate-mist,
+  .lumora-gate-particles,
+  .lumora-gate-foreground {
+    display: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .app-shell-lumora,
+  .lumora-landing {
+    forced-color-adjust: auto;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select,
+  [role="button"],
+  [role="tab"],
+  [role="switch"] {
+    border: 1px solid ButtonText !important;
+  }
+
+  .mobile-dock-link.is-active,
+  .sidebar-nav-link.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lumora-topbar,
+  .mobile-dock,
+  .data-save-status-chip { background: #fffdf8; }
+  .lumora-auth-shell { background: rgba(20, 45, 28, .94); }
+}

@@ -1,0 +1,587 @@
+/* Phase 87 — Shared workspace components */
+.workspace-page {
+  width: min(100%, 94rem);
+  margin-inline: auto;
+}
+
+.workspace-header-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.5rem;
+}
+
+.workspace-heading-block { min-width: 0; }
+.workspace-resource-bar {
+  align-items: stretch;
+  justify-content: flex-end;
+}
+.workspace-resource-chip {
+  min-width: 7.25rem;
+}
+
+.workspace-section-card {
+  border: 1px solid var(--app-line, rgba(26, 60, 36, .1));
+  border-radius: var(--app-radius-lg, 1.5rem);
+  background: var(--app-surface, #fffef8);
+  box-shadow: var(--app-shadow-card, 0 .75rem 2rem rgba(24, 57, 33, .08));
+}
+
+.workspace-metric-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .35rem;
+  padding: 1.15rem;
+}
+.workspace-metric-card__top {
+  display: flex;
+  min-height: 2.6rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.workspace-metric-card__top > span:first-child {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: .9rem;
+  color: var(--app-green-700, #245d36);
+  background: var(--app-green-100, #e9f4df);
+}
+.workspace-metric-card > strong {
+  color: var(--app-text-strong, #15251a);
+  font-family: var(--font-mono);
+  font-size: clamp(1.55rem, 2.2vw, 2.35rem);
+  line-height: 1;
+}
+.workspace-metric-card > b {
+  color: var(--app-text-strong, #15251a);
+  font-size: .9rem;
+}
+.workspace-metric-card > p {
+  margin: 0;
+  color: var(--app-text-muted, #66736a);
+  font-size: .78rem;
+  line-height: 1.45;
+}
+
+.workspace-empty-state {
+  display: grid;
+  min-height: 12rem;
+  place-items: center;
+  align-content: center;
+  gap: .8rem;
+  padding: 2rem;
+  border: 1px dashed rgba(41, 86, 51, .18);
+  border-radius: 1.35rem;
+  color: var(--app-text-muted, #66736a);
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(246,249,240,.82));
+}
+.workspace-empty-state.is-compact {
+  min-height: 8rem;
+  padding: 1.25rem;
+}
+.workspace-empty-state__icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 1rem;
+  color: var(--app-green-700, #245d36);
+  background: var(--app-green-100, #e9f4df);
+}
+.workspace-empty-state__copy h3 {
+  margin: 0;
+  color: var(--app-text-strong, #15251a);
+  font-size: 1rem;
+}
+.workspace-empty-state__copy p {
+  max-width: 32rem;
+  margin: .3rem auto 0;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+.workspace-empty-state > button {
+  min-height: 2.75rem;
+  padding: .65rem 1rem;
+  border-radius: .9rem;
+  color: #fff;
+  background: var(--app-green-800, #17452a);
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.workspace-responsive-drawer__trigger { display: none; }
+.workspace-responsive-drawer__backdrop {
+  position: fixed;
+  z-index: 160;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(5, 19, 11, .56);
+}
+.workspace-responsive-drawer__panel {
+  width: min(100%, 42rem);
+  max-height: min(86dvh, 48rem);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 1.6rem 1.6rem 1rem 1rem;
+  background: #f9faF3;
+  box-shadow: 0 -1rem 3rem rgba(8, 28, 15, .24);
+}
+.workspace-responsive-drawer__panel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid rgba(35, 75, 44, .1);
+}
+.workspace-responsive-drawer__panel > header small {
+  display: block;
+  color: var(--app-text-muted, #66736a);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.workspace-responsive-drawer__panel > header h2 {
+  margin: .15rem 0 0;
+  font-size: 1.2rem;
+}
+.workspace-responsive-drawer__panel > header button {
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  place-items: center;
+  border-radius: .85rem;
+  background: #edf2e9;
+}
+.workspace-responsive-drawer__content {
+  max-height: calc(min(86dvh, 48rem) - 4.8rem);
+  overflow-y: auto;
+  padding: 1rem;
+}
+.workspace-responsive-drawer__content > .lumora-card {
+  box-shadow: none;
+}
+
+.harvest-summary-grid .workspace-metric-card {
+  min-height: 8.5rem;
+}
+.harvest-summary-grid .workspace-metric-card > strong {
+  font-size: 1.75rem;
+}
+
+@media (max-width: 1279px) {
+  .workspace-header-inner {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .workspace-resource-bar {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: .2rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .workspace-responsive-drawer__inline { display: none; }
+  .workspace-responsive-drawer__trigger {
+    display: inline-flex;
+    width: 100%;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    border: 1px solid rgba(48, 88, 55, .13);
+    border-radius: 1rem;
+    color: #173f28;
+    background: #f1f6e9;
+    font-size: .82rem;
+    font-weight: 800;
+  }
+}
+
+@media (max-width: 640px) {
+  .workspace-resource-chip { min-width: 6.5rem; }
+  .workspace-empty-state { min-height: 10rem; padding: 1.4rem; }
+  .workspace-responsive-drawer__backdrop { padding: .5rem; }
+}
+
+/* Consolidated in 1.61 — Phase 88 page structure ownership */
+/* Phase 88 — Page simplification
+   Keeps each workspace centred on the next useful action and only reveals
+   analytics, market tools, and detailed settings when they are meaningful. */
+
+/* Today: one next action, one real garden preview, then the mission list. */
+.today-dashboard {
+  
+}
+.today-overview-grid {
+  
+  
+}
+.today-focus-card,
+.today-garden-preview {
+  min-height: 20rem;
+}
+.today-focus-progress {
+  align-self: stretch;
+}
+.today-focus-plan-list {
+  height: 100%;
+  align-content: center;
+}
+.today-focus-plan-list > button:nth-child(n/**/+3) {
+  display: none;
+}
+.today-garden-preview-plots.is-empty > span {
+  border: 1px dashed rgba(25, 74, 38, .28);
+  background: rgba(255,255,255,.2);
+  box-shadow: none;
+}
+.today-garden-preview-plots.is-empty > span i {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  color: rgba(23, 74, 37, .66);
+  background: rgba(255,255,255,.72);
+  font-family: var(--font-ui);
+  font-size: 1.2rem;
+  font-style: normal;
+}
+.today-stat-grid {
+  margin-top: 0;
+}
+.today-missions-section {
+  margin-top: 0;
+}
+.today-section-head > div:first-child > p:last-child {
+  max-width: 42rem;
+}
+
+/* Seed Bank: the catalog starts quickly; the starter note is a compact aid. */
+.seed-bank-page {
+  gap: 1rem;
+}
+.seed-bank-starter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  
+  background:
+    radial-gradient(circle at 100% 0, rgba(189, 224, 122, .2), transparent 34%),
+    linear-gradient(160deg, #f8fced, #edf4df);
+}
+.seed-bank-starter > span {
+  display: grid;
+  width: 3.2rem;
+  height: 3.2rem;
+  place-items: center;
+  border-radius: 1rem;
+  color: #245c36;
+  background: #deedca;
+}
+.seed-bank-starter h2 {
+  margin: .15rem 0 0;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  letter-spacing: -.035em;
+}
+.seed-bank-starter p:last-child {
+  margin: .25rem 0 0;
+  color: var(--app-text-muted);
+  font-size: .82rem;
+}
+.seed-bank-starter > div:last-child {
+  min-width: 7rem;
+  padding: .75rem .9rem;
+  border: 1px solid rgba(38, 84, 47, .1);
+  border-radius: 1rem;
+  text-align: center;
+  background: rgba(255,255,255,.62);
+}
+.seed-bank-starter > div:last-child b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+}
+.seed-bank-starter > div:last-child small {
+  display: block;
+  margin-top: .15rem;
+  color: var(--app-text-muted);
+  font-size: .7rem;
+}
+.seed-bank-controls {
+  margin-top: 0;
+}
+.seed-bank-grid {
+  
+}
+.seed-bank-card-copy > p {
+  display: -webkit-box;
+  
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.seed-bank-facts {
+  
+}
+
+/* Harvest: zero-data users see one route back to the garden, not empty analytics. */
+.harvest-first-empty {
+  min-height: min(56vh, 30rem);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(199, 230, 137, .24), transparent 18rem),
+    linear-gradient(160deg, #fbfcf5, #eef5e6);
+}
+.harvest-first-empty .workspace-empty-state {
+  width: min(100%, 38rem);
+  min-height: 20rem;
+  border: 0;
+  background: transparent;
+}
+.harvest-summary-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.harvest-ledger-grid:has(.harvest-history-panel:only-child),
+.harvest-ledger-grid:has(.harvest-sales-panel:only-child) {
+  grid-template-columns: 1fr;
+}
+
+/* Progress: reveal the journal only after real progress exists. */
+.progress-first-step {
+  display: grid;
+  min-height: min(62vh, 34rem);
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(181, 222, 111, .22), transparent 20rem),
+    linear-gradient(155deg, #fffdf5, #eef4e4);
+}
+.progress-first-step .workspace-empty-state {
+  width: min(100%, 40rem);
+  min-height: 16rem;
+  border: 0;
+  background: transparent;
+}
+.progress-first-step__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65rem;
+}
+.progress-first-step__links button {
+  min-height: 2.7rem;
+  padding: .65rem 1rem;
+  border: 1px solid rgba(43, 83, 50, .13);
+  border-radius: .9rem;
+  color: #245536;
+  background: rgba(255,255,255,.7);
+  font-size: .8rem;
+  font-weight: 800;
+}
+.progress-first-step__links button:hover {
+  background: #fff;
+}
+
+/* Fitness: separate usable previews from native-only future integrations. */
+.fitness-page {
+  gap: 1.25rem;
+}
+.fitness-section-heading h2 {
+  margin: .2rem 0 0;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  letter-spacing: -.04em;
+}
+.fitness-section-heading p:last-child {
+  max-width: 46rem;
+  margin: .35rem 0 0;
+  color: var(--app-text-muted);
+  font-size: .85rem;
+  line-height: 1.55;
+}
+.fitness-provider-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.fitness-provider-group {
+  padding: 1rem;
+  border: 1px solid var(--app-line);
+  border-radius: var(--app-radius-lg);
+  background: rgba(255,255,251,.65);
+}
+.fitness-provider-group > header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .85rem;
+}
+.fitness-provider-group > header b {
+  display: block;
+  font-size: .95rem;
+}
+.fitness-provider-group > header p {
+  max-width: 30rem;
+  margin: .2rem 0 0;
+  color: var(--app-text-muted);
+  font-size: .76rem;
+  line-height: 1.45;
+}
+.fitness-provider-group > header > span {
+  display: grid;
+  min-width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: .7rem;
+  color: #315f3e;
+  background: #eaf2e2;
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  font-weight: 800;
+}
+.fitness-provider-group > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.fitness-provider-card {
+  display: flex;
+  min-height: 15.5rem;
+  flex-direction: column;
+  padding: 1rem;
+}
+.fitness-provider-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.fitness-provider-card__top > span {
+  font-size: 1.8rem;
+}
+.fitness-provider-card__top em {
+  padding: .35rem .55rem;
+  border-radius: 999px;
+  color: #68716a;
+  background: #f0f2ef;
+  font-size: .63rem;
+  font-style: normal;
+  font-weight: 800;
+}
+.fitness-provider-card__top em.is-enabled {
+  color: #1d6d3a;
+  background: #e4f4dc;
+}
+.fitness-provider-card__top em.is-mobile {
+  color: #875a18;
+  background: #fff1d8;
+}
+.fitness-provider-card > div:nth-child(2) {
+  flex: 1;
+  padding-top: .8rem;
+}
+.fitness-provider-card small {
+  color: var(--app-text-muted);
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.fitness-provider-card h3 {
+  margin: .2rem 0 0;
+  font-size: 1.08rem;
+}
+.fitness-provider-card p {
+  display: -webkit-box;
+  margin: .45rem 0 0;
+  overflow: hidden;
+  color: var(--app-text-muted);
+  font-size: .78rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.fitness-provider-card .lumora-secondary-button {
+  width: 100%;
+  justify-content: center;
+  margin-top: .8rem;
+}
+.fitness-first-preview {
+  padding: 1rem;
+}
+.fitness-first-preview .workspace-empty-state {
+  min-height: 15rem;
+}
+
+/* Profile: identity appears only on the overview tab; settings start immediately. */
+.profile-tab-grid.is-account-only {
+  grid-template-columns: minmax(0, 46rem);
+}
+.profile-tab-grid.is-account-only .profile-account-card {
+  width: 100%;
+}
+.profile-page:not(:has(.profile-identity-card)) .profile-tabs {
+  margin-top: 0;
+}
+
+@media (max-width: 1279px) {
+  .seed-bank-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fitness-provider-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .today-overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .today-focus-card,
+  .today-garden-preview {
+    min-height: auto;
+  }
+  .seed-bank-starter {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .seed-bank-starter > div:last-child {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .harvest-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .seed-bank-grid,
+  .fitness-provider-group > div {
+    grid-template-columns: 1fr;
+  }
+  .seed-bank-starter {
+    align-items: start;
+  }
+  .progress-first-step,
+  .harvest-first-empty {
+    min-height: 28rem;
+    padding: .75rem;
+  }
+}

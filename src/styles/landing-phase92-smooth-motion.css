@@ -1,0 +1,92 @@
+/* Phase 92 — responsive smooth scrolling with inexpensive, one-time reveals. */
+html.lumora-native-smooth-scroll {
+  scroll-behavior: smooth;
+}
+
+.lumora-landing section[id] {
+  scroll-margin-top: 1rem;
+}
+
+.lumora-landing [data-reveal]:not([data-mask-reveal]):not([data-card-reveal]),
+.lumora-landing .lumora-masked-heading[data-reveal] .lumora-title-line > span,
+.lumora-landing [data-card-reveal] {
+  filter: none !important;
+  will-change: opacity, transform;
+}
+
+.lumora-landing [data-reveal]:not([data-mask-reveal]):not([data-card-reveal]) {
+  transform: translate3d(0, 24px, 0);
+  transition-duration: .72s;
+  transition-timing-function: cubic-bezier(.16, 1, .3, 1);
+}
+
+.lumora-landing [data-card-reveal] {
+  transform: translate3d(0, 34px, 0) scale(.985);
+  transition-duration: .78s;
+  transition-timing-function: cubic-bezier(.16, 1, .3, 1);
+}
+
+.lumora-landing [data-reveal][data-revealed="true"]:not([data-mask-reveal]):not([data-card-reveal]),
+.lumora-landing [data-card-reveal][data-revealed="true"] {
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+html.lumora-is-scrolling .lumora-landing .lumora-public-brand > span,
+html.lumora-is-scrolling .lumora-landing .lumora-clock-chip,
+html.lumora-is-scrolling .lumora-landing .lumora-menu-button,
+html.lumora-is-scrolling .lumora-landing [class*="glass"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .lumora-landing [data-scroll-drift] {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .lumora-landing .lumora-growth-stage-6 .lumora-growth-video {
+    object-position: 43% 50%;
+  }
+
+  .lumora-landing .lumora-mobile-cta {
+    transition: opacity .24s ease, transform .36s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  html.lumora-growth-in-view .lumora-landing .lumora-mobile-cta {
+    opacity: 0;
+    transform: translate3d(0, calc(100% + 1.5rem), 0);
+    pointer-events: none;
+  }
+
+  .lumora-landing .lumora-growth-stage-tabs {
+    gap: .3rem;
+  }
+
+  .lumora-landing .lumora-growth-stage-tabs button {
+    min-height: 36px;
+    padding: 5px 4px;
+    font-size: .6rem;
+  }
+
+  .lumora-landing .lumora-growth-scroll-meter {
+    max-width: none;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.lumora-native-smooth-scroll {
+    scroll-behavior: auto;
+  }
+
+  .lumora-landing [data-reveal],
+  .lumora-landing [data-card-reveal] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

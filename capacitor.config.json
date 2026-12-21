@@ -1,0 +1,34 @@
+{
+  "appId": "com.florivow.app",
+  "appName": "Florivow",
+  "webDir": "dist-app",
+  "backgroundColor": "#0b3423",
+  "loggingBehavior": "debug",
+  "android": {
+    "allowMixedContent": false,
+    "minWebViewVersion": 60
+  },
+  "plugins": {
+    "App": {
+      "disableBackButtonHandler": true
+    },
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "CapacitorCookies": {
+      "enabled": true
+    },
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchFadeOutDuration": 220,
+      "backgroundColor": "#0b3423",
+      "showSpinner": false
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "LIGHT",
+      "hidden": false,
+      "animation": "NONE"
+    }
+  }
+}

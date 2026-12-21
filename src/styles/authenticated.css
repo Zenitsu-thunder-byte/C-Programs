@@ -1,0 +1,44 @@
+/*
+ * Florivow authenticated workspace stylesheet manifest — 1.62 visual-authority pass.
+ *
+ * Stable owners load first. Consolidated compatibility bridges preserve the
+ * approved cascade without keeping one import per historical phase.
+ */
+
+/* Foundations and primary page owners */
+@import './dashboard-base.css';
+@import './dashboard-shell.css';
+@import './dashboard-today.css';
+@import './dashboard-habits.css';
+@import './dashboard-garden-fitness.css';
+
+/* Garden domain */
+@import './garden/garden-artwork.css';
+@import './garden/garden-layout.css';
+@import './garden/garden-growth.css';
+@import './garden/garden-locked-plots.css';
+@import './garden/garden-theme.css';
+@import './garden/garden-sidebar.css';
+@import './garden/garden-actions.css';
+@import './garden/garden-ambience.css';
+@import './garden/garden-responsive.css';
+@import './garden/garden-tutorial.css';
+
+/* Supporting page owners and shared behavior */
+@import './dashboard-progress-profile.css';
+@import './dashboard-motion.css';
+@import './reward-wallet.css';
+@import './brand-consistency.css';
+@import './phase75-accessibility.css';
+@import './daily-return.css';
+@import './authenticated-foundation.css';
+@import './workspace-components.css';
+
+/* Consolidated compatibility bridges, preserving historical cascade order */
+@import './garden/garden-refinements.css';
+@import './authenticated-refinements.css';
+@import './collection-book.css';
+@import './workspace-final.css';
+
+/* Must remain last: safe areas, touch targets, reflow and reduced motion */
+@import './release-159-mobile-accessibility.css';

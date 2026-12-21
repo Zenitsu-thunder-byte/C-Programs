@@ -1,0 +1,53 @@
+/* ================================================================
+   Scroll-film performance pass
+   ================================================================ */
+.lumora-growth-garden-portal {
+  display: none;
+}
+
+.lumora-growth-video-wrap {
+  contain: strict;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.lumora-growth-video {
+  will-change: transform;
+  transform: translateZ(0) scale(1.025);
+  backface-visibility: hidden;
+}
+
+.lumora-growth-video.is-ready {
+  transform: translateZ(0) scale(1);
+}
+
+.lumora-growth-scroll-track i {
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Backdrop filtering a full-screen moving mask is costly. It fades out only
+   while the film is scrubbing and returns as soon as scrolling settles. */
+.lumora-growth-sticky.is-scrubbing .lumora-growth-garden-portal {
+  display: none;
+  opacity: 0 !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition-duration: .12s;
+}
+
+.lumora-growth-sticky.is-scrubbing .lumora-growth-garden-grain {
+  display: none;
+}
+
+@media (max-width: 1100px), (prefers-reduced-motion: reduce) {
+  .lumora-growth-garden-grain { display: none; }
+}
+
+/* Scroll-film source loading: the poster is visible immediately, even while
+   the video element remains transparent until its first decoded frame. */
+.lumora-growth-video-wrap {
+  background: #07100a url("/growth-story-poster.webp") center center / cover no-repeat;
+}

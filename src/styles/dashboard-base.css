@@ -1,0 +1,203 @@
+/* ================================================================
+   Florivow × Lumora dashboard system
+   Scoped to the authenticated app so the cinematic landing remains intact.
+   ================================================================ */
+.app-shell-lumora {
+  --forest-975: #06150e;
+  --forest-950: #081a11;
+  --forest-900: #0d2117;
+  --forest-850: #132b1e;
+  --forest-800: #183425;
+  --moss-700: #3f744b;
+  --moss-600: #56885e;
+  --moss-500: #75a570;
+  --sage-300: #b8d3a7;
+  --sage-200: #d3e5c5;
+  --sage-100: #e7f0df;
+  --paper: #f5f6f1;
+  --paper-2: #ecefe8;
+  --white: #ffffff;
+  --ink: #102117;
+  --muted: #68736b;
+  --line: rgba(14, 40, 25, .11);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 95% 0%, rgba(117,165,112,.13), transparent 25rem),
+    radial-gradient(circle at 12% 88%, rgba(184,211,167,.16), transparent 28rem),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 400;
+}
+
+.app-shell-lumora * { scrollbar-color: rgba(81,120,86,.35) transparent; }
+.app-shell-lumora *::-webkit-scrollbar { width: 8px; height: 8px; }
+.app-shell-lumora *::-webkit-scrollbar-track { background: transparent; }
+.app-shell-lumora *::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 999px; background: rgba(81,120,86,.35); background-clip: padding-box; }
+
+/* Sidebar visuals are owned by dashboard-shell.css. */
+
+.lumora-icon-button { display: grid; width: 2.45rem; height: 2.45rem; place-items: center; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.72); transition: transform .3s cubic-bezier(.2,.8,.2,1), background .2s ease; }
+.lumora-icon-button:hover { transform: rotate(8deg) scale(1.04); background: #fff; }
+.lumora-icon-button--dark { color: rgba(255,255,255,.72); border-color: rgba(255,255,255,.08); background: rgba(255,255,255,.055); }
+.lumora-icon-button--dark:hover { color: #fff; background: rgba(255,255,255,.1); }
+
+.lumora-workspace { min-height: 100vh; background: transparent; }
+.workspace-watermark {
+  position: fixed;
+  right: -1.1rem;
+  bottom: -2.5rem;
+  z-index: 0;
+  color: rgba(15, 47, 28, .035);
+  font-size: clamp(8rem, 18vw, 20rem);
+  font-weight: 700;
+  line-height: .8;
+  letter-spacing: -.09em;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lumora-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  border-bottom: 1px solid rgba(14,40,25,.075);
+  background: rgba(245,246,241,.82);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+.lumora-topbar-inner {
+  width: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+.lumora-kicker { color: var(--moss-700); font-size: .65rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.lumora-page-title { margin-top: .3rem; max-width: 18ch; font-size: clamp(2rem, 4vw, 3.65rem); font-weight: 600; line-height: .95; letter-spacing: -.055em; }
+.lumora-page-subtitle { margin-top: .6rem; color: var(--muted); font-size: .79rem; line-height: 1.55; }
+.resource-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.resource-chip {
+  display: flex;
+  min-width: 6.5rem;
+  align-items: center;
+  gap: .55rem;
+  padding: .5rem .68rem;
+  border: 1px solid rgba(14,40,25,.09);
+  border-radius: .9rem;
+  background: rgba(255,255,255,.68);
+  box-shadow: 0 .4rem 1.5rem rgba(12,40,24,.045), inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter: blur(8px);
+}
+.resource-emoji { display: grid; width: 1.85rem; height: 1.85rem; place-items: center; border-radius: .62rem; background: var(--sage-100); font-size: .9rem; }
+.resource-value { display: block; color: var(--ink); font-size: .78rem; font-weight: 650; line-height: 1.05; }
+.resource-label { margin-top: .18rem; color: #829087; font-size: .5rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+
+.lumora-card {
+  overflow: hidden;
+  border: 1px solid rgba(14,40,25,.095);
+  border-radius: 1.55rem;
+  background: rgba(255,255,255,.72);
+  box-shadow: 0 1.1rem 3.5rem rgba(16,50,30,.065), inset 0 1px 0 rgba(255,255,255,.88);
+  backdrop-filter: blur(10px);
+}
+.lumora-feature-card {
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 1.8rem;
+  background:
+    radial-gradient(circle at 92% 7%, rgba(164,199,116,.2), transparent 23rem),
+    linear-gradient(145deg, #071b11 0%, #102c1d 56%, #173928 100%);
+  box-shadow: 0 1.6rem 4.5rem rgba(7,27,17,.18), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.lumora-feature-card h2, .lumora-feature-card h3 { font-weight: 600 !important; letter-spacing: -.04em; }
+.summary-card, .mini-panel, .mission-card { transition: transform .42s cubic-bezier(.16,1,.3,1), box-shadow .42s ease, border-color .3s ease; }
+.summary-card:hover, .mini-panel:hover, .mission-card:hover { transform: translateY(-4px); border-color: rgba(63,116,75,.2); box-shadow: 0 1.5rem 4.2rem rgba(16,50,30,.095); }
+.summary-card > div:nth-child(2), .summary-card .text-3xl { font-weight: 600 !important; letter-spacing: -.05em; }
+.vitality-card { background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(231,240,223,.63)); }
+
+.mission-card {
+  overflow: hidden;
+  border: 1px solid rgba(14,40,25,.095);
+  border-radius: 1.45rem;
+  background: rgba(255,255,255,.72);
+  box-shadow: 0 .8rem 2.6rem rgba(16,50,30,.055), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.mission-card.is-done { border-color: rgba(63,116,75,.18); background: linear-gradient(145deg, rgba(231,240,223,.88), rgba(255,255,255,.76)); }
+.mission-card h3 { font-weight: 600 !important; letter-spacing: -.025em; }
+
+.lumora-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.8rem;
+  padding: .7rem 1.1rem;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 999px;
+  color: white;
+  background: var(--forest-900);
+  font-size: .76rem;
+  font-weight: 650;
+  box-shadow: 0 .8rem 1.8rem rgba(8,26,17,.13);
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), background .25s ease;
+}
+.lumora-primary-button:hover { transform: translateY(-2px); background: var(--forest-800); }
+
+.lumora-modal {
+  border: 1px solid rgba(14,40,25,.1);
+  border-radius: 1.8rem;
+  background: #fbfcf8;
+  box-shadow: 0 2.5rem 7rem rgba(5,20,12,.3);
+}
+
+.mobile-dock {
+  border-top: 1px solid rgba(14,40,25,.1);
+  background: rgba(248,249,245,.92);
+  box-shadow: 0 -1rem 3rem rgba(8,26,17,.08);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+.mobile-dock-link { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: .3rem; border-radius: .8rem; padding: .45rem .2rem; color: rgba(16,33,23,.42); font-size: .58rem; font-weight: 650; transition: color .2s ease, background .2s ease, transform .2s ease; }
+.mobile-dock-link.is-active { color: var(--forest-900); background: var(--sage-100); transform: translateY(-2px); }
+.mobile-more-panel { border: 1px solid rgba(14,40,25,.11); border-radius: 1.75rem; background: rgba(249,250,246,.96); box-shadow: 0 2rem 6rem rgba(6,21,14,.28); backdrop-filter: blur(22px); }
+.mobile-more-link { display: grid; grid-template-columns: auto 1fr auto; min-height: 4.3rem; align-items: center; gap: .65rem; padding: .75rem; border: 1px solid rgba(14,40,25,.085); border-radius: 1.05rem; color: rgba(16,33,23,.62); background: rgba(255,255,255,.66); font-size: .76rem; font-weight: 600; }
+.mobile-more-link.is-active { color: var(--forest-900); border-color: rgba(63,116,75,.2); background: var(--sage-100); }
+.mobile-more-icon { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; border-radius: .75rem; background: rgba(63,116,75,.08); }
+
+/* Harmonise legacy utility-heavy screens without changing their behaviour. */
+.app-shell-lumora [class*="bg-[#FDFBF7]"] { background-color: rgba(255,255,255,.72) !important; }
+.app-shell-lumora [class*="bg-[#183C2C]"] { background-color: var(--forest-900) !important; }
+.app-shell-lumora [class*="text-emerald-700"] { color: var(--moss-700) !important; }
+.app-shell-lumora [class*="text-emerald-800"] { color: #315d3a !important; }
+.app-shell-lumora [class*="bg-emerald-50"] { background-color: rgba(231,240,223,.82) !important; }
+.app-shell-lumora [class*="bg-emerald-100"] { background-color: var(--sage-100) !important; }
+.app-shell-lumora [class*="bg-emerald-600"],
+.app-shell-lumora [class*="bg-emerald-700"] { background-color: var(--moss-700) !important; }
+.app-shell-lumora [class*="bg-amber-400"] { background-color: #a8c985 !important; }
+.app-shell-lumora [class*="from-amber-400"] { --tw-gradient-from: #8eb879 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(142 184 121 / 0) var(--tw-gradient-to-position) !important; }
+.app-shell-lumora [class*="to-yellow-300"] { --tw-gradient-to: #d8e8ae var(--tw-gradient-to-position) !important; }
+.app-shell-lumora [class*="text-amber-300"] { color: #d8e8ae !important; }
+.app-shell-lumora [class*="text-amber-700"] { color: #54764a !important; }
+.app-shell-lumora [class*="bg-amber-50"] { background-color: #f2f6e9 !important; }
+.app-shell-lumora [class*="bg-amber-100"] { background-color: #e8f0d9 !important; }
+.app-shell-lumora [class*="font-black"] { font-weight: 600 !important; }
+.app-shell-lumora [class*="tracking-tight"] { letter-spacing: -.035em !important; }
+.app-shell-lumora input, .app-shell-lumora textarea, .app-shell-lumora select { border-color: rgba(14,40,25,.11) !important; background: rgba(255,255,255,.82) !important; }
+.app-shell-lumora input:focus, .app-shell-lumora textarea:focus, .app-shell-lumora select:focus { border-color: rgba(63,116,75,.5) !important; box-shadow: 0 0 0 4px rgba(117,165,112,.12); }
+
+@media (min-width: 768px) {
+  .lumora-topbar-inner { padding: 1.45rem 2.3rem; }
+}
+@media (min-width: 900px) {
+  .lumora-topbar-inner { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .resource-row { justify-content: flex-end; }
+}
+@media (max-width: 1023px) {
+  .workspace-watermark { position: absolute; font-size: 9rem; bottom: 4rem; }
+  .lumora-topbar { top: 0; }
+}
+@media (max-width: 639px) {
+  .lumora-page-title { font-size: 2.05rem; }
+  .lumora-topbar-inner { padding: 1.15rem 1.25rem; }
+  .resource-chip { min-width: 0; flex: 1 1 5.5rem; }
+  .lumora-card, .lumora-feature-card { border-radius: 1.35rem; }
+}

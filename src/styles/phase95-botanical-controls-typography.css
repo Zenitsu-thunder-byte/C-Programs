@@ -1,0 +1,238 @@
+.sidebar-flower-garden { display: none; }
+
+@media (min-width: 1280px) {
+  .lumora-sidebar:not(.is-collapsed) .sidebar-flower-garden {
+    display: grid !important;
+    position: relative !important;
+    inset: auto !important;
+    height: auto !important;
+    opacity: 1 !important;
+    filter: none !important;
+    gap: .8rem;
+    margin-top: .72rem;
+    padding: 1rem;
+    border: 1px solid rgba(218, 238, 190, .1);
+    border-radius: 1.3rem;
+    background:
+      radial-gradient(circle at 90% 12%, rgba(204, 232, 141, .12), transparent 5rem),
+      linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.025));
+    box-shadow: inset 0 1px rgba(255,255,255,.045), 0 .7rem 1.4rem rgba(0,0,0,.08);
+  }
+}
+
+.sidebar-flower-garden__copy span,
+.sidebar-flower-garden__copy b { display: block; }
+.sidebar-flower-garden__copy span {
+  color: #b8d990;
+  font-size: .72rem;
+  font-weight: 780;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.sidebar-flower-garden__copy b {
+  margin-top: .18rem;
+  color: rgba(248, 255, 242, .82);
+  font-size: .83rem;
+  font-weight: 560;
+  line-height: 1.3;
+}
+.sidebar-flower-garden__art {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .42rem;
+}
+.sidebar-flower-garden__art img {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid rgba(218,238,190,.25);
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 .3rem .65rem rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.15);
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), filter .22s ease;
+}
+.sidebar-flower-garden__art img:nth-child(2) { transform: translateY(-.18rem); }
+.sidebar-flower-garden__art img:nth-child(3) { transform: translateY(.08rem); }
+.lumora-sidebar:not(.is-collapsed) .sidebar-flower-garden:hover img { filter: saturate(1.08) brightness(1.03); }
+.lumora-sidebar:not(.is-collapsed) .sidebar-flower-garden:hover img:nth-child(odd) { transform: translateY(-.18rem); }
+.lumora-sidebar:not(.is-collapsed) .sidebar-flower-garden:hover img:nth-child(even) { transform: translateY(.08rem); }
+
+.garden-window-resources > button[data-resource="water"].has-thirsty-plants {
+  border-color: rgba(121, 211, 235, .32) !important;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(130, 221, 244, .18), transparent 60%),
+    linear-gradient(180deg, rgba(13, 79, 78, .96), rgba(12, 61, 61, .96)) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.12), 0 .45rem 1rem rgba(7, 53, 55, .16) !important;
+}
+.garden-window-resources > button[data-resource="water"].has-thirsty-plants small { color: rgba(225, 249, 250, .72) !important; }
+.garden-window-resources > button[data-resource="water"].has-thirsty-plants > i {
+  position: absolute;
+  top: .38rem;
+  right: .42rem;
+  width: .42rem;
+  height: .42rem;
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: 999px;
+  background: #88e3f2;
+  box-shadow: 0 0 0 .2rem rgba(136, 227, 242, .16);
+  animation: garden-water-ready 2.4s ease-in-out infinite;
+}
+.garden-action-dock__actions .bush-water-button {
+  min-width: 8.6rem;
+  background: linear-gradient(180deg, #25869a, #17687d) !important;
+  box-shadow: 0 .45rem .9rem rgba(22, 105, 124, .2);
+}
+.garden-action-dock__actions .bush-water-button small {
+  padding-left: .42rem;
+  border-left: 1px solid rgba(255,255,255,.22);
+  color: rgba(255,255,255,.72);
+  font-size: .58rem;
+  font-weight: 750;
+  letter-spacing: .03em;
+}
+
+@keyframes garden-water-ready {
+  0%, 100% { opacity: .7; transform: scale(.9); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+.lumora-landing {
+  --font-ui: "Aptos", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-data: "Cascadia Mono", "IBM Plex Mono", Consolas, ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.lumora-landing .lumora-growth-intro h1 {
+  max-width: 12ch;
+  font-family: var(--font-ui) !important;
+  font-weight: 650 !important;
+  letter-spacing: -.058em !important;
+  line-height: .92 !important;
+  text-wrap: balance;
+}
+.lumora-landing .lumora-growth-lead {
+  max-width: 38rem;
+  font-size: clamp(1rem, 1.25vw, 1.18rem) !important;
+  line-height: 1.58 !important;
+  letter-spacing: -.018em !important;
+}
+.lumora-landing .lumora-growth-stage-panel h2,
+.lumora-landing .lumora-return-copy h2,
+.lumora-landing .lumora-footer-cta h2 {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.042em !important;
+}
+.lumora-landing .lumora-section-heading h2 {
+  max-width: 11.5ch;
+  font-family: var(--font-ui) !important;
+  font-weight: 650 !important;
+  letter-spacing: -.055em !important;
+  line-height: .95 !important;
+  text-wrap: balance;
+}
+.lumora-landing .lumora-section-heading h2 em,
+.lumora-landing .lumora-masked-heading em {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-style: italic !important;
+  letter-spacing: -.035em !important;
+}
+.lumora-landing .lumora-section-heading > p {
+  max-width: 31rem;
+  font-size: clamp(.98rem, 1.2vw, 1.1rem) !important;
+  line-height: 1.62 !important;
+  letter-spacing: -.014em !important;
+}
+.lumora-landing .lumora-kicker-public,
+.lumora-landing .lumora-growth-eyebrow,
+.lumora-landing .lumora-growth-stage-meta p {
+  font-family: var(--font-data) !important;
+  font-weight: 600 !important;
+  letter-spacing: .075em !important;
+  text-transform: uppercase !important;
+}
+.lumora-landing .lumora-demo-step strong,
+.lumora-landing .lumora-preview-welcome h3,
+.lumora-landing .lumora-system-copy h3,
+.lumora-landing .lumora-faq-question {
+  font-family: var(--font-ui) !important;
+  letter-spacing: -.032em !important;
+}
+.lumora-landing .lumora-demo-step p,
+.lumora-landing .lumora-preview-focus-copy p,
+.lumora-landing .lumora-preview-garden-copy p,
+.lumora-landing .lumora-faq-answer p {
+  line-height: 1.58 !important;
+}
+
+.lumora-landing .lumora-growth-journal-mark {
+  position: absolute;
+  z-index: 4;
+  right: clamp(1.25rem, 4.6vw, 4.8rem);
+  bottom: clamp(6.4rem, 13.4vh, 8rem);
+  display: flex;
+  align-items: center;
+  gap: .62rem;
+  min-width: 10.5rem;
+  min-height: 4.25rem;
+  padding: .72rem .78rem .74rem .64rem;
+  pointer-events: none;
+  color: rgba(250, 255, 244, .94);
+  border: 1px solid rgba(224, 242, 198, .22);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #0a321f, #091d14);
+  box-shadow: 0 .8rem 2rem rgba(0, 14, 8, .24), inset 0 1px rgba(255,255,255,.08);
+}
+.lumora-landing .lumora-growth-journal-mark > span {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  place-items: center;
+  color: #d8f396;
+  border-radius: .68rem;
+  background: rgba(198, 232, 133, .13);
+}
+.lumora-landing .lumora-growth-journal-mark b,
+.lumora-landing .lumora-growth-journal-mark small { display: block; }
+.lumora-landing .lumora-growth-journal-mark b {
+  font-size: .72rem;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+.lumora-landing .lumora-growth-journal-mark small {
+  margin-top: .2rem;
+  color: rgba(239, 249, 229, .58);
+  font-family: var(--font-data);
+  font-size: .48rem;
+  line-height: 1;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .garden-action-dock__actions .bush-water-button { min-width: 0; }
+  .garden-action-dock__actions .bush-water-button small { display: none; }
+  .lumora-landing .lumora-growth-journal-mark {
+    right: 1rem;
+    bottom: 7.6rem;
+    min-width: 0;
+    padding: .48rem;
+  }
+  .lumora-landing .lumora-growth-journal-mark > div { display: none; }
+}
+
+@media (max-width: 640px) {
+  .garden-window-resources > button[data-resource="water"] small { max-width: 3.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lumora-landing .lumora-growth-intro h1 { letter-spacing: -.05em !important; }
+  .lumora-landing .lumora-section-heading h2 { letter-spacing: -.045em !important; line-height: .98 !important; }
+  .lumora-landing .lumora-growth-journal-mark { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-flower-garden__art img,
+  .garden-window-resources > button[data-resource="water"].has-thirsty-plants > i { animation: none !important; transition: none !important; }
+}
+

@@ -1,0 +1,539 @@
+/* ============================================================================
+   Phase 74 — One Florivow visual language
+   Shared botanical tokens and final harmonisation for the public site,
+   authentication, dashboard, garden game, controls, dialogs and mobile UI.
+   This file intentionally loads last in both application surfaces.
+   ============================================================================ */
+
+:root {
+  --bloom-forest-950: #0b2416;
+  --bloom-forest-900: #10301e;
+  --bloom-forest-800: #194b2d;
+  --bloom-leaf-700: #2f7042;
+  --bloom-leaf-600: #438454;
+  --bloom-leaf-500: #629662;
+  --bloom-sage-200: #dce9d4;
+  --bloom-sage-100: #edf4e8;
+  --bloom-petal-500: #c39a4a;
+  --bloom-petal-100: #f3e8cf;
+  --bloom-ivory: #f7f4ec;
+  --bloom-paper: #fffdf8;
+  --bloom-paper-muted: #f0ede4;
+  --bloom-ink: #173022;
+  --bloom-muted: #68736b;
+  --bloom-faint: #879087;
+  --bloom-line: rgba(23, 48, 34, .1);
+  --bloom-line-strong: rgba(23, 48, 34, .16);
+  --bloom-radius-card: 24px;
+  --bloom-radius-control: 14px;
+  --bloom-shadow-card: 0 18px 50px rgba(27, 55, 37, .07);
+  --bloom-shadow-float: 0 24px 70px rgba(10, 35, 20, .18);
+  --bloom-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Public experience: retain the cinematic treatment while using the same
+   paper, ink, green, radius and interaction language as the private app. */
+.lumora-landing {
+  --apple-ink: var(--bloom-ink);
+  --apple-secondary: var(--bloom-muted);
+  --apple-paper: var(--bloom-paper);
+  --apple-canvas: var(--bloom-ivory);
+  --apple-wash: var(--bloom-paper-muted);
+  --bloom-accent: var(--bloom-leaf-700);
+  --bloom-accent-hover: var(--bloom-forest-800);
+  --bloom-soft: var(--bloom-sage-200);
+  --apple-radius: var(--bloom-radius-card);
+  color: var(--bloom-ink);
+  background: var(--bloom-paper);
+}
+
+.lumora-landing .lumora-header-cta,
+.lumora-landing .lumora-pill--dark,
+.lumora-landing .lumora-growth-video-cta,
+.lumora-landing .lumora-mobile-cta button,
+.lumora-landing .lumora-overlay-primary,
+.lumora-landing .lumora-auth-submit {
+  background: linear-gradient(135deg, var(--bloom-leaf-700), var(--bloom-forest-800));
+  box-shadow: 0 10px 28px rgba(25, 75, 45, .18);
+}
+
+.lumora-landing .lumora-header-cta:hover,
+.lumora-landing .lumora-pill--dark:hover,
+.lumora-landing .lumora-growth-video-cta:hover,
+.lumora-landing .lumora-mobile-cta button:hover,
+.lumora-landing .lumora-overlay-primary:hover,
+.lumora-landing .lumora-auth-submit:hover {
+  background: linear-gradient(135deg, var(--bloom-forest-800), var(--bloom-forest-950));
+  box-shadow: 0 14px 32px rgba(16, 48, 30, .22);
+}
+
+.lumora-landing .lumora-public-brand > span,
+.lumora-landing .lumora-footer-brand > svg,
+.lumora-landing .lumora-loader-brand > svg {
+  color: #dff0c8;
+}
+
+.lumora-landing .lumora-kicker-public span {
+  color: var(--bloom-leaf-700);
+  background: var(--bloom-sage-200);
+}
+
+.lumora-landing .lumora-section,
+.lumora-landing .lumora-public-footer {
+  border-color: var(--bloom-line);
+}
+
+/* Authentication keeps its transparent garden portal but now shares the same
+   control shapes, accent green and warm paper highlights. */
+.lumora-landing .lumora-auth-overlay {
+  --auth-green: #e3f2bd;
+  --auth-deep-green: var(--bloom-forest-800);
+}
+
+.lumora-landing .lumora-auth-shell,
+.lumora-landing .lumora-auth-shell--signup {
+  border-radius: calc(var(--bloom-radius-card) + 8px);
+  border-color: rgba(255, 255, 242, .5);
+}
+
+.lumora-landing .lumora-auth-tabs,
+.lumora-landing .lumora-auth-field input,
+.lumora-landing .lumora-auth-demo-button,
+.lumora-landing .lumora-auth-service-state,
+.lumora-landing .lumora-auth-recovery-key {
+  border-radius: var(--bloom-radius-control);
+}
+
+/* Private app token mapping. Every feature page now inherits one warm canvas,
+   one paper surface, one botanical green and one radius scale. */
+.app-shell-lumora {
+  --forest-975: var(--bloom-forest-950);
+  --forest-950: var(--bloom-forest-950);
+  --forest-900: var(--bloom-forest-900);
+  --forest-850: var(--bloom-forest-800);
+  --forest-800: var(--bloom-forest-800);
+  --moss-700: var(--bloom-leaf-700);
+  --moss-600: var(--bloom-leaf-600);
+  --moss-500: var(--bloom-leaf-500);
+  --sage-300: var(--bloom-sage-200);
+  --sage-200: var(--bloom-sage-200);
+  --sage-100: var(--bloom-sage-100);
+  --paper: var(--bloom-ivory);
+  --paper-2: var(--bloom-paper-muted);
+  --white: var(--bloom-paper);
+  --ink: var(--bloom-ink);
+  --muted: var(--bloom-muted);
+  --line: var(--bloom-line);
+  --dashboard-canvas: var(--bloom-ivory);
+  --dashboard-paper: var(--bloom-paper);
+  --dashboard-paper-muted: var(--bloom-paper-muted);
+  --dashboard-ink: var(--bloom-ink);
+  --dashboard-muted: var(--bloom-muted);
+  --dashboard-faint: var(--bloom-faint);
+  --dashboard-line: var(--bloom-line);
+  --dashboard-green: var(--bloom-leaf-700);
+  --dashboard-green-dark: var(--bloom-forest-800);
+  --dashboard-green-soft: var(--bloom-sage-100);
+  --dashboard-dark: var(--bloom-forest-950);
+  --dashboard-dark-panel: var(--bloom-forest-900);
+  --dashboard-radius: var(--bloom-radius-card);
+  background:
+    radial-gradient(circle at 92% 2%, rgba(98, 150, 98, .12), transparent 28rem),
+    radial-gradient(circle at 8% 96%, rgba(195, 154, 74, .07), transparent 30rem),
+    var(--bloom-ivory);
+}
+
+.lumora-workspace {
+  background:
+    linear-gradient(rgba(255, 253, 248, .2), rgba(255, 253, 248, .2)),
+    radial-gradient(circle at 100% 0%, rgba(98, 150, 98, .1), transparent 25rem),
+    var(--bloom-ivory);
+}
+
+/* Sidebar navigation and brand are owned by dashboard-shell.css. */
+
+/* Header and editorial hierarchy */
+.lumora-topbar {
+  border-bottom-color: var(--bloom-line);
+  background: rgba(247, 244, 236, .9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+  backdrop-filter: blur(16px) saturate(118%);
+}
+
+.lumora-topbar-inner {
+  min-height: 7rem;
+}
+
+.lumora-kicker {
+  color: var(--bloom-leaf-700);
+  letter-spacing: .1em;
+}
+
+.lumora-page-title {
+  color: var(--bloom-ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: .98;
+}
+
+.lumora-page-subtitle {
+  color: var(--bloom-muted);
+}
+
+.dashboard-title-word > span {
+  font: inherit;
+}
+
+/* Resource wallet entry points */
+.resource-chip {
+  min-height: 48px;
+  border: 1px solid var(--bloom-line);
+  border-radius: var(--bloom-radius-control);
+  background: rgba(255, 253, 248, .88);
+  box-shadow: 0 8px 24px rgba(27, 55, 37, .055);
+  transition: transform .2s var(--bloom-ease), border-color .2s ease, box-shadow .2s ease;
+}
+
+.resource-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--bloom-line-strong);
+  box-shadow: 0 14px 30px rgba(27, 55, 37, .08);
+}
+
+.resource-chip[data-resource="petals"] .resource-emoji {
+  color: #7a5a1f;
+  background: var(--bloom-petal-100);
+}
+
+.resource-chip[data-resource="water"] .resource-emoji {
+  color: #2e7184;
+  background: #e0f0f2;
+}
+
+.resource-chip[data-resource="seeds"] .resource-emoji {
+  color: var(--bloom-leaf-700);
+  background: var(--bloom-sage-100);
+}
+
+/* Shared surfaces */
+.lumora-card,
+.lumora-feature-card,
+.today-focus-card,
+.today-metrics-panel,
+.today-mission-card,
+.today-support-card,
+.habits-stat-card,
+.habits-proof-hero,
+.progress-metric-card,
+.progress-chart-card,
+.progress-heatmap-card,
+.progress-category-card,
+.progress-insight-card,
+.progress-habits-card,
+.progress-milestone-card,
+.progress-badges-card,
+.profile-identity-card,
+.profile-section-card,
+.seed-bank-card,
+.harvest-collection-panel,
+.harvest-history-panel {
+  border-radius: var(--bloom-radius-card);
+}
+
+.lumora-card,
+.today-metrics-panel,
+.today-mission-card,
+.today-support-card,
+.habits-stat-card,
+.progress-metric-card,
+.progress-chart-card,
+.progress-heatmap-card,
+.progress-category-card,
+.progress-habits-card,
+.profile-section-card,
+.seed-bank-card,
+.harvest-collection-panel,
+.harvest-history-panel {
+  border-color: var(--bloom-line);
+  background: var(--bloom-paper);
+  box-shadow: var(--bloom-shadow-card);
+}
+
+.lumora-feature-card,
+.today-focus-card,
+.habits-proof-hero,
+.progress-insight-card,
+.profile-trust-card {
+  color: #f8fbf3;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(202, 225, 163, .11), transparent 18rem),
+    linear-gradient(145deg, var(--bloom-forest-900), var(--bloom-forest-950));
+  box-shadow: 0 20px 52px rgba(10, 35, 20, .14);
+}
+
+.lumora-card,
+.today-mission-card,
+.progress-metric-card,
+.profile-section-card,
+.seed-bank-card {
+  transition: transform .24s var(--bloom-ease), border-color .2s ease, box-shadow .24s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lumora-card:hover,
+  .today-mission-card:hover,
+  .progress-metric-card:hover,
+  .profile-section-card:hover,
+  .seed-bank-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(47, 112, 66, .17);
+    box-shadow: 0 22px 56px rgba(27, 55, 37, .09);
+  }
+}
+
+/* Buttons and form controls use one shape and weight throughout. */
+.lumora-primary-button,
+.app-shell-lumora button[class*="bg-[#183C2C]"],
+.demo-garden-banner__primary,
+.garden-modal .is-primary,
+.profile-modal .is-primary {
+  min-height: 46px;
+  padding-inline: 1.05rem;
+  border: 0;
+  border-radius: var(--bloom-radius-control);
+  color: #fff;
+  background: linear-gradient(135deg, var(--bloom-leaf-700), var(--bloom-forest-800)) !important;
+  box-shadow: 0 9px 22px rgba(25, 75, 45, .16);
+  font-weight: 650;
+}
+
+.lumora-primary-button:hover,
+.app-shell-lumora button[class*="bg-[#183C2C]"]:hover,
+.demo-garden-banner__primary:hover,
+.garden-modal .is-primary:hover,
+.profile-modal .is-primary:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, var(--bloom-forest-800), var(--bloom-forest-950)) !important;
+  box-shadow: 0 12px 26px rgba(16, 48, 30, .2);
+}
+
+.lumora-secondary-button,
+.lumora-icon-button,
+.garden-modal footer button:not(.is-primary),
+.profile-modal-actions button:not(.lumora-primary-button):not(.profile-delete-button) {
+  border-color: var(--bloom-line);
+  border-radius: var(--bloom-radius-control);
+  color: var(--bloom-ink);
+  background: var(--bloom-paper);
+}
+
+.lumora-secondary-button:hover,
+.lumora-icon-button:hover,
+.garden-modal footer button:not(.is-primary):hover {
+  border-color: var(--bloom-line-strong);
+  background: var(--bloom-paper-muted);
+}
+
+.app-shell-lumora input,
+.app-shell-lumora textarea,
+.app-shell-lumora select {
+  border-color: var(--bloom-line) !important;
+  border-radius: var(--bloom-radius-control) !important;
+  color: var(--bloom-ink);
+  background: var(--bloom-paper) !important;
+}
+
+.app-shell-lumora input:focus,
+.app-shell-lumora textarea:focus,
+.app-shell-lumora select:focus {
+  border-color: rgba(47, 112, 66, .46) !important;
+  box-shadow: 0 0 0 4px rgba(67, 132, 84, .11) !important;
+}
+
+/* Context tabs look like one product rather than separate page widgets. */
+.workspace-section-tabs,
+.profile-tabs,
+.progress-range-control {
+  border: 1px solid var(--bloom-line);
+  border-radius: 18px;
+  background: rgba(255, 253, 248, .84);
+  box-shadow: 0 10px 28px rgba(27, 55, 37, .055);
+  backdrop-filter: blur(12px) saturate(115%);
+}
+
+.workspace-section-tab,
+.profile-tabs button,
+.progress-range-control button {
+  border-radius: 13px;
+  color: var(--bloom-muted);
+}
+
+.workspace-section-tab.is-active,
+.profile-tabs button.is-active,
+.progress-range-control button.is-active {
+  color: #fff;
+  background: var(--bloom-forest-800);
+  box-shadow: 0 8px 18px rgba(25, 75, 45, .16);
+}
+
+.workspace-section-tab.is-active::after { display: none; }
+.workspace-section-tab.is-active > span,
+.profile-tabs button.is-active > span {
+  color: inherit;
+  background: rgba(255, 255, 255, .12);
+}
+
+.workspace-section-tabs.is-compact {
+  border-color: rgba(255, 255, 255, .14);
+  background: rgba(11, 36, 22, .82);
+}
+
+.workspace-section-tabs.is-compact .workspace-section-tab.is-active {
+  color: var(--bloom-forest-950);
+  background: #e6f0d9;
+}
+
+/* Progress, profile and status accents */
+.progress-metric-top > span,
+.profile-setting-icon,
+.today-metric-icon,
+.habits-stat-icon {
+  color: var(--bloom-leaf-700);
+  background: var(--bloom-sage-100);
+}
+
+.progress-level-panel,
+.profile-notice,
+.data-save-status-chip,
+.demo-garden-banner {
+  border-color: var(--bloom-line-strong);
+  background: linear-gradient(135deg, rgba(255, 253, 248, .96), rgba(237, 244, 232, .94));
+  box-shadow: 0 12px 32px rgba(27, 55, 37, .07);
+}
+
+.demo-garden-banner__icon {
+  color: var(--bloom-leaf-700);
+  background: var(--bloom-sage-200);
+}
+
+/* Dialogs and overlays */
+.lumora-modal,
+.garden-modal,
+.profile-modal,
+.reward-wallet-panel,
+.data-save-status-popover {
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: calc(var(--bloom-radius-card) + 2px);
+  color: var(--bloom-ink);
+  background: var(--bloom-paper);
+  box-shadow: var(--bloom-shadow-float);
+}
+
+.dashboard-modal-backdrop,
+.garden-modal-backdrop,
+.reward-wallet-backdrop {
+  background: rgba(8, 24, 14, .54);
+  backdrop-filter: blur(7px);
+}
+
+/* Garden remains playful, but its UI chrome now follows the product system. */
+.garden-window-section-tabs,
+.garden-selection-footer,
+.garden-sidebar-panel,
+.garden-action-dock,
+.garden-picker-balance,
+.garden-picker-categories,
+.garden-detail-grid,
+.harvest-market-card {
+  border-radius: var(--bloom-radius-card);
+}
+
+.garden-picker-categories button,
+.garden-window-section-tabs button,
+.bush-action-button,
+.garden-guide-done,
+.garden-selection-clear {
+  border-radius: 12px;
+}
+
+.garden-picker-categories button.is-active,
+.garden-window-section-tabs button.is-active {
+  color: #fff;
+  background: var(--bloom-forest-800);
+}
+
+/* Mobile navigation mirrors the desktop sidebar instead of feeling like a
+   separate bright app. */
+.mobile-dock {
+  border-top-color: var(--bloom-line);
+  background: rgba(255, 253, 248, .94);
+  box-shadow: 0 -14px 38px rgba(27, 55, 37, .08);
+  backdrop-filter: blur(16px) saturate(120%);
+}
+
+.mobile-dock-link {
+  min-height: 54px;
+  border-radius: 14px;
+  color: #737d75;
+  transition: color .2s ease, background .2s ease, transform .2s var(--bloom-ease);
+}
+
+.mobile-dock-link.is-active {
+  color: #fff;
+  background: var(--bloom-forest-800);
+  box-shadow: 0 8px 18px rgba(25, 75, 45, .16);
+}
+
+.mobile-dock-link.is-active svg {
+  color: #e7f2d3;
+}
+
+/* Accessible, consistent focus ring */
+.app-shell-lumora button:focus-visible,
+.app-shell-lumora a:focus-visible,
+.app-shell-lumora input:focus-visible,
+.app-shell-lumora textarea:focus-visible,
+.app-shell-lumora select:focus-visible,
+.lumora-landing button:focus-visible,
+.lumora-landing a:focus-visible,
+.lumora-landing input:focus-visible {
+  outline: 3px solid rgba(67, 132, 84, .28);
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --bloom-radius-card: 20px;
+    --bloom-radius-control: 13px;
+  }
+
+  .lumora-topbar-inner { gap: 1rem; }
+  .lumora-page-title { font-size: 2.22rem; }
+  .resource-chip { min-height: 46px; }
+  .mobile-dock { padding-inline: .45rem !important; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .lumora-topbar,
+  .workspace-section-tabs,
+  .profile-tabs,
+  .progress-range-control,
+  .mobile-dock {
+    backdrop-filter: none;
+    background: var(--bloom-paper);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resource-chip,
+  .lumora-card,
+  .today-mission-card,
+  .progress-metric-card,
+  .profile-section-card,
+  .seed-bank-card,
+  .lumora-primary-button,
+  .mobile-dock-link {
+    transition: none;
+  }
+}

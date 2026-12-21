@@ -1,0 +1,73 @@
+{
+  "name": "florivow",
+  "private": true,
+  "version": "1.66.3",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:app": "node scripts/dev.mjs --mode app",
+    "dev:client": "vite",
+    "dev:server": "node server/index.mjs",
+    "start": "node server/index.mjs",
+    "build": "vite build",
+    "build:app": "vite build --mode app",
+    "preview": "vite preview",
+    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
+    "test": "node --test --test-concurrency=1",
+    "test:watch": "node --test --watch --test-concurrency=1",
+    "css:audit": "node scripts/css-budget.mjs",
+    "audit": "node scripts/project-audit.mjs && node scripts/css-budget.mjs",
+    "check": "npm run test && npm run audit",
+    "verify": "npm run lint && npm run test && npm run audit && npm run build",
+    "android:bootstrap": "node scripts/android-bootstrap.mjs",
+    "android:sync": "npm run build:app && npx cap sync android",
+    "android:open": "npm run android:sync && npx cap open android",
+    "android:run": "npm run android:sync && npx cap run android",
+    "android:doctor": "npx cap doctor android",
+    "android:init": "npm run android:bootstrap",
+    "android:assets": "npx --yes @capacitor/assets@3.0.5 generate --android --iconBackgroundColor \"#f3f6e8\" --iconBackgroundColorDark \"#0b3423\" --splashBackgroundColor \"#0b3423\" --splashBackgroundColorDark \"#07150e\" --logoSplashScale 0.18",
+    "android:check-release": "node scripts/native-release-check.mjs",
+    "android:build:debug": "node scripts/android-gradle.mjs assembleDebug",
+    "android:bundle:release": "node scripts/android-gradle.mjs bundleRelease",
+    "android:release-config": "node scripts/android-release-config.mjs",
+    "android:keystore": "node scripts/android-keystore.mjs",
+    "release:check": "node scripts/store-release-check.mjs",
+    "release:prepare": "npm run legal:build && npm run android:bootstrap && npm run android:release-config && npm run android:check-release && npm run release:check",
+    "release:bundle": "npm run release:prepare && npm run android:sync && npm run android:release-config && npm run android:bundle:release",
+    "legal:build": "node scripts/legal-build.mjs",
+    "release:check:online": "node scripts/store-release-check.mjs --online"
+  },
+  "dependencies": {
+    "framer-motion": "11.11.17",
+    "lenis": "^1.3.15",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.4",
+    "@capacitor/core": "8.5.0",
+    "@capacitor/android": "8.5.0",
+    "@capacitor/app": "8.1.1",
+    "@capacitor/splash-screen": "8.0.2",
+    "@capacitor/browser": "8.0.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.16.0",
+    "@vitejs/plugin-react": "4.3.4",
+    "autoprefixer": "10.4.20",
+    "eslint": "9.16.0",
+    "eslint-plugin-react": "7.37.2",
+    "eslint-plugin-react-hooks": "5.1.0",
+    "eslint-plugin-react-refresh": "0.4.16",
+    "postcss": "8.4.49",
+    "tailwindcss": "3.4.17",
+    "vite": "5.4.11",
+    "@capacitor/cli": "8.5.0"
+  },
+  "description": "Florivow 1.66.3 is the release-candidate mobile app shell: four-destination bottom navigation, compact native-style app header, app-scoped page chrome, mobile bottom sheets, and preserved website/desktop surfaces.",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}

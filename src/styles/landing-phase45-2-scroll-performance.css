@@ -1,0 +1,98 @@
+/* ================================================================
+   Phase 45.2 — Smooth landing reveal performance
+   Keeps the soft-focus look while avoiding large filter layers.
+   ================================================================ */
+
+/* Text receives only a small blur. Transform and opacity do most of the work. */
+.lumora-landing .lumora-hero-word-mask > span {
+  filter: blur(4px);
+  will-change: transform, opacity;
+}
+
+.lumora-landing.is-ready .lumora-hero-word-mask > span {
+  filter: none;
+  transition:
+    transform 1.08s cubic-bezier(.16, 1, .3, 1) calc(110ms + var(--word-delay, 0ms)),
+    opacity .66s ease calc(110ms + var(--word-delay, 0ms)),
+    filter .34s ease calc(110ms + var(--word-delay, 0ms));
+}
+
+.lumora-landing [data-reveal]:not([data-mask-reveal]):not([data-card-reveal]) {
+  filter: blur(3px);
+  transform: translate3d(0, 44px, 0);
+  transition:
+    opacity .58s ease var(--reveal-delay, 0ms),
+    transform .84s cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms),
+    filter .3s ease var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.lumora-landing [data-reveal][data-revealed="true"]:not([data-mask-reveal]):not([data-card-reveal]) {
+  filter: none;
+}
+
+.lumora-landing .lumora-title-line > span {
+  filter: blur(3px);
+  will-change: transform, opacity;
+}
+
+.lumora-landing .lumora-masked-heading[data-revealed="true"] .lumora-title-line > span {
+  filter: none;
+  transition:
+    transform 1s cubic-bezier(.16, 1, .3, 1) var(--line-delay, 0ms),
+    opacity .58s ease var(--line-delay, 0ms),
+    filter .3s ease var(--line-delay, 0ms);
+}
+
+/* Blurring complete cards is the largest reveal cost. The same depth is kept
+   through perspective, scale and opacity without rasterising every card. */
+.lumora-landing [data-card-reveal] {
+  --card-reveal-y: 68px;
+  filter: none;
+  will-change: transform, opacity;
+}
+
+.lumora-landing [data-card-reveal][data-revealed="true"] {
+  filter: none;
+  animation-name: lumora-scroll-card-in-lite;
+}
+
+@keyframes lumora-scroll-card-in-lite {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, var(--card-reveal-y), 0) rotateX(5deg) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0) scale(1);
+  }
+}
+
+/* Fixed translucent controls are cheaper while the page is actively moving.
+   Their glass effect returns as soon as scrolling settles. */
+html.lumora-is-scrolling .lumora-public-brand > span,
+html.lumora-is-scrolling .lumora-clock-chip,
+html.lumora-is-scrolling .lumora-menu-button {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Mobile, touch hardware and slow-refresh displays use transform-only reveals.
+   The composition remains the same, but filter repainting is skipped. */
+@media (max-width: 900px), (hover: none), (update: slow) {
+  .lumora-landing .lumora-hero-word-mask > span,
+  .lumora-landing [data-reveal]:not([data-mask-reveal]):not([data-card-reveal]),
+  .lumora-landing .lumora-title-line > span,
+  .lumora-landing [data-card-reveal],
+  .lumora-landing [data-card-reveal][data-revealed="true"] {
+    filter: none !important;
+  }
+
+  .lumora-landing [data-reveal]:not([data-mask-reveal]):not([data-card-reveal]) {
+    transform: translate3d(0, 32px, 0);
+  }
+
+  .lumora-landing [data-card-reveal] {
+    --card-reveal-y: 44px;
+  }
+}

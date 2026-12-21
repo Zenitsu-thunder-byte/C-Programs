@@ -1,0 +1,51 @@
+/* Phase 151 — coordinated Florivow campaign media
+   Keeps the adaptive scroll film while giving every still frame one art direction. */
+
+.lumora-landing .lumora-growth-video-wrap {
+  background: #07100a url('/florivow-hero-poster-v2.webp') center / cover no-repeat;
+}
+
+.lumora-landing .lumora-growth-hero.is-poster-only .lumora-growth-video {
+  animation: lumora-poster-breathe 16s cubic-bezier(.37, 0, .63, 1) infinite alternate;
+}
+
+.lumora-landing .lumora-growth-journal-mark > img {
+  object-position: 62% 58%;
+}
+
+.lumora-landing .lumora-preview-garden-image,
+.lumora-landing .lumora-system-visual img,
+.lumora-landing .lumora-overlay-preview-media img {
+  object-position: 58% center;
+}
+
+.lumora-landing .lumora-return-photo {
+  object-position: center 28%;
+  filter: saturate(.78) contrast(1.06) brightness(.5);
+}
+
+@keyframes lumora-poster-breathe {
+  from { transform: scale(1.01); }
+  to { transform: scale(1.045); }
+}
+
+@media (max-width: 760px) {
+  .lumora-landing .lumora-growth-video-wrap {
+    background-image: url('/florivow-hero-poster-mobile-v2.webp');
+    background-position: center 52%;
+  }
+
+  .lumora-landing .lumora-growth-video {
+    object-position: 50% 52%;
+  }
+
+  .lumora-landing .lumora-return-photo {
+    object-position: center 20%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumora-landing .lumora-growth-hero.is-poster-only .lumora-growth-video {
+    animation: none;
+  }
+}

@@ -1,0 +1,1741 @@
+/* Florivow 1.61 — authenticated refinement bridge.
+ * Consolidates the legacy 93–100 authenticated cascade while excluding
+ * rules scoped exclusively to .lumora-landing. The original phase files
+ * remain as LandingPage sources where applicable.
+ */
+
+/* Source: phase93-whole-project-polish.css (authenticated rules only) */
+/* Sidebar rules migrated to dashboard-shell.css in 1.62. */
+
+.profile-identity-card {
+  color: #f8fff4 !important;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(174, 218, 132, .2), transparent 18rem),
+    linear-gradient(135deg, #0c2e1d, #174c2e 65%, #24643a) !important;
+}
+.profile-identity-copy h2 { color: #fff !important; text-shadow: 0 2px 18px rgba(0,0,0,.2); }
+.profile-identity-copy > p:last-of-type { color: rgba(245,255,240,.72) !important; }
+.profile-identity-copy > div span { color: rgba(249,255,245,.82) !important; }
+
+.garden-panel-card.is-status {
+  color: #effbe9;
+  background: linear-gradient(150deg, #0c2d1b, #174c2c) !important;
+  border-color: rgba(224, 247, 205, .14) !important;
+}
+.garden-panel-card.is-status small,
+.garden-panel-card.is-status p { color: rgba(239, 251, 233, .68) !important; }
+.garden-panel-card.is-status b,
+.garden-panel-card.is-status strong { color: #fff !important; }
+.garden-panel-card.is-status .garden-status-main > span { color: #caec9f; background: rgba(202,236,159,.12); }
+.garden-panel-card.is-status .garden-tour-restart,
+.garden-panel-card.is-status .garden-guide-toggle { color: #f5ffef; border-color: rgba(255,255,255,.14); background: rgba(255,255,255,.08); }
+.garden-panel-card.is-status .garden-status-action { color: #11351f !important; background: #d7eead !important; }
+
+.bush-fruit-photo,
+.bush-fruit-photo > div,
+.bush-fruit-photo img { width: 100%; height: 100%; display: block; border-radius: 999px !important; }
+.bush-fruit-photo { overflow: hidden; background: #fffbe9; }
+.bush-fruit-photo img { object-fit: cover; }
+.bush-pickup-burst b { display: inline-flex; align-items: center; gap: .2rem; }
+
+@media (max-width: 640px) {
+  .today-dashboard .workspace-section-tabs:not(.is-compact),
+  .habits-page .workspace-section-tabs:not(.is-compact),
+  .fitness-page .workspace-section-tabs:not(.is-compact) {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    overflow: visible !important;
+  }
+  .today-dashboard .workspace-section-tab,
+  .habits-page .workspace-section-tab,
+  .fitness-page .workspace-section-tab { min-width: 0 !important; width: auto !important; }
+  .today-dashboard .workspace-section-tab div,
+  .habits-page .workspace-section-tab div,
+  .fitness-page .workspace-section-tab div { min-width: 0; }
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  .garden-window-hud { min-height: 3.35rem !important; }
+  .garden-window-brand b { max-width: 7rem !important; font-size: .72rem !important; }
+  .garden-window-resources > button { min-width: 2.4rem !important; padding-inline: .28rem !important; }
+  .garden-window-section-tabs { gap: .2rem !important; }
+  .garden-window-section-tabs .workspace-section-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: min(100%, 15rem); }
+  .garden-window-section-tabs .workspace-section-tab { min-width: 0; gap: .2rem; padding-inline: .3rem; }
+  .garden-window-section-tabs .workspace-section-tab b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .garden-live-summary > span { min-width: 1.8rem !important; }
+  .bush-plot-grid { inset: 61px 5px 4px !important; gap: 4px !important; }
+  .bush-plot { overflow: hidden; border-radius: 11px !important; }
+  .bush-plot-number { z-index: 8; }
+  .bush-stage-label,
+  .bush-growth-status,
+  .bush-stage-steps { display: none !important; }
+  .bush-plant-touch { height: calc(100% - 30px) !important; padding-top: 5px !important; }
+  .bush-stage-animation { transform: scale(.76) !important; transform-origin: 50% 65%; }
+  .bush-species-picture { top: 28px !important; width: 46px !important; height: 46px !important; }
+  .bush-fruit-layer { top: 17px !important; right: 15% !important; left: 15% !important; }
+  .bush-fruit-button { width: 22px !important; height: 22px !important; padding: 2px !important; }
+  .bush-plot-info { right: 4px !important; bottom: 13px !important; left: 4px !important; min-height: 25px !important; padding: 2px 3px 2px 5px !important; }
+  .bush-plot-info b { max-width: 5.7rem; }
+  .bush-info-state { max-width: 3.7rem; overflow: hidden; padding: 3px 4px !important; text-overflow: ellipsis; white-space: nowrap; }
+  .bush-empty-touch { padding: 10px 4px 28px !important; }
+  .bush-empty-canopy { transform: scale(.62) !important; }
+  .bush-empty-plus { width: 26px !important; height: 26px !important; }
+  .bush-empty-touch b { min-height: 0 !important; max-width: 5.5rem; padding: 2px 5px !important; line-height: 1.15; }
+  .bush-soil { bottom: 4px !important; height: 28px !important; }
+  .bush-growth-track { bottom: 8px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bush-fruit-button,
+  .profile-identity-art * { animation: none !important; transition: none !important; }
+}
+
+/* Source: phase94-reference-redesign.css (authenticated rules only) */
+/* Phase 94 — reference-led Garden, growth story, and verified-run polish. */
+
+/* Garden: place the playable plots inside a real painted meadow, while keeping
+   every existing plot interaction and catalog plant asset intact. */
+.bush-garden-scene {
+  
+  
+  border-color: rgba(250, 252, 238, .86) !important;
+  
+  
+}
+
+.bush-garden-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  
+}
+
+.bush-scene-sun,
+.bush-scene-cloud,
+.bush-scene-house,
+.bush-scene-fence,
+.bush-scene-path,
+.bush-scene-pond,
+.garden-grass-tuft { display: none !important; }
+
+.bush-plot-grid { z-index: 2; }
+
+.bush-plot {
+  
+  transition: transform .24s cubic-bezier(.2,.8,.2,1), filter .24s ease;
+}
+
+.bush-plot::before {
+  
+  
+  
+  
+  
+}
+
+.bush-plot::after {
+  border-color: rgba(253, 255, 225, .2) !important;
+  
+}
+
+.bush-plot:hover {
+  z-index: 4;
+  
+  
+}
+
+.bush-plot-number {
+  
+  
+  border-color: rgba(255, 231, 183, .44) !important;
+  
+}
+
+.bush-plot-info {
+  
+  
+  
+  
+}
+
+.bush-plot-info b {  }
+.bush-plot-info small {  }
+.bush-empty-touch b { color: #f8ffe7; text-shadow: 0 1px 8px rgba(23,68,30,.34); }
+.bush-empty-touch small { color: rgba(248,255,231,.85); }
+
+.garden-window-panel {
+  gap: .78rem !important;
+  padding: .08rem .2rem .2rem 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 1280px) {
+  .garden-window-panel {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+}
+
+.garden-window-panel > .garden-panel-card,
+.garden-panel-card.is-status,
+.garden-unlock-card,
+.garden-harvest-card,
+.garden-guide-card {
+  color: #173925 !important;
+  border: 1px solid rgba(49, 86, 43, .14) !important;
+  background:
+    radial-gradient(circle at 100% 0, rgba(205, 232, 151, .22), transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 250, .98), rgba(248, 247, 233, .98)) !important;
+  box-shadow: 0 .8rem 1.6rem rgba(33, 69, 34, .1), inset 0 1px rgba(255,255,255,.9) !important;
+}
+
+.garden-window-panel > .garden-panel-card:first-child,
+.garden-window-panel > .garden-panel-card:last-child {
+  border-radius: 1.4rem !important;
+}
+
+.garden-panel-card.is-status small,
+.garden-panel-card.is-status p,
+.garden-unlock-head small,
+.garden-unlock-meta span,
+.garden-unlock-card > p,
+.garden-guide-title small,
+.garden-guide-steps p small { color: rgba(23, 57, 37, .58) !important; }
+
+.garden-panel-card.is-status b,
+.garden-panel-card.is-status strong,
+.garden-unlock-head b,
+.garden-unlock-meta b,
+.garden-guide-title b,
+.garden-guide-steps p b { color: #153a25 !important; }
+
+.garden-panel-card.is-status .garden-status-main > span,
+.garden-unlock-art,
+.garden-unlock-complete,
+.garden-guide-title > span {
+  color: #2d753e !important;
+  border-color: rgba(75, 125, 57, .12) !important;
+  background: #edf5d9 !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.82) !important;
+}
+
+.garden-panel-card.is-status .garden-tour-restart,
+.garden-panel-card.is-status .garden-guide-toggle,
+.garden-guide-toggle,
+.garden-guide-first-step,
+.garden-tour-restart {
+  color: #244e31 !important;
+  border-color: rgba(46, 83, 44, .14) !important;
+  background: rgba(239, 245, 222, .88) !important;
+}
+
+.garden-status-progress,
+.garden-unlock-progress { background: #e2e9cf !important; }
+.garden-status-progress span,
+.garden-unlock-progress span { background: linear-gradient(90deg, #4e9c45, #b9dd62) !important; }
+
+.garden-panel-card.is-status .garden-status-action,
+.garden-status-action,
+.garden-harvest-open,
+.garden-guide-done {
+  color: #fff !important;
+  border-color: rgba(12, 50, 27, .1) !important;
+  background: linear-gradient(180deg, #24693a, #174f2d) !important;
+  box-shadow: 0 .42rem .8rem rgba(22, 79, 45, .16), inset 0 1px rgba(255,255,255,.16) !important;
+}
+
+/* Landing growth story: replace the heavy black poster with calm botanical glass. */
+
+/* Verified run: dark ink on a warm surface, then primary action immediately below. */
+.run-tracker-page { background: #f3f6ec; }
+
+.run-tracker-hero {
+  color: #153a28 !important;
+  border: 1px solid rgba(42, 82, 43, .12) !important;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(217, 237, 169, .42), transparent 34%),
+    linear-gradient(145deg, #fffdf7, #f2f7e8) !important;
+  box-shadow: 0 1rem 2.6rem rgba(28, 67, 35, .1) !important;
+}
+
+.run-tracker-badges > span {
+  color: #315f3d !important;
+  background: rgba(226, 239, 204, .82) !important;
+}
+
+.run-tracker-timer-label { color: #597060 !important; }
+.run-tracker-timer {
+  color: #123d28 !important;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px rgba(255,255,255,.8);
+}
+
+.run-tracker-progress { background: #dfe8cf !important; }
+.run-tracker-progress > div { background: linear-gradient(90deg, #2c7941, #97c956) !important; }
+.run-tracker-progress-copy { color: rgba(21, 58, 40, .58) !important; }
+.run-tracker-requirements { color: #1f4930; border: 1px solid rgba(48, 88, 47, .11); background: rgba(255,255,249,.72); }
+.run-tracker-requirements > div > div { color: #6d8072; }
+.run-tracker-requirements > div > div svg { flex: 0 0 auto; color: #9bac9d; }
+.run-tracker-requirements > div > div.is-complete { color: #1f6a3b; }
+.run-tracker-requirements > div > div.is-complete svg { color: #2e854b; }
+
+.run-tracker-controls {
+  border-color: rgba(38, 77, 39, .12) !important;
+  background: rgba(255, 255, 251, .96) !important;
+  box-shadow: 0 .8rem 2rem rgba(27, 66, 34, .09) !important;
+}
+
+.run-tracker-controls .lumora-primary-button { min-height: 3.2rem; box-shadow: 0 .5rem 1.2rem rgba(18, 82, 43, .22); }
+
+@media (max-width: 700px) {
+  .run-tracker-page .dashboard-topbar { padding: .95rem 1rem !important; }
+  .run-tracker-page .dashboard-topbar h1 { font-size: 1.7rem !important; line-height: 1 !important; }
+  .run-tracker-page .dashboard-topbar p { margin-top: .35rem !important; font-size: .78rem !important; line-height: 1.35 !important; }
+  .run-tracker-page .dashboard-topbar .lumora-secondary-button { min-height: 2.4rem !important; margin-top: .65rem; padding: .55rem .9rem !important; }
+  .run-tracker-workspace { padding: 1rem .9rem 5.5rem !important; }
+  .run-tracker-workspace.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: .8rem !important; }
+  .run-tracker-hero { padding: 1rem !important; border-radius: 1.35rem !important; }
+  .run-tracker-hero-grid { gap: .9rem !important; }
+  .run-tracker-badges { gap: .4rem !important; }
+  .run-tracker-badges > span { padding: .38rem .58rem !important; font-size: .65rem !important; }
+  .run-tracker-timer-label { margin-top: 1.05rem !important; font-size: .66rem !important; }
+  .run-tracker-timer { margin-top: .15rem !important; font-size: clamp(2.85rem, 14vw, 3.55rem) !important; line-height: 1 !important; letter-spacing: -.075em !important; }
+  .run-tracker-progress { margin-top: 1rem !important; height: .48rem !important; }
+  .run-tracker-requirements { padding: .85rem !important; }
+  .run-tracker-requirements > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem .7rem; margin-top: .65rem !important; }
+  .run-tracker-requirements > div > div { min-width: 0; gap: .38rem !important; font-size: .68rem; line-height: 1.25; }
+  .run-tracker-controls { padding: .8rem !important; border-radius: 1.25rem !important; }
+  .run-tracker-controls > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .5rem !important; }
+  .run-tracker-controls button { width: 100%; min-width: 0 !important; min-height: 3rem !important; }
+  .run-tracker-controls p { margin-top: .6rem !important; font-size: .68rem !important; line-height: 1.4 !important; }
+  .run-tracker-metrics { gap: .55rem !important; }
+  .run-tracker-metrics .lumora-card { padding: .8rem !important; }
+  .run-tracker-metrics .lumora-card > span { width: 2rem !important; height: 2rem !important; border-radius: .7rem !important; }
+  .run-tracker-metrics .lumora-card > div:nth-child(2) { margin-top: .55rem !important; font-size: 1.2rem !important; }
+  .run-tracker-metrics .lumora-card > div:last-child { display: none; }
+  .run-tracker-detail-grid { display: flex !important; flex-direction: column-reverse; }
+  .run-tracker-gps-card { padding: 1rem !important; }
+}
+
+@media (max-width: 640px) {
+  .bush-garden-scene {
+    background-position: center top !important;
+    border-color: rgba(249,252,232,.9) !important;
+  }
+  .bush-plot { filter: drop-shadow(0 .28rem .36rem rgba(29,68,27,.13)); }
+  .bush-plot:hover { transform: none; }
+  .bush-plot::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bush-plot,
+  .lumora-landing .lumora-growth-stage-panel,
+  .run-tracker-controls { transition: none !important; }
+}
+
+/* Source: phase95-botanical-controls-typography.css (authenticated rules only) */
+/* Sidebar typography and botanical card rules migrated to dashboard-shell.css. */
+
+.garden-window-resources > button[data-resource="water"].has-thirsty-plants {
+  border-color: rgba(121, 211, 235, .32) !important;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(130, 221, 244, .18), transparent 60%),
+    linear-gradient(180deg, rgba(13, 79, 78, .96), rgba(12, 61, 61, .96)) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.12), 0 .45rem 1rem rgba(7, 53, 55, .16) !important;
+}
+.garden-window-resources > button[data-resource="water"].has-thirsty-plants small { color: rgba(225, 249, 250, .72) !important; }
+.garden-window-resources > button[data-resource="water"].has-thirsty-plants > i {
+  position: absolute;
+  top: .38rem;
+  right: .42rem;
+  width: .42rem;
+  height: .42rem;
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: 999px;
+  background: #88e3f2;
+  box-shadow: 0 0 0 .2rem rgba(136, 227, 242, .16);
+  animation: garden-water-ready 2.4s ease-in-out infinite;
+}
+.garden-action-dock__actions .bush-water-button {
+  min-width: 8.6rem;
+  background: linear-gradient(180deg, #25869a, #17687d) !important;
+  box-shadow: 0 .45rem .9rem rgba(22, 105, 124, .2);
+}
+.garden-action-dock__actions .bush-water-button small {
+  padding-left: .42rem;
+  border-left: 1px solid rgba(255,255,255,.22);
+  color: rgba(255,255,255,.72);
+  font-size: .58rem;
+  font-weight: 750;
+  letter-spacing: .03em;
+}
+
+@keyframes garden-water-ready {
+  0%, 100% { opacity: .7; transform: scale(.9); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@media (max-width: 900px) {
+  .garden-action-dock__actions .bush-water-button { min-width: 0; }
+  .garden-action-dock__actions .bush-water-button small { display: none; }
+  
+  
+}
+
+@media (max-width: 640px) {
+  .garden-window-resources > button[data-resource="water"] small { max-width: 3.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  
+  
+  
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-window-resources > button[data-resource="water"].has-thirsty-plants > i { animation: none !important; transition: none !important; }
+}
+
+/* Source: phase96-expert-glass-redesign.css (authenticated rules only) */
+/* Phase 96 — expert glass redesign.
+   Glass is reserved for readable surfaces over botanical imagery; solid fallbacks
+   remain in place for reduced-transparency and unsupported browsers. */
+
+:root {
+  --bloom-font-ui: "Manrope", "Aptos", "Segoe UI Variable", system-ui, sans-serif;
+  --bloom-font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --bloom-font-data: "IBM Plex Mono", "Cascadia Mono", ui-monospace, monospace;
+  --bloom-glass-border: rgba(255, 255, 255, .58);
+  --bloom-glass-shadow: 0 1.25rem 3.75rem rgba(18, 52, 31, .14);
+}
+
+.lumora-landing,
+.lumora-workspace {
+  --font-ui: var(--bloom-font-ui);
+  --font-display: var(--bloom-font-display);
+  --font-data: var(--bloom-font-data);
+  font-family: var(--bloom-font-ui);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.lumora-landing .font-plex,
+.lumora-workspace .font-plex {
+  font-family: var(--bloom-font-data) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Floating glass navigation */
+
+/* Hero: clean editorial type and a real botanical cover over the source mark. */
+
+/* Section rhythm: content appears quickly instead of after an empty viewport. */
+
+/* Product preview: warm botanical canvas with layered glass cards. */
+
+/* Imperfect-week story: photo-backed botanical glass instead of a black slab. */
+
+/* System proof: richer image, slimmer glass rows, less oversized type. */
+
+/* FAQ: airy, warm glass cards with more content above the fold. */
+
+/* Dashboard-wide typography and quiet glass surfaces. Garden-specific gameplay
+   styles remain untouched so plot geometry and interactions stay stable. */
+.lumora-workspace {
+  --app-surface: rgba(255,255,250,.8);
+  --app-shadow-card: 0 .85rem 2.4rem rgba(24,57,33,.075);
+  background:
+    radial-gradient(circle at 94% 2%, rgba(174,210,119,.16), transparent 28rem),
+    linear-gradient(180deg, #f7f8f2, #edf2e8 65%, #f5f3e9) !important;
+}
+
+.lumora-workspace .lumora-topbar {
+  border-bottom-color: rgba(255,255,255,.68) !important;
+  background: rgba(247,249,242,.78) !important;
+  box-shadow: 0 .6rem 1.8rem rgba(29,61,36,.045);
+}
+
+.lumora-workspace .lumora-page-title {
+  max-width: 25ch;
+  font-family: var(--bloom-font-ui) !important;
+  font-size: clamp(2rem, 3.1vw, 3.25rem) !important;
+  font-weight: 650 !important;
+  line-height: .96 !important;
+  letter-spacing: -.058em !important;
+  text-wrap: balance;
+}
+
+.lumora-workspace .lumora-page-subtitle {
+  max-width: 43rem;
+  font-size: .9rem !important;
+  line-height: 1.55 !important;
+}
+
+.lumora-workspace .dashboard-title-word > span {
+  animation-duration: .65s !important;
+  animation-delay: calc(.03s + var(--dashboard-word-index, 0) * 35ms) !important;
+}
+
+.lumora-workspace .lumora-card,
+.lumora-workspace .workspace-section-card,
+.lumora-workspace .habits-workspace,
+.lumora-workspace .fitness-provider-group {
+  border-color: rgba(255,255,255,.72) !important;
+  background-color: rgba(255,255,250,.72) !important;
+  box-shadow: var(--app-shadow-card), inset 0 1px rgba(255,255,255,.88) !important;
+}
+
+.lumora-workspace .workspace-section-tabs {
+  border: 1px solid rgba(255,255,255,.72);
+  background: rgba(235,242,226,.72) !important;
+  box-shadow: 0 .55rem 1.6rem rgba(30,66,37,.055), inset 0 1px rgba(255,255,255,.8);
+}
+
+.lumora-workspace .workspace-section-tab.is-active {
+  box-shadow: 0 .5rem 1.25rem rgba(19,55,29,.14) !important;
+}
+
+.lumora-workspace .habits-toolbar h2,
+.lumora-workspace .fitness-section-heading h2,
+.lumora-workspace .progress-page h2,
+.lumora-workspace .harvest-page h2 {
+  font-family: var(--bloom-font-ui);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.lumora-workspace .workspace-empty-state,
+.lumora-workspace .progress-empty-state,
+.lumora-workspace .harvest-empty {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: rgba(255,255,255,.72) !important;
+  background:
+    linear-gradient(110deg, rgba(249,251,242,.92), rgba(237,245,226,.82)),
+    url("/florivow-growth-sprout-v2.webp") 58% center / cover no-repeat !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.9);
+}
+
+.lumora-workspace .workspace-empty-state { min-height: 10rem; }
+.lumora-workspace .harvest-empty { min-height: 18rem !important; }
+
+.lumora-workspace .fitness-provider-card {
+  overflow: hidden;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, border-color .22s ease;
+}
+
+.lumora-workspace .fitness-provider-card:hover {
+  border-color: rgba(73,125,70,.22) !important;
+  box-shadow: 0 1.1rem 2.6rem rgba(25,65,35,.11), inset 0 1px white !important;
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .lumora-landing .lumora-public-header-inner,
+  .lumora-landing .lumora-menu-button,
+  .lumora-landing .lumora-glass-chip,
+  .lumora-landing .lumora-pill--glass,
+  .lumora-landing .lumora-growth-stage-panel,
+  .lumora-landing .lumora-demo-copy,
+  .lumora-landing .lumora-demo-step,
+  .lumora-landing .lumora-return-card,
+  .lumora-landing .lumora-week-day,
+  .lumora-landing .lumora-return-outcome,
+  .lumora-landing .lumora-system-row,
+  .lumora-landing .lumora-faq-item,
+  .lumora-landing .lumora-footer-cta,
+  .lumora-workspace .lumora-topbar,
+  .lumora-workspace .lumora-card,
+  .lumora-workspace .workspace-section-card,
+  .lumora-workspace .workspace-section-tabs {
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(16px) saturate(1.15);
+  }
+}
+
+@media (max-width: 640px) {
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  .lumora-workspace .lumora-topbar-inner { min-height: 0 !important; padding-block: .85rem !important; }
+  .lumora-workspace .lumora-page-title { font-size: clamp(1.75rem, 8.6vw, 2.25rem) !important; line-height: 1 !important; }
+  .lumora-workspace .lumora-page-subtitle { margin-top: .35rem !important; font-size: .78rem !important; line-height: 1.42 !important; }
+  .lumora-workspace .workspace-page { gap: .8rem !important; padding-top: .9rem !important; }
+  .lumora-workspace .workspace-empty-state { min-height: 8.5rem; padding: 1.2rem; }
+  .lumora-workspace .harvest-empty { min-height: 13rem !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumora-landing .lumora-demo-step,
+  .lumora-landing .lumora-system-row,
+  .lumora-landing .lumora-faq-item,
+  .lumora-workspace .fitness-provider-card { transition: none !important; }
+}
+
+html[data-reduced-transparency="true"] .lumora-landing .lumora-public-header-inner,
+html[data-reduced-transparency="true"] .lumora-landing .lumora-demo-copy,
+html[data-reduced-transparency="true"] .lumora-landing .lumora-return-card,
+html[data-reduced-transparency="true"] .lumora-landing .lumora-system-row,
+html[data-reduced-transparency="true"] .lumora-landing .lumora-faq-item,
+html[data-reduced-transparency="true"] .lumora-workspace .lumora-topbar,
+html[data-reduced-transparency="true"] .lumora-workspace .lumora-card {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Source: phase97-mobile-icons-produce-motion.css (authenticated rules only) */
+/* Phase 97 — resilient mobile icons, cohesive produce artwork and quieter motion.
+   This layer intentionally loads last so responsive visibility cannot be undone
+   by earlier compact-layout rules. */
+
+:root {
+  --bloom-press-ease: cubic-bezier(.2, .8, .2, 1);
+  --bloom-spring-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Preserve icon geometry through route changes and pointer-active states. */
+.mobile-dock-link,
+.mobile-dock-wallet {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-dock-link__icon {
+  position: relative;
+  z-index: 2;
+  display: grid !important;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 1.75rem;
+  place-items: center;
+  border-radius: .65rem;
+  color: currentColor;
+  transition: color .22s ease, background .22s ease, transform .22s var(--bloom-spring-ease);
+}
+
+.mobile-dock-link__icon > svg,
+.mobile-dock-link > svg,
+.mobile-dock-wallet > svg {
+  display: block !important;
+  visibility: visible !important;
+  width: 1.18rem !important;
+  height: 1.18rem !important;
+  opacity: 1 !important;
+  color: currentColor !important;
+  stroke: currentColor !important;
+  fill: none;
+}
+
+.mobile-dock-link__label {
+  position: relative;
+  z-index: 2;
+  display: block !important;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Refined garden imagery: the same generated asset now reads consistently in
+   plot, picker, seed bank, harvest and Today preview contexts. */
+.seed-bank-visual,
+.garden-picker-art,
+.harvest-art,
+.bush-species-picture,
+.bush-fruit-photo,
+.today-garden-preview-artwork {
+  background: linear-gradient(145deg, rgba(255,253,243,.96), rgba(232,242,218,.9));
+  box-shadow: inset 0 1px rgba(255,255,255,.9), 0 .65rem 1.4rem rgba(38,77,43,.08);
+}
+
+.seed-bank-visual > div,
+.garden-picker-art > div,
+.harvest-art > div,
+.bush-species-picture > div,
+.bush-fruit-photo > div,
+.today-garden-preview-artwork {
+  background: transparent !important;
+}
+
+.seed-bank-visual img,
+.garden-picker-art img,
+.harvest-art img,
+.bush-species-picture img,
+.bush-fruit-photo img,
+.today-garden-preview-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  object-position: center;
+  padding: 0 !important;
+  filter: saturate(.98) contrast(1.02);
+  transform: translateZ(0);
+  transition: transform .45s var(--bloom-spring-ease), filter .3s ease;
+}
+
+.seed-bank-visual > div { width: 100% !important; height: 100% !important; }
+.garden-picker-art > div,
+.harvest-art > div { width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; }
+.bush-species-picture,
+.bush-fruit-photo { border: 2px solid rgba(255,255,255,.82); }
+
+@media (hover: hover) and (pointer: fine) {
+  .seed-bank-card.is-unlocked:hover .seed-bank-visual img,
+  .garden-picker-card:hover .garden-picker-art img,
+  .harvest-inventory-grid article:hover .harvest-art img {
+    transform: scale(1.055);
+    filter: saturate(1.05) contrast(1.03);
+  }
+
+  .bush-plant-touch:hover .bush-species-picture img,
+  .bush-fruit-button:hover .bush-fruit-photo img {
+    transform: scale(1.08);
+  }
+
+  .lumora-primary-button:hover svg,
+  .today-focus-action:hover svg:last-child,
+  .garden-status-action:hover svg,
+  .garden-guided-tour-actions button:hover svg,
+  .lumora-landing a:hover svg:last-child,
+  .lumora-landing button:hover svg:last-child {
+    transform: translateX(.18rem);
+  }
+}
+
+/* Coherent interaction language across public and authenticated surfaces. */
+.lumora-landing button,
+.lumora-landing a,
+.app-shell-lumora button,
+.app-shell-lumora a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lumora-primary-button,
+.today-focus-action,
+.garden-status-action,
+.garden-guided-tour-actions button,
+.demo-garden-banner__primary,
+.seed-detail-footer button,
+.harvest-stock-actions button,
+.lumora-landing .lumora-primary-cta,
+.lumora-landing .lumora-footer-cta-button {
+  transition: color .22s ease, background-color .22s ease, border-color .22s ease,
+    box-shadow .28s ease, transform .22s var(--bloom-press-ease) !important;
+}
+
+.lumora-primary-button:active,
+.today-focus-action:active,
+.garden-status-action:active,
+.garden-guided-tour-actions button:active,
+.demo-garden-banner__primary:active,
+.seed-detail-footer button:active,
+.harvest-stock-actions button:active,
+.lumora-landing button:active,
+.lumora-landing a:active {
+  transform: translateY(1px) scale(.975) !important;
+}
+
+.lumora-primary-button svg,
+.today-focus-action svg,
+.garden-status-action svg,
+.garden-guided-tour-actions button svg,
+.lumora-landing button svg,
+.lumora-landing a svg {
+  transition: transform .24s var(--bloom-spring-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lumora-card,
+  .today-mission-card,
+  .today-support-card,
+  .seed-bank-card,
+  .harvest-inventory-grid article,
+  .progress-metric-card,
+  .profile-section-card,
+  .lumora-landing .lumora-demo-step,
+  .lumora-landing .lumora-system-card,
+  .lumora-landing .lumora-proof-card {
+    transition: border-color .3s ease, box-shadow .35s ease, transform .35s var(--bloom-spring-ease);
+  }
+
+  .today-mission-card:hover,
+  .today-support-card:hover,
+  .seed-bank-card:hover,
+  .harvest-inventory-grid article:hover,
+  .progress-metric-card:hover,
+  .profile-section-card:hover,
+  .lumora-landing .lumora-system-card:hover,
+  .lumora-landing .lumora-proof-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1.2rem 2.5rem rgba(27,68,40,.12);
+  }
+}
+
+/* Mobile-first repair. Earlier compact styles hid these icons to save space;
+   a compact icon frame keeps the controls readable without that trade-off. */
+@media (max-width: 1023px) {
+  .mobile-dock {
+    right: .55rem !important;
+    bottom: .55rem !important;
+    left: .55rem !important;
+    width: auto !important;
+    gap: .2rem;
+    padding: .35rem .4rem max(.35rem, env(safe-area-inset-bottom)) !important;
+    border: 1px solid rgba(255,255,255,.75) !important;
+    border-radius: 1.25rem !important;
+    background: rgba(249,251,243,.88) !important;
+    box-shadow: 0 1rem 2.8rem rgba(13,46,27,.2), inset 0 1px rgba(255,255,255,.9) !important;
+    backdrop-filter: blur(20px) saturate(145%);
+  }
+
+  .mobile-dock-link,
+  .mobile-dock-wallet {
+    min-width: 0;
+    min-height: 3.55rem;
+    gap: .08rem;
+    justify-content: center;
+    overflow: hidden;
+    padding: .25rem .08rem .3rem;
+    border: 0;
+    border-radius: .9rem;
+    color: #6f7b72;
+    background: transparent;
+    font-size: .58rem;
+    font-weight: 760;
+    line-height: 1;
+    letter-spacing: -.01em;
+    transform: none !important;
+    transition: color .22s ease, background .22s ease, box-shadow .22s ease !important;
+  }
+
+  .mobile-dock-link.is-active {
+    color: #17472b !important;
+    background: linear-gradient(145deg, #edf7dd, #dceec7) !important;
+    box-shadow: inset 0 0 0 1px rgba(45,101,57,.11), 0 .35rem .85rem rgba(27,77,39,.1) !important;
+  }
+
+  .mobile-dock-link.is-active .mobile-dock-link__icon {
+    color: #fff !important;
+    background: linear-gradient(145deg, #2d7042, #17482c);
+    box-shadow: 0 .3rem .75rem rgba(25,77,42,.2), inset 0 1px rgba(255,255,255,.22);
+  }
+
+  .mobile-dock-link:active .mobile-dock-link__icon,
+  .mobile-dock-wallet:active .mobile-dock-link__icon {
+    transform: scale(.86);
+  }
+
+  .mobile-dock-link:focus-visible,
+  .mobile-dock-wallet:focus-visible {
+    outline-offset: 1px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .garden-window-section-tabs {
+    gap: .22rem !important;
+    padding: .2rem !important;
+  }
+
+  .garden-window-section-tabs .workspace-section-tabs {
+    display: grid !important;
+    min-width: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: .12rem !important;
+  }
+
+  .garden-window-section-tabs .workspace-section-tab {
+    display: grid !important;
+    min-width: 0 !important;
+    min-height: 2.35rem !important;
+    grid-template-columns: 1.45rem minmax(0, 1fr);
+    gap: .18rem !important;
+    align-items: center;
+    padding: .25rem .3rem !important;
+    border-radius: .72rem !important;
+    color: #42674d !important;
+    background: rgba(255,255,255,.7) !important;
+    box-shadow: inset 0 0 0 1px rgba(50,91,59,.07);
+  }
+
+  .garden-window-section-tabs .workspace-section-tab > span {
+    display: grid !important;
+    visibility: visible !important;
+    width: 1.42rem !important;
+    height: 1.42rem !important;
+    place-items: center;
+    border-radius: .48rem;
+    opacity: 1 !important;
+    color: #4f7959;
+    background: rgba(111,158,87,.12);
+  }
+
+  .garden-window-section-tabs .workspace-section-tab svg,
+  .garden-live-summary svg,
+  .today-focus-summary span > svg {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .garden-window-section-tabs .workspace-section-tab svg {
+    width: .86rem !important;
+    height: .86rem !important;
+  }
+
+  .garden-window-section-tabs .workspace-section-tab.is-active > span {
+    color: #fff;
+    background: linear-gradient(145deg, #39794a, #1a4c2d);
+  }
+
+  .garden-window-section-tabs .workspace-section-tab.is-active {
+    color: #173f27 !important;
+    background: linear-gradient(145deg, #eef7dd, #e2f0cc) !important;
+    box-shadow: inset 0 0 0 1px rgba(48,101,57,.12), 0 .3rem .7rem rgba(39,88,48,.08);
+  }
+
+  .garden-window-section-tabs .workspace-section-tab > div { min-width: 0; }
+  .garden-window-section-tabs .workspace-section-tab b {
+    display: block;
+    overflow: hidden;
+    font-size: .53rem !important;
+    line-height: 1.05;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: currentColor !important;
+  }
+
+  .garden-live-summary > span {
+    min-width: 1.9rem !important;
+    grid-template-columns: .75rem auto !important;
+    padding-inline: .2rem !important;
+  }
+
+  .garden-live-summary svg { width: .68rem !important; height: .68rem !important; }
+
+  .today-focus-summary span {
+    display: grid !important;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: .12rem .25rem !important;
+  }
+
+  .today-focus-summary span > svg { width: .78rem; height: .78rem; }
+}
+
+@media (max-width: 430px) {
+  .garden-window-section-tabs .workspace-section-tab {
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    padding-inline: .18rem !important;
+  }
+  .garden-window-section-tabs .workspace-section-tab > span { width: 1.22rem !important; height: 1.22rem !important; }
+  .garden-live-summary > span { min-width: 1.6rem !important; }
+  .mobile-dock-link__label { font-size: .55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-dock-link__icon,
+  .seed-bank-visual img,
+  .garden-picker-art img,
+  .harvest-art img,
+  .bush-species-picture img,
+  .bush-fruit-photo img,
+  .lumora-landing button,
+  .lumora-landing a,
+  .app-shell-lumora button,
+  .app-shell-lumora a {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+html[data-reduced-motion="true"] .mobile-dock-link__icon,
+html[data-reduced-motion="true"] .seed-bank-visual img,
+html[data-reduced-motion="true"] .garden-picker-art img,
+html[data-reduced-motion="true"] .harvest-art img,
+html[data-reduced-motion="true"] .bush-species-picture img,
+html[data-reduced-motion="true"] .bush-fruit-photo img {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .mobile-dock { background: #fbfcf7 !important; backdrop-filter: none !important; }
+}
+
+html[data-reduced-transparency="true"] .mobile-dock {
+  background: #fbfcf7 !important;
+  backdrop-filter: none !important;
+}
+
+/* Source: phase98-catalog-patch-actions.css (authenticated rules only) */
+/* Phase 98 — one consistent Garden ecosystem and contextual patch controls. */
+
+/* The same navigation geometry, wording and active treatment is used on the
+   Garden, Seed Bank and Harvest routes. */
+.lumora-workspace .garden-ecosystem-tabs.workspace-section-tabs {
+  display: grid !important;
+  width: 100% !important;
+  min-width: 0;
+  min-height: 3.65rem !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: .28rem !important;
+  padding: .32rem !important;
+  border: 1px solid rgba(50, 91, 58, .1) !important;
+  border-radius: 1.15rem !important;
+  background: rgba(246, 250, 237, .88) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.92), 0 .65rem 1.45rem rgba(34,75,43,.07) !important;
+  backdrop-filter: blur(14px) saturate(125%);
+}
+
+.lumora-workspace .garden-ecosystem-tabs .workspace-section-tab {
+  display: grid !important;
+  min-width: 0 !important;
+  min-height: 3rem !important;
+  grid-template-columns: 2rem minmax(0, 1fr) !important;
+  gap: .5rem !important;
+  align-items: center;
+  padding: .38rem .6rem !important;
+  border: 1px solid transparent !important;
+  border-radius: .88rem !important;
+  color: #45624e !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: color .22s ease, background .22s ease, border-color .22s ease, box-shadow .25s ease, transform .22s ease !important;
+}
+
+.lumora-workspace .garden-ecosystem-tabs .workspace-section-tab > span {
+  display: grid !important;
+  visibility: visible !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  place-items: center;
+  border-radius: .68rem !important;
+  opacity: 1 !important;
+  color: #477354 !important;
+  background: rgba(91, 139, 78, .12) !important;
+}
+
+.lumora-workspace .garden-ecosystem-tabs .workspace-section-tab svg {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.lumora-workspace .garden-ecosystem-tabs .workspace-section-tab > div { min-width: 0; }
+.lumora-workspace .garden-ecosystem-tabs .workspace-section-tab b {
+  display: block;
+  overflow: hidden;
+  color: currentColor !important;
+  font-size: .74rem !important;
+  font-weight: 820 !important;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lumora-workspace .garden-ecosystem-tabs .workspace-section-tab small {
+  display: block !important;
+  overflow: hidden;
+  margin-top: .17rem;
+  color: #748078 !important;
+  font-size: .56rem !important;
+  font-weight: 620;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lumora-workspace .garden-ecosystem-tabs .workspace-section-tab.is-active {
+  color: #fff !important;
+  border-color: rgba(8, 47, 27, .42) !important;
+  background: linear-gradient(145deg, #174d2e, #0b301d) !important;
+  box-shadow: 0 .55rem 1.15rem rgba(16,61,33,.18), inset 0 1px rgba(255,255,255,.12) !important;
+}
+.lumora-workspace .garden-ecosystem-tabs .workspace-section-tab.is-active > span {
+  color: #173f27 !important;
+  background: #dff0b9 !important;
+}
+.lumora-workspace .garden-ecosystem-tabs .workspace-section-tab.is-active small { color: rgba(241,250,232,.68) !important; }
+
+/* The one-screen Garden shares the same tabs without allowing its live summary
+   to shrink them into nearly invisible controls. */
+.garden-window-section-tabs {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+}
+.garden-window-section-tabs .garden-ecosystem-tabs.workspace-section-tabs {  }
+
+/* Strong catalog readability, including locked varieties. */
+.seed-bank-card-copy,
+.seed-bank-card-copy p,
+.seed-bank-title h3,
+.seed-bank-title small,
+.seed-bank-price,
+.seed-bank-facts span,
+.seed-bank-actions button {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.seed-bank-card-copy > p {  }
+.seed-bank-title h3 { color: #14281c !important; }
+.seed-bank-title small {  }
+.seed-bank-facts span { color: #355b42 !important; }
+.seed-bank-card.is-locked .seed-bank-visual img { filter: saturate(.82) opacity(.8) !important; }
+.seed-bank-card.is-locked .seed-bank-actions button.is-primary {
+  color: #4e5c53 !important;
+  border: 1px solid rgba(58,81,65,.1) !important;
+  background: #e8ede8 !important;
+}
+
+/* Context menu rendered inside the selected patch. */
+.bush-patch-action-menu {
+  position: absolute;
+  
+  
+  
+  
+  padding: .48rem;
+  
+  border-radius: 1rem;
+  color: #183c28;
+  
+  
+  transform: translate(-50%, -50%);
+  
+}
+
+.bush-patch-action-menu header {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+  padding: .08rem .08rem .38rem .28rem;
+}
+.bush-patch-action-menu header > span {
+  overflow: hidden;
+  color: #294e35;
+  font-size: .62rem;
+  font-weight: 850;
+  letter-spacing: .035em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bush-patch-action-menu header button {
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: .55rem;
+  color: #56705e;
+  background: #edf2e9;
+}
+.bush-patch-action-menu > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .32rem;
+}
+.bush-patch-action-menu > div > button {
+  display: flex;
+  min-width: 0;
+  min-height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  gap: .28rem;
+  padding: .35rem .42rem;
+  border: 1px solid rgba(47,84,56,.08);
+  border-radius: .72rem;
+  color: #31553c;
+  background: #eef3e9;
+  font-size: .62rem;
+  font-weight: 820;
+  line-height: 1;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.bush-patch-action-menu > div > button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bush-patch-action-menu > div > button small { font-size: .48rem; opacity: .68; }
+.bush-patch-action-menu > div > button.is-plant,
+.bush-patch-action-menu > div > button.is-water {
+  color: #fff;
+  background: linear-gradient(145deg, #267345, #15522f);
+  box-shadow: 0 .38rem .8rem rgba(24,84,46,.18);
+}
+.bush-patch-action-menu > div > button.is-plant { grid-column: 1 / -1; }
+.bush-patch-action-menu > div > button.is-collect {
+  color: #fff9df;
+  background: linear-gradient(145deg, #9b7622, #6f5114);
+}
+.bush-patch-action-menu > div > button:disabled {
+  cursor: not-allowed;
+  color: #77847b;
+  background: #e5e9e4;
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lumora-workspace .garden-ecosystem-tabs .workspace-section-tab:hover:not(.is-active) {
+    color: #244e32 !important;
+    border-color: rgba(55,103,63,.1) !important;
+    background: rgba(255,255,255,.72) !important;
+  }
+  .bush-patch-action-menu > div > button:hover:not(:disabled) { transform: translateY(-1px); }
+}
+
+@media (max-width: 720px) {
+  .lumora-workspace .garden-ecosystem-tabs.workspace-section-tabs {
+    min-height: 2.75rem !important;
+    gap: .16rem !important;
+    padding: .22rem !important;
+    border-radius: .88rem !important;
+  }
+  .lumora-workspace .garden-ecosystem-tabs .workspace-section-tab {
+    min-height: 2.3rem !important;
+    grid-template-columns: 1.35rem minmax(0, 1fr) !important;
+    gap: .2rem !important;
+    padding: .22rem .25rem !important;
+    border-radius: .68rem !important;
+  }
+  .lumora-workspace .garden-ecosystem-tabs .workspace-section-tab > span {
+    width: 1.35rem !important;
+    height: 1.35rem !important;
+    border-radius: .46rem !important;
+  }
+  .lumora-workspace .garden-ecosystem-tabs .workspace-section-tab svg { width: .78rem; height: .78rem; }
+  .lumora-workspace .garden-ecosystem-tabs .workspace-section-tab b { font-size: .55rem !important; }
+  .lumora-workspace .garden-ecosystem-tabs .workspace-section-tab small { display: none !important; }
+  .garden-window-section-tabs .garden-ecosystem-tabs.workspace-section-tabs { min-width: 0 !important; }
+
+  .bush-patch-action-menu {
+    width: calc(100% - .45rem);
+    padding: .3rem;
+    border-radius: .72rem;
+  }
+  .bush-patch-action-menu header { padding-bottom: .2rem; }
+  .bush-patch-action-menu header > span { font-size: .48rem; }
+  .bush-patch-action-menu header button { width: 1.25rem; height: 1.25rem; }
+  .bush-patch-action-menu > div { gap: .2rem; }
+  .bush-patch-action-menu > div > button {
+    min-height: 1.85rem;
+    gap: .15rem;
+    padding: .18rem .2rem;
+    border-radius: .52rem;
+    font-size: .48rem;
+  }
+  .bush-patch-action-menu > div > button svg { width: .7rem; height: .7rem; }
+  .bush-patch-action-menu > div > button small { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumora-workspace .garden-ecosystem-tabs .workspace-section-tab,
+  .bush-patch-action-menu,
+  .bush-patch-action-menu button { transition: none !important; }
+}
+
+html[data-reduced-transparency="true"] .bush-patch-action-menu,
+html[data-reduced-transparency="true"] .mission-image-field,
+html[data-reduced-transparency="true"] .habit-image-field { background: #fffef8 !important; backdrop-filter: none !important; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .bush-patch-action-menu,
+  .mission-image-field,
+  .habit-image-field { background: #fffef8 !important; backdrop-filter: none !important; }
+}
+
+/* The contextual menu is the primary control at every size; retaining the old
+   dock would duplicate actions and squeeze the mobile garden. */
+.garden-action-dock { display: none !important; }
+
+/* Photographic activity glyphs are legible at every size without changing
+   the geometry of the surrounding buttons and headings. */
+.activity-glyph-image {
+  display: block;
+  flex: 0 0 auto;
+  border-radius: .42em;
+  object-fit: cover;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+}
+.today-mission-emoji,
+.today-focus-emoji { overflow: hidden; padding: 0 !important; }
+.today-mission-emoji .activity-glyph-image,
+.today-focus-emoji .activity-glyph-image { width: 100% !important; height: 100% !important; border-radius: inherit; }
+
+/* Visual habit gallery: familiar image tiles, one-tap start, expandable detail. */
+.habit-manager-list {
+  
+  
+  
+  
+  background: linear-gradient(145deg, #f4f7ef, #eef3e8) !important;
+}
+.habit-manager-row {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(45,78,54,.12) !important;
+  border-radius: 1.25rem;
+  background: rgba(255,255,252,.96);
+  box-shadow: 0 .85rem 1.8rem rgba(38,69,45,.09), inset 0 1px #fff;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.habit-manager-row.is-open { grid-column: 1 / -1; border-color: rgba(39,112,62,.28) !important; }
+.habit-manager-main {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+  gap: .65rem !important;
+  padding: .55rem .55rem 4.2rem !important;
+  align-items: start !important;
+  background: transparent !important;
+}
+.habit-card-image {
+  position: relative;
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: .95rem;
+  background: #dfead9;
+}
+.habit-card-image::after { position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(7,27,16,.58)); content: ""; }
+.habit-card-image > img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.75,.2,1); }
+.habit-card-image > span {
+  position: absolute;
+  z-index: 1;
+  top: .55rem;
+  left: .55rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .35rem .55rem;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 999px;
+  color: #173a25;
+  background: rgba(250,253,245,.88);
+  box-shadow: 0 .25rem .7rem rgba(21,50,29,.1);
+  font-size: .58rem;
+  font-weight: 820;
+  backdrop-filter: blur(10px);
+}
+.habit-manager-main .habit-status-marker { width: 2.35rem; height: 2.35rem; border-radius: .75rem; }
+.habit-manager-title { padding-top: .1rem; }
+.habit-manager-title small { color: #4b7857 !important; font-size: .58rem !important; }
+.habit-manager-title b { color: #172b1e !important; font-size: 1rem !important; font-weight: 780 !important; }
+.habit-manager-title em { display: -webkit-box !important; color: #68766c !important; font-size: .68rem !important; line-height: 1.4; white-space: normal !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.habit-manager-schedule,
+.habit-manager-proof,
+.habit-manager-streak { display: none !important; }
+.habit-manager-expand { align-self: start; }
+.habit-card-start {
+  position: absolute;
+  z-index: 3;
+  right: .75rem;
+  bottom: .8rem;
+  left: .75rem;
+  display: inline-flex;
+  min-height: 2.65rem;
+  align-items: center;
+  justify-content: center;
+  gap: .42rem;
+  border-radius: .8rem;
+  color: #fff;
+  background: linear-gradient(145deg, #22653c, #104429);
+  box-shadow: 0 .55rem 1.1rem rgba(20,70,39,.18);
+  font-size: .68rem;
+  font-weight: 800;
+}
+.habit-card-start:disabled { color: #526158; background: #e5ebe3; box-shadow: none; }
+.habit-manager-row.is-open .habit-card-start { display: none; }
+.habit-manager-row.is-open .habit-manager-main { padding-bottom: .8rem !important; }
+.habit-manager-detail { border-top: 1px solid rgba(50,82,58,.1); }
+
+@media (hover: hover) and (pointer: fine) {
+  .habit-manager-row:hover { transform: translateY(-3px); box-shadow: 0 1.15rem 2.2rem rgba(38,69,45,.14), inset 0 1px #fff; }
+  .habit-manager-row:hover .habit-card-image > img { transform: scale(1.045); }
+}
+
+/* Shared image picker used by both custom missions and long-term habits. */
+.habit-image-field,
+.mission-image-field {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: .85rem;
+  align-items: center;
+  padding: .75rem;
+  border: 1px solid rgba(45,82,55,.12);
+  border-radius: 1rem;
+  background: rgba(242,247,238,.82);
+}
+.habit-image-preview,
+.mission-image-preview {
+  display: grid;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  place-items: center;
+  border-radius: .8rem;
+  color: #4c7557;
+  background: #e3ecdd;
+}
+.habit-image-preview img,
+.mission-image-preview img { width: 100%; height: 100%; object-fit: cover; }
+.habit-image-field b,
+.mission-image-field b { display: block; color: #193424; font-size: .75rem; }
+.habit-image-field p,
+.mission-image-field p { margin: .18rem 0 .5rem; color: #6b786e; font-size: .62rem; }
+.habit-image-controls,
+.mission-image-controls { display: flex; min-width: 0; flex-wrap: wrap; gap: .35rem; }
+.habit-image-controls input,
+.mission-image-controls input {
+  min-width: 9rem;
+  min-height: 2.35rem;
+  flex: 1 1 12rem;
+  padding: .55rem .7rem;
+  border: 1px solid rgba(48,79,56,.14);
+  border-radius: .65rem;
+  color: #1b3022;
+  background: #fff;
+  font-size: .68rem;
+}
+.habit-image-controls button,
+.mission-image-controls button {
+  display: inline-flex;
+  min-height: 2.35rem;
+  align-items: center;
+  gap: .32rem;
+  padding: .5rem .7rem;
+  border-radius: .65rem;
+  color: #fff;
+  background: #174d2e;
+  font-size: .65rem;
+  font-weight: 780;
+}
+.habit-image-controls button.is-clear,
+.mission-image-controls button.is-clear { color: #694545; background: #f3e9e7; }
+.habit-image-field small,
+.mission-image-field small { display: block; margin-top: .35rem; color: #a33d3d; font-size: .62rem; }
+
+@media (min-width: 980px) {
+  .habit-manager-list { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 1.15rem; }
+  .habit-manager-row.is-open .habit-manager-main { grid-template-columns: minmax(15rem, .55fr) auto minmax(0, 1fr) auto !important; }
+  .habit-manager-row.is-open .habit-card-image { grid-column: auto; grid-row: 1 / span 2; }
+}
+
+@media (max-width: 560px) {
+  .habit-manager-list { grid-template-columns: 1fr; padding: .65rem; }
+  .habit-image-field,
+  .mission-image-field { grid-template-columns: 4.3rem minmax(0, 1fr); padding: .6rem; }
+  .habit-image-preview,
+  .mission-image-preview { width: 4.3rem; }
+}
+
+/* Source: phase99-premium-garden-artwork.css (authenticated rules only) */
+/* Florivow 1.41 — premium illustrated garden layer */
+.garden-window {
+  --plot-radius: 26px;
+  
+}
+
+.bush-plot-grid {
+  gap: clamp(12px, 1.4vw, 22px) !important;
+  padding: clamp(12px, 1.5vw, 22px) !important;
+}
+
+.bush-plot {
+  
+  border-radius: var(--plot-radius) !important;
+  overflow: visible !important;
+  border: 1px solid rgba(71, 98, 48, .16) !important;
+  
+  box-shadow: 0 16px 34px rgba(54, 78, 38, .16), inset 0 1px rgba(255,255,255,.65) !important;
+  transform: translateZ(0);
+}
+
+.bush-plot::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  
+  
+  pointer-events: none;
+}
+
+.bush-plot.is-selected {
+  transform: translateY(-5px) scale(1.015) !important;
+  box-shadow: 0 22px 45px rgba(44, 82, 35, .26), 0 0 0 4px rgba(255,255,255,.72), 0 0 0 7px #5c8e43 !important;
+}
+
+.bush-plot.is-ready {
+  box-shadow: 0 20px 45px rgba(125, 92, 16, .24), 0 0 0 3px rgba(255, 215, 94, .55) !important;
+}
+
+.bush-plot.rarity-common { --rarity-accent: #3b82f6; }
+.bush-plot.rarity-uncommon { --rarity-accent: #22a45d; }
+.bush-plot.rarity-rare { --rarity-accent: #8b5cf6; }
+.bush-plot.rarity-epic { --rarity-accent: #f97316; }
+.bush-plot.rarity-legendary { --rarity-accent: #e7b422; }
+.bush-plot.is-planted { border-bottom: 4px solid var(--rarity-accent, #4c8a48) !important; }
+
+.bush-plant-touch {
+  inset: 0 !important;
+  padding: 16px 12px 62px !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+.bush-stage-animation {
+  width: min(92%, 240px) !important;
+  height: min(72%, 205px) !important;
+  display: grid !important;
+  place-items: end center !important;
+  transform-origin: 50% 100%;
+}
+
+.bush-species-picture {
+  width: 100% !important;
+  height: 100% !important;
+  display: grid !important;
+  place-items: end center !important;
+  filter: drop-shadow(0 14px 13px rgba(42, 63, 27, .24));
+  animation: florivow-plant-sway 5.4s ease-in-out infinite;
+}
+
+.bush-species-picture .seed-artwork,
+.bush-species-picture img,
+.bush-species-picture picture {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 230px !important;
+  max-height: 195px !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+}
+
+.bush-plot[data-growth-stage="seed"] .bush-stage-animation { transform: scale(.45); }
+.bush-plot[data-growth-stage="sprout"] .bush-stage-animation { transform: scale(.58); }
+.bush-plot[data-growth-stage="growing"] .bush-stage-animation { transform: scale(.78); }
+.bush-plot[data-growth-stage="blooming"] .bush-stage-animation { transform: scale(.92); }
+.bush-plot[data-growth-stage="ready"] .bush-stage-animation { transform: scale(1); }
+
+.bush-canopy,
+.bush-bloom-layer { opacity: .34 !important; }
+
+.bush-stage-label {
+  top: 12px !important;
+  left: 12px !important;
+  border-radius: 999px !important;
+  padding: 6px 10px !important;
+  background: rgba(255,255,255,.88) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 16px rgba(46, 70, 31, .12);
+}
+
+.bush-growth-status {
+  top: 12px !important;
+  right: 12px !important;
+  border-radius: 999px !important;
+  background: rgba(33, 57, 28, .8) !important;
+  color: #fff !important;
+  backdrop-filter: blur(10px);
+}
+
+.bush-plot-info {
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 13px !important;
+  
+  padding: 8px 10px !important;
+  border-radius: 15px !important;
+  
+  
+  
+  
+}
+
+.bush-plot-info b { font-size: 14px !important;  }
+.bush-plot-info small {  }
+.bush-info-state { font-weight: 800 !important; }
+
+.bush-growth-track {
+  left: 22px !important;
+  right: 22px !important;
+  bottom: 8px !important;
+  height: 4px !important;
+  
+}
+
+.bush-fruit-button {
+  width: 48px !important;
+  height: 48px !important;
+  padding: 3px !important;
+  border-radius: 50% !important;
+  background: rgba(255,255,255,.9) !important;
+  border: 2px solid rgba(255, 213, 83, .9) !important;
+  box-shadow: 0 8px 20px rgba(87, 61, 18, .25), 0 0 18px rgba(255, 220, 92, .6) !important;
+}
+
+.bush-fruit-photo,
+.bush-fruit-photo .seed-artwork,
+.bush-fruit-photo img { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+
+.bush-empty-touch {
+  inset: 10px !important;
+  border-radius: 20px !important;
+  border: 2px dashed rgba(42, 91, 49, .38) !important;
+  background: rgba(255,255,255,.2) !important;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+.bush-empty-touch:hover { transform: translateY(-3px); background: rgba(255,255,255,.35) !important; border-color: #387d48 !important; }
+.bush-empty-plus { width: 52px !important; height: 52px !important;  }
+
+.garden-action-dock {
+  border-radius: 24px !important;
+  border: 1px solid rgba(255,255,255,.78) !important;
+  background: rgba(250,252,244,.92) !important;
+  backdrop-filter: blur(18px) saturate(1.15);
+  box-shadow: 0 18px 42px rgba(37,61,31,.22) !important;
+}
+
+.garden-action-dock__summary { min-width: min(330px, 36vw); }
+.garden-action-dock__art {
+  width: 58px !important;
+  height: 58px !important;
+  border-radius: 18px !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden;
+  background: linear-gradient(145deg,#edf8dc,#cfe5aa) !important;
+  border: 1px solid rgba(67,108,50,.18);
+}
+.garden-action-dock__art .seed-artwork,
+.garden-action-dock__art img { width: 92% !important; height: 92% !important; object-fit: contain !important; }
+.garden-action-dock__summary em { display:block; margin-top:2px; font-size:11px; font-style:normal; color:#71806d; }
+
+.garden-detail-artwork,
+.garden-picker-art {
+  background: radial-gradient(circle at 50% 34%, rgba(255,255,255,.92), rgba(218,238,187,.75) 50%, rgba(151,190,105,.44)) !important;
+}
+
+@keyframes florivow-plant-sway {
+  0%,100% { transform: rotate(-1.2deg) translateY(0); }
+  50% { transform: rotate(1.2deg) translateY(-3px); }
+}
+
+@media (max-width: 760px) {
+  .bush-plot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; padding: 10px !important; }
+  .bush-plot { min-height: 190px !important; border-radius: 20px !important; }
+  .bush-stage-animation { width: 94% !important; height: 132px !important; }
+  .bush-species-picture .seed-artwork,
+  .bush-species-picture img { max-height: 130px !important; }
+  .bush-stage-label { padding: 4px 7px !important; }
+  .bush-growth-status { display: none !important; }
+  .bush-plot-info { left: 7px !important; right: 7px !important; bottom: 8px !important; padding: 7px 8px !important; }
+  .bush-plot-info b { font-size: 12px !important; }
+  .bush-plot-info small { }
+  .bush-fruit-button { width: 38px !important; height: 38px !important; }
+  .garden-action-dock__summary { min-width: 0; }
+  .garden-action-dock__art { width: 46px !important; height: 46px !important; border-radius: 14px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bush-species-picture { animation: none !important; }
+}
+
+/* Source: phase100-living-garden.css (authenticated rules only) */
+/* Florivow 1.42 — Living Garden ambience and interaction polish */
+.garden-window-section-tabs{position:relative;}
+.garden-ambience-toggle{display:inline-flex;align-items:center;gap:.42rem;min-height:36px;padding:.45rem .72rem;border:1px solid rgba(42,82,58,.16);border-radius:999px;background:rgba(255,255,255,.72);color:#294d36;font:700 .73rem/1 var(--font-sans,system-ui);box-shadow:0 8px 22px rgba(45,76,53,.08);cursor:pointer;backdrop-filter:blur(10px);transition:transform .2s ease,background .2s ease,color .2s ease;}
+.garden-ambience-toggle:hover{transform:translateY(-1px);}
+.garden-ambience-toggle.is-night{background:rgba(29,40,70,.82);color:#f7edbd;border-color:rgba(213,218,255,.22);}
+.garden-ambience-toggle.is-rain{background:rgba(224,239,244,.84);color:#315467;}
+.bush-garden-scene{isolation:isolate;overflow:hidden;transition:background .9s ease,filter .9s ease;}
+.bush-garden-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:transparent;transition:background .9s ease,opacity .9s ease;}
+.bush-garden-scene>*{position:relative;z-index:2;}
+.bush-garden-scene .garden-weather-layer,.bush-garden-scene .garden-sun-rays{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.garden-sun-rays{opacity:.38;transition:opacity .8s ease;}
+.garden-sun-rays i{position:absolute;top:-28%;width:14%;height:95%;background:linear-gradient(180deg,rgba(255,244,183,.38),rgba(255,255,255,0));transform:rotate(20deg);filter:blur(4px);animation:gardenRay 9s ease-in-out infinite alternate;}
+.garden-sun-rays i:nth-child(1){left:12%;}.garden-sun-rays i:nth-child(2){left:38%;animation-delay:-3s;}.garden-sun-rays i:nth-child(3){left:69%;animation-delay:-6s;}
+.ambience-morning::after{background:linear-gradient(180deg,rgba(255,219,155,.18),rgba(255,248,222,.04) 45%,rgba(211,241,211,.06));}
+.ambience-evening::after{background:linear-gradient(180deg,rgba(238,167,120,.2),rgba(132,94,127,.12) 58%,rgba(39,69,62,.1));}
+.ambience-cloudy::after{background:linear-gradient(180deg,rgba(165,190,194,.25),rgba(225,234,222,.1));backdrop-filter:saturate(.82);}
+.ambience-rain::after{background:linear-gradient(180deg,rgba(67,104,125,.3),rgba(89,126,120,.14));backdrop-filter:saturate(.72) brightness(.9);}
+.ambience-night::after{background:linear-gradient(180deg,rgba(17,30,62,.64),rgba(32,64,70,.46));mix-blend-mode:multiply;}
+.ambience-night .garden-sun-rays,.ambience-cloudy .garden-sun-rays,.ambience-rain .garden-sun-rays{opacity:0;}
+.ambience-night .bush-scene-sun{filter:hue-rotate(160deg) saturate(.35) brightness(1.3);box-shadow:0 0 28px rgba(225,235,255,.5);}
+.ambience-cloudy .bush-scene-cloud,.ambience-rain .bush-scene-cloud{opacity:.9;filter:saturate(.55);}
+.garden-rain{display:none;position:absolute;top:-18%;width:2px;height:19%;border-radius:999px;background:linear-gradient(180deg,transparent,rgba(225,247,255,.92));transform:rotate(13deg);animation:gardenRain .72s linear infinite;}
+.ambience-rain .garden-rain{display:block;}
+.rain-one{left:8%;}.rain-two{left:23%;animation-delay:-.18s;}.rain-three{left:40%;animation-delay:-.36s;}.rain-four{left:59%;animation-delay:-.52s;}.rain-five{left:76%;animation-delay:-.28s;}.rain-six{left:92%;animation-delay:-.61s;}
+.garden-drifting-leaf{position:absolute;top:12%;left:-8%;width:11px;height:7px;border-radius:100% 0 100% 0;background:#d99b43;opacity:0;animation:gardenLeafDrift 10s linear infinite;}
+.ambience-evening .garden-drifting-leaf,.ambience-cloudy .garden-drifting-leaf{opacity:.7;}
+.garden-drifting-leaf.leaf-two{top:38%;animation-delay:-3.4s;background:#a86f39;}.garden-drifting-leaf.leaf-three{top:64%;animation-delay:-7s;background:#d4aa4d;}
+.ambience-night .garden-firefly{opacity:1!important;box-shadow:0 0 9px 3px rgba(250,230,112,.72);animation-duration:2.4s;}
+.ambience-night .garden-butterfly,.ambience-rain .garden-butterfly,.ambience-night .garden-bird-flock,.ambience-rain .garden-bird-flock{opacity:0!important;}
+.bush-plot.is-watering .bush-species-picture{animation:livingWaterBounce .62s cubic-bezier(.2,.9,.3,1);}
+.bush-plot.is-watering .bush-soil{filter:brightness(.72) saturate(1.2);transition:filter .25s ease;}
+.bush-plot.is-newly-planted::after{content:"";position:absolute;left:50%;bottom:17%;width:42%;height:22%;z-index:7;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,rgba(123,82,48,.34),transparent 68%);transform:translateX(-50%);animation:livingSoilPuff 1.1s ease-out both;}
+.bush-plot.is-newly-planted .bush-stage-animation{animation:livingSproutRise .82s cubic-bezier(.18,.9,.26,1.25) both;}
+.bush-pickup-burst::after{content:"";position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,rgba(255,232,122,.48),transparent 68%);animation:livingHarvestGlow .9s ease-out both;z-index:-1;}
+@keyframes gardenRain{to{transform:translate(15vw,720%) rotate(13deg)}}
+@keyframes gardenLeafDrift{0%{transform:translate(-4vw,-10px) rotate(0);opacity:0}12%{opacity:.72}85%{opacity:.58}100%{transform:translate(116vw,90px) rotate(620deg);opacity:0}}
+@keyframes gardenRay{from{transform:translateX(-10px) rotate(20deg);opacity:.45}to{transform:translateX(22px) rotate(24deg);opacity:.8}}
+@keyframes livingWaterBounce{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-8px) scale(1.05,.96)}70%{transform:translateY(2px) scale(.98,1.03)}100%{transform:translateY(0) scale(1)}}
+@keyframes livingSoilPuff{0%{opacity:0;transform:translateX(-50%) scale(.45)}30%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1.55)}}
+@keyframes livingSproutRise{0%{opacity:0;transform:translateY(18px) scale(.6)}70%{opacity:1;transform:translateY(-3px) scale(1.07)}100%{transform:translateY(0) scale(1)}}
+@keyframes livingHarvestGlow{from{opacity:1;transform:scale(.45)}to{opacity:0;transform:scale(1.55)}}
+@media(max-width:720px){.garden-ambience-toggle{min-height:34px;padding:.4rem .58rem;}.garden-ambience-toggle span{display:none;}}
+@media(prefers-reduced-motion:reduce){.garden-sun-rays i,.garden-rain,.garden-drifting-leaf,.bush-plot.is-watering .bush-species-picture,.bush-plot.is-newly-planted::after,.bush-plot.is-newly-planted .bush-stage-animation,.bush-pickup-burst::after{animation:none!important;}.bush-garden-scene,.bush-garden-scene::after{transition:none;}}
+
+/* Florivow 1.45 — progression and tactile garden actions */
+.garden-progression-button{display:grid;grid-template-columns:auto auto;align-items:center;gap:.1rem .35rem;min-width:68px;border:0;background:transparent;color:inherit;cursor:pointer;}.garden-progression-button small{grid-column:1/-1;}.garden-streak-flame{display:inline-flex;align-items:center;gap:.2rem;color:#b25a20;}.garden-interaction-fx{position:absolute;inset:10% 8% auto;z-index:18;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem .7rem;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 12px 28px rgba(38,69,48,.2);color:#254c34;font-size:.72rem;pointer-events:none;}.garden-interaction-fx>span{font-size:1.15rem;}.garden-interaction-fx.is-watering{background:rgba(231,249,255,.94);color:#205a70;}.garden-interaction-fx.is-planting{background:rgba(244,255,231,.95);}
+.garden-progression-modal{max-width:760px;}.garden-progression-hero{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;padding:1rem;border-radius:24px;background:linear-gradient(135deg,#f0f8e7,#fff7d8);}.garden-level-orb{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:#315f3f;color:#fff;box-shadow:0 12px 30px rgba(49,95,63,.24);}.garden-level-orb b{font-size:1.55rem;line-height:1;}.garden-level-orb small{font-size:.58rem;letter-spacing:.15em;}.garden-progression-row{display:flex;justify-content:space-between;gap:1rem;font-size:.75rem;}.garden-progression-track{height:10px;margin:.55rem 0;border-radius:999px;background:rgba(44,83,55,.12);overflow:hidden;}.garden-progression-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#55a768,#e9bd43);}.garden-progression-hero p{display:flex;align-items:center;gap:.35rem;margin:0;color:#984b1e;font-weight:800;font-size:.8rem;}.garden-season-card{display:flex;align-items:center;gap:.85rem;margin-top:1rem;padding:.85rem 1rem;border:1px solid rgba(74,106,73,.12);border-radius:20px;background:#fff;}.garden-season-card>span{font-size:2rem;}.garden-season-card small,.garden-season-card b{display:block;}.garden-season-card p{margin:.2rem 0 0;color:#627064;font-size:.75rem;}.garden-next-unlocks h3,.garden-achievement-grid h3{margin:1rem 0 .55rem;}.garden-next-unlocks>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;}.garden-next-unlocks article{display:flex;align-items:center;gap:.55rem;padding:.55rem;border-radius:16px;background:#f7f5ed;}.garden-next-unlocks article>span b,.garden-next-unlocks article>span small{display:block;}.garden-next-unlocks article>span b{font-size:.76rem;}.garden-next-unlocks article>span small{font-size:.66rem;color:#6b756c;}.garden-next-unlocks .seed-artwork{width:42px;height:42px;}.garden-achievement-grid>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;}.garden-achievement-grid article{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.65rem;padding:.75rem;border-radius:17px;border:1px solid rgba(60,92,65,.12);background:#fff;}.garden-achievement-grid article.is-locked{filter:saturate(.25);opacity:.62;}.garden-achievement-grid article>span{font-size:1.35rem;}.garden-achievement-grid b,.garden-achievement-grid small{display:block;}.garden-achievement-grid b{font-size:.78rem;}.garden-achievement-grid small{font-size:.68rem;color:#69746b;}.garden-open-album{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;margin-top:1rem;padding:.8rem;border:0;border-radius:16px;background:#315f3f;color:#fff;font-weight:850;cursor:pointer;}
+.bush-water-button:not(:disabled)::after{content:"Press to pour";font-size:.58rem;opacity:.7;margin-left:.25rem;}.bush-plot.is-watering .bush-water-splash{filter:drop-shadow(0 6px 9px rgba(41,135,172,.32));}.bush-plot.is-newly-planted .bush-soil{animation:soilSettle 1.1s ease both;}@keyframes soilSettle{0%{transform:scaleX(.82);filter:brightness(.72)}65%{transform:scaleX(1.06)}100%{transform:scaleX(1);filter:none}}
+@media(max-width:720px){.garden-progression-button{min-width:48px;}.garden-progression-button small{display:none;}.garden-progression-hero{grid-template-columns:1fr;text-align:center;}.garden-level-orb{margin:auto;}.garden-next-unlocks>div{grid-template-columns:repeat(2,minmax(0,1fr));}.garden-achievement-grid>div{grid-template-columns:1fr;}}
+@media(prefers-reduced-motion:reduce){.bush-plot.is-newly-planted .bush-soil{animation:none!important;}}

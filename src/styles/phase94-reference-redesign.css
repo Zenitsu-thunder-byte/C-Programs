@@ -1,0 +1,300 @@
+/* Phase 94 — reference-led Garden, growth story, and verified-run polish. */
+
+/* Garden: place the playable plots inside a real painted meadow, while keeping
+   every existing plot interaction and catalog plant asset intact. */
+.bush-garden-scene {
+  isolation: isolate;
+  overflow: hidden;
+  border-color: rgba(250, 252, 238, .86) !important;
+  background:
+    linear-gradient(180deg, rgba(224, 246, 247, .04) 0 20%, rgba(91, 126, 44, .06) 55%, rgba(31, 71, 28, .12) 100%),
+    url('/garden-meadow-v2.webp') center / cover no-repeat !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(25, 74, 39, .12),
+    inset 0 -5rem 6rem rgba(37, 82, 28, .12),
+    0 1.35rem 2.8rem rgba(29, 62, 30, .16) !important;
+}
+
+.bush-garden-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(244, 252, 247, .02), rgba(32, 73, 28, .06)),
+    radial-gradient(circle at 50% 45%, rgba(255, 253, 210, .12), transparent 42%);
+}
+
+.bush-scene-sun,
+.bush-scene-cloud,
+.bush-scene-house,
+.bush-scene-fence,
+.bush-scene-path,
+.bush-scene-pond,
+.garden-grass-tuft { display: none !important; }
+
+.bush-plot-grid { z-index: 2; }
+
+.bush-plot {
+  filter: drop-shadow(0 .7rem .8rem rgba(36, 73, 29, .13));
+  transition: transform .24s cubic-bezier(.2,.8,.2,1), filter .24s ease;
+}
+
+.bush-plot::before {
+  border: 1px solid rgba(248, 255, 219, .62) !important;
+  background:
+    radial-gradient(circle at 50% 0, rgba(246, 255, 207, .22), transparent 42%),
+    linear-gradient(180deg, rgba(150, 199, 82, .82), rgba(91, 151, 54, .85)) !important;
+  box-shadow:
+    inset 0 .35rem 0 rgba(242, 255, 207, .12),
+    inset 0 0 0 1px rgba(49, 102, 43, .13),
+    0 .85rem 1.3rem rgba(44, 82, 31, .12);
+  -webkit-backdrop-filter: blur(2px) saturate(1.06);
+  backdrop-filter: blur(2px) saturate(1.06);
+}
+
+.bush-plot::after {
+  border-color: rgba(253, 255, 225, .2) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.05), transparent 38%) !important;
+}
+
+.bush-plot:hover {
+  z-index: 4;
+  filter: brightness(1.045) drop-shadow(0 1rem 1rem rgba(32, 69, 29, .2));
+  transform: translateY(-.28rem) scale(1.008);
+}
+
+.bush-plot-number {
+  color: #fff8e9 !important;
+  background: linear-gradient(180deg, #b8753b, #8f5528) !important;
+  border-color: rgba(255, 231, 183, .44) !important;
+  box-shadow: 0 .32rem .72rem rgba(79, 45, 17, .28) !important;
+}
+
+.bush-plot-info {
+  border: 1px solid rgba(41, 82, 42, .14) !important;
+  color: #153a26 !important;
+  background: linear-gradient(180deg, rgba(255, 255, 249, .97), rgba(245, 248, 227, .96)) !important;
+  box-shadow: 0 .5rem 1rem rgba(38, 74, 32, .12), inset 0 1px rgba(255,255,255,.9) !important;
+}
+
+.bush-plot-info b { color: #153a26 !important; }
+.bush-plot-info small { color: rgba(21, 58, 38, .58) !important; }
+.bush-empty-touch b { color: #f8ffe7; text-shadow: 0 1px 8px rgba(23,68,30,.34); }
+.bush-empty-touch small { color: rgba(248,255,231,.85); }
+
+.garden-window-panel {
+  gap: .78rem !important;
+  padding: .08rem .2rem .2rem 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 1280px) {
+  .garden-window-panel {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+}
+
+.garden-window-panel > .garden-panel-card,
+.garden-panel-card.is-status,
+.garden-unlock-card,
+.garden-harvest-card,
+.garden-guide-card {
+  color: #173925 !important;
+  border: 1px solid rgba(49, 86, 43, .14) !important;
+  background:
+    radial-gradient(circle at 100% 0, rgba(205, 232, 151, .22), transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 250, .98), rgba(248, 247, 233, .98)) !important;
+  box-shadow: 0 .8rem 1.6rem rgba(33, 69, 34, .1), inset 0 1px rgba(255,255,255,.9) !important;
+}
+
+.garden-window-panel > .garden-panel-card:first-child,
+.garden-window-panel > .garden-panel-card:last-child {
+  border-radius: 1.4rem !important;
+}
+
+.garden-panel-card.is-status small,
+.garden-panel-card.is-status p,
+.garden-unlock-head small,
+.garden-unlock-meta span,
+.garden-unlock-card > p,
+.garden-guide-title small,
+.garden-guide-steps p small { color: rgba(23, 57, 37, .58) !important; }
+
+.garden-panel-card.is-status b,
+.garden-panel-card.is-status strong,
+.garden-unlock-head b,
+.garden-unlock-meta b,
+.garden-guide-title b,
+.garden-guide-steps p b { color: #153a25 !important; }
+
+.garden-panel-card.is-status .garden-status-main > span,
+.garden-unlock-art,
+.garden-unlock-complete,
+.garden-guide-title > span {
+  color: #2d753e !important;
+  border-color: rgba(75, 125, 57, .12) !important;
+  background: #edf5d9 !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.82) !important;
+}
+
+.garden-panel-card.is-status .garden-tour-restart,
+.garden-panel-card.is-status .garden-guide-toggle,
+.garden-guide-toggle,
+.garden-guide-first-step,
+.garden-tour-restart {
+  color: #244e31 !important;
+  border-color: rgba(46, 83, 44, .14) !important;
+  background: rgba(239, 245, 222, .88) !important;
+}
+
+.garden-status-progress,
+.garden-unlock-progress { background: #e2e9cf !important; }
+.garden-status-progress span,
+.garden-unlock-progress span { background: linear-gradient(90deg, #4e9c45, #b9dd62) !important; }
+
+.garden-panel-card.is-status .garden-status-action,
+.garden-status-action,
+.garden-harvest-open,
+.garden-guide-done {
+  color: #fff !important;
+  border-color: rgba(12, 50, 27, .1) !important;
+  background: linear-gradient(180deg, #24693a, #174f2d) !important;
+  box-shadow: 0 .42rem .8rem rgba(22, 79, 45, .16), inset 0 1px rgba(255,255,255,.16) !important;
+}
+
+/* Landing growth story: replace the heavy black poster with calm botanical glass. */
+.lumora-landing .lumora-growth-stage-panel {
+  color: #153a27 !important;
+  border: 1px solid rgba(230, 243, 198, .72) !important;
+  background:
+    radial-gradient(circle at 94% 8%, rgba(210, 234, 155, .36), transparent 37%),
+    linear-gradient(145deg, rgba(255, 255, 246, .94), rgba(239, 247, 222, .9)) !important;
+  box-shadow: 0 1.3rem 3rem rgba(6, 28, 17, .24), inset 0 1px rgba(255,255,255,.84) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.08) !important;
+  backdrop-filter: blur(14px) saturate(1.08) !important;
+}
+
+.lumora-landing .lumora-growth-stage-panel h2 { color: #153a27 !important; }
+.lumora-landing .lumora-growth-stage-body { color: rgba(21, 58, 39, .72) !important; }
+.lumora-landing .lumora-growth-stage-meta p { color: #4f7657 !important; }
+.lumora-landing .lumora-growth-final-brand { color: #174b2c !important; }
+.lumora-landing .lumora-growth-final-brand > span { color: #276f3c !important; background: #e3f0c8 !important; }
+.lumora-landing .lumora-growth-dots span { background: rgba(37, 84, 46, .22) !important; }
+.lumora-landing .lumora-growth-dots span.active { background: #276f3c !important; }
+.lumora-landing .lumora-growth-video-cta {
+  color: #fff !important;
+  border-color: #1d6336 !important;
+  background: #1d6336 !important;
+  box-shadow: 0 .48rem 1rem rgba(18, 74, 40, .22) !important;
+}
+
+.lumora-landing .lumora-growth-stage-tabs button {
+  border-color: rgba(227, 242, 199, .2) !important;
+  background: rgba(8, 38, 22, .68) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.lumora-landing .lumora-growth-stage-tabs button.active {
+  color: #153a27 !important;
+  border-color: rgba(255,255,245,.85) !important;
+  background: rgba(255,255,249,.96) !important;
+}
+
+/* Verified run: dark ink on a warm surface, then primary action immediately below. */
+.run-tracker-page { background: #f3f6ec; }
+
+.run-tracker-hero {
+  color: #153a28 !important;
+  border: 1px solid rgba(42, 82, 43, .12) !important;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(217, 237, 169, .42), transparent 34%),
+    linear-gradient(145deg, #fffdf7, #f2f7e8) !important;
+  box-shadow: 0 1rem 2.6rem rgba(28, 67, 35, .1) !important;
+}
+
+.run-tracker-badges > span {
+  color: #315f3d !important;
+  background: rgba(226, 239, 204, .82) !important;
+}
+
+.run-tracker-timer-label { color: #597060 !important; }
+.run-tracker-timer {
+  color: #123d28 !important;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px rgba(255,255,255,.8);
+}
+
+.run-tracker-progress { background: #dfe8cf !important; }
+.run-tracker-progress > div { background: linear-gradient(90deg, #2c7941, #97c956) !important; }
+.run-tracker-progress-copy { color: rgba(21, 58, 40, .58) !important; }
+.run-tracker-requirements { color: #1f4930; border: 1px solid rgba(48, 88, 47, .11); background: rgba(255,255,249,.72); }
+.run-tracker-requirements > div > div { color: #6d8072; }
+.run-tracker-requirements > div > div svg { flex: 0 0 auto; color: #9bac9d; }
+.run-tracker-requirements > div > div.is-complete { color: #1f6a3b; }
+.run-tracker-requirements > div > div.is-complete svg { color: #2e854b; }
+
+.run-tracker-controls {
+  border-color: rgba(38, 77, 39, .12) !important;
+  background: rgba(255, 255, 251, .96) !important;
+  box-shadow: 0 .8rem 2rem rgba(27, 66, 34, .09) !important;
+}
+
+.run-tracker-controls .lumora-primary-button { min-height: 3.2rem; box-shadow: 0 .5rem 1.2rem rgba(18, 82, 43, .22); }
+
+@media (max-width: 700px) {
+  .run-tracker-page .dashboard-topbar { padding: .95rem 1rem !important; }
+  .run-tracker-page .dashboard-topbar h1 { font-size: 1.7rem !important; line-height: 1 !important; }
+  .run-tracker-page .dashboard-topbar p { margin-top: .35rem !important; font-size: .78rem !important; line-height: 1.35 !important; }
+  .run-tracker-page .dashboard-topbar .lumora-secondary-button { min-height: 2.4rem !important; margin-top: .65rem; padding: .55rem .9rem !important; }
+  .run-tracker-workspace { padding: 1rem .9rem 5.5rem !important; }
+  .run-tracker-workspace.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: .8rem !important; }
+  .run-tracker-hero { padding: 1rem !important; border-radius: 1.35rem !important; }
+  .run-tracker-hero-grid { gap: .9rem !important; }
+  .run-tracker-badges { gap: .4rem !important; }
+  .run-tracker-badges > span { padding: .38rem .58rem !important; font-size: .65rem !important; }
+  .run-tracker-timer-label { margin-top: 1.05rem !important; font-size: .66rem !important; }
+  .run-tracker-timer { margin-top: .15rem !important; font-size: clamp(2.85rem, 14vw, 3.55rem) !important; line-height: 1 !important; letter-spacing: -.075em !important; }
+  .run-tracker-progress { margin-top: 1rem !important; height: .48rem !important; }
+  .run-tracker-requirements { padding: .85rem !important; }
+  .run-tracker-requirements > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem .7rem; margin-top: .65rem !important; }
+  .run-tracker-requirements > div > div { min-width: 0; gap: .38rem !important; font-size: .68rem; line-height: 1.25; }
+  .run-tracker-controls { padding: .8rem !important; border-radius: 1.25rem !important; }
+  .run-tracker-controls > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .5rem !important; }
+  .run-tracker-controls button { width: 100%; min-width: 0 !important; min-height: 3rem !important; }
+  .run-tracker-controls p { margin-top: .6rem !important; font-size: .68rem !important; line-height: 1.4 !important; }
+  .run-tracker-metrics { gap: .55rem !important; }
+  .run-tracker-metrics .lumora-card { padding: .8rem !important; }
+  .run-tracker-metrics .lumora-card > span { width: 2rem !important; height: 2rem !important; border-radius: .7rem !important; }
+  .run-tracker-metrics .lumora-card > div:nth-child(2) { margin-top: .55rem !important; font-size: 1.2rem !important; }
+  .run-tracker-metrics .lumora-card > div:last-child { display: none; }
+  .run-tracker-detail-grid { display: flex !important; flex-direction: column-reverse; }
+  .run-tracker-gps-card { padding: 1rem !important; }
+}
+
+@media (max-width: 640px) {
+  .bush-garden-scene {
+    background-position: center top !important;
+    border-color: rgba(249,252,232,.9) !important;
+  }
+  .bush-plot { filter: drop-shadow(0 .28rem .36rem rgba(29,68,27,.13)); }
+  .bush-plot:hover { transform: none; }
+  .bush-plot::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .lumora-landing .lumora-growth-stage-panel {
+    background: linear-gradient(145deg, rgba(255,255,246,.97), rgba(239,247,222,.95)) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bush-plot,
+  .lumora-landing .lumora-growth-stage-panel,
+  .run-tracker-controls { transition: none !important; }
+}

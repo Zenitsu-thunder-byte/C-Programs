@@ -1,0 +1,713 @@
+/* =========================================================
+   FLORIVOW — BALANCED EDITORIAL FULL-SCREEN MENU
+   ========================================================= */
+.lumora-landing .lumora-nav-overlay {
+  overflow: hidden;
+  background: #050505;
+}
+
+.lumora-landing .lumora-overlay-header {
+  min-height: 76px;
+  padding-inline: clamp(20px, 3vw, 48px);
+  border-bottom: 1px solid #242424;
+}
+
+.lumora-landing .lumora-overlay-header .lumora-footer-brand {
+  min-width: 11rem;
+  font-size: 1rem;
+}
+
+.lumora-overlay-header-note {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  color: #777;
+  font-size: 12px;
+}
+
+.lumora-overlay-header-note i {
+  width: 36px;
+  height: 1px;
+  background: #383838;
+}
+
+.lumora-overlay-header-note b {
+  color: #b7b7b7;
+  font-weight: 500;
+}
+
+.lumora-landing .lumora-overlay-header > button {
+  width: 48px;
+  height: 48px;
+  border-color: #343434;
+  transition: color .25s ease, border-color .25s ease, background .25s ease, transform .35s cubic-bezier(.16,1,.3,1);
+}
+
+.lumora-landing .lumora-overlay-header > button:hover {
+  color: #07110a;
+  border-color: #b9dc98;
+  background: #b9dc98;
+  transform: rotate(90deg);
+}
+
+.lumora-landing .lumora-overlay-content {
+  width: min(100% - clamp(32px, 7vw, 112px), 1440px);
+  min-height: calc(100dvh - 76px);
+  align-content: stretch;
+  gap: 0;
+  padding: clamp(28px, 4vh, 52px) 0 28px;
+}
+
+.lumora-overlay-main {
+  display: grid;
+  min-height: 0;
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.lumora-overlay-navigation {
+  min-width: 0;
+  align-self: center;
+}
+
+.lumora-overlay-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: #747474;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.lumora-overlay-eyebrow span {
+  color: #b9dc98;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.lumora-landing .lumora-overlay-navigation nav {
+  display: grid;
+  gap: 4px;
+}
+
+.lumora-landing .lumora-overlay-navigation nav button {
+  display: grid;
+  grid-template-columns: 34px minmax(8rem, .75fr) minmax(9rem, 1fr) 24px;
+  min-height: clamp(68px, 8.5vh, 88px);
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  padding: 0 clamp(14px, 1.8vw, 24px);
+  border: 0;
+  border-radius: 14px;
+  color: #8a8a8a;
+  background: transparent;
+  font-size: inherit;
+  letter-spacing: 0;
+  text-align: left;
+  transition: color .25s ease, background .3s ease, transform .35s cubic-bezier(.16,1,.3,1);
+}
+
+.lumora-landing .lumora-overlay-navigation nav button:hover,
+.lumora-landing .lumora-overlay-navigation nav button.is-active {
+  padding-left: clamp(14px, 1.8vw, 24px);
+  color: #fdfdfd;
+  background: #151515;
+  transform: translateX(6px);
+}
+
+.lumora-overlay-navigation nav button > b {
+  color: #555;
+  font-size: 12px;
+  font-weight: 560;
+  letter-spacing: .08em;
+  transition: color .25s ease;
+}
+
+.lumora-overlay-navigation nav button > span {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.55vw, 56px);
+  font-weight: 400;
+  letter-spacing: -.04em;
+  line-height: .94;
+}
+
+.lumora-overlay-navigation nav button > small {
+  color: #777;
+  font-size: clamp(12px, 1vw, 14px);
+  line-height: 1.35;
+  transition: color .25s ease;
+}
+
+.lumora-overlay-navigation nav button > svg {
+  color: #5f5f5f;
+  transition: color .25s ease, transform .35s cubic-bezier(.16,1,.3,1);
+}
+
+.lumora-overlay-navigation nav button:hover > b,
+.lumora-overlay-navigation nav button.is-active > b,
+.lumora-overlay-navigation nav button:hover > small,
+.lumora-overlay-navigation nav button.is-active > small {
+  color: #aaa;
+}
+
+.lumora-overlay-navigation nav button:hover > svg,
+.lumora-overlay-navigation nav button.is-active > svg {
+  color: #b9dc98;
+  transform: rotate(45deg);
+}
+
+.lumora-overlay-preview {
+  position: relative;
+  min-height: clamp(360px, 60vh, 660px);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #151515;
+  isolation: isolate;
+}
+
+.lumora-overlay-preview-media,
+.lumora-overlay-preview-media img,
+.lumora-overlay-preview-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.lumora-overlay-preview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.82) contrast(1.04) brightness(.72);
+}
+
+.lumora-overlay-preview-shade {
+  background:
+    linear-gradient(180deg, rgba(5,5,5,.1), rgba(5,5,5,.14) 42%, rgba(5,5,5,.92)),
+    linear-gradient(90deg, rgba(5,5,5,.12), transparent 46%);
+}
+
+.lumora-overlay-preview-top,
+.lumora-overlay-preview-copy {
+  position: absolute;
+  z-index: 2;
+  right: clamp(20px, 3vw, 32px);
+  left: clamp(20px, 3vw, 32px);
+}
+
+.lumora-overlay-preview-top {
+  top: clamp(20px, 3vw, 30px);
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255,255,255,.62);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.lumora-overlay-preview-copy {
+  bottom: clamp(22px, 3vw, 34px);
+  max-width: 34rem;
+}
+
+.lumora-overlay-preview-copy small {
+  color: #b9dc98;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.lumora-overlay-preview-copy h2 {
+  margin: 12px 0 10px;
+  color: #fdfdfd;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5vw, 74px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: .92;
+}
+
+.lumora-overlay-preview-copy p {
+  max-width: 34ch;
+  margin: 0;
+  color: #c6c6c6;
+  font-family: var(--font-ui);
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.58;
+  letter-spacing: -.01em;
+}
+
+.lumora-overlay-footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #242424;
+}
+
+.lumora-overlay-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8b8b8b;
+  font-size: 12px;
+}
+
+.lumora-overlay-status svg { color: #8fbf70; }
+.lumora-overlay-status b { color: #d2d2d2; font-weight: 500; }
+.lumora-overlay-footer > p { margin: 0; color: #6f6f6f; font-size: 13px; }
+
+.lumora-overlay-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lumora-overlay-actions button {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lumora-overlay-signin {
+  color: #ddd;
+  background: #1a1a1a;
+}
+
+.lumora-overlay-signin:hover { background: #242424; }
+
+.lumora-overlay-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #07110a;
+  background: #b9dc98;
+}
+
+.lumora-overlay-primary:hover { background: #c9e7ac; }
+
+@media (min-width: 900px) {
+  .lumora-overlay-header-note { display: flex; }
+  .lumora-overlay-main { grid-template-columns: minmax(0, .95fr) minmax(360px, .75fr); }
+}
+
+@media (max-width: 899px) {
+  .lumora-landing .lumora-overlay-content {
+    overflow-y: auto;
+    padding-bottom: 24px;
+  }
+
+  .lumora-overlay-preview { min-height: 320px; }
+
+  .lumora-overlay-footer {
+    grid-template-columns: 1fr auto;
+  }
+
+  .lumora-overlay-footer > p { display: none; }
+}
+
+@media (max-width: 620px) {
+  .lumora-landing .lumora-overlay-header {
+    min-height: 68px;
+    padding-inline: 16px;
+  }
+
+  .lumora-landing .lumora-overlay-header > button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .lumora-landing .lumora-overlay-content {
+    width: min(100% - 32px, 1440px);
+    min-height: calc(100dvh - 68px);
+    padding-top: 22px;
+  }
+
+  .lumora-overlay-main { gap: 22px; }
+
+  .lumora-landing .lumora-overlay-navigation nav button {
+    grid-template-columns: 26px 1fr 20px;
+    min-height: 62px;
+    padding-inline: 10px;
+  }
+
+  .lumora-overlay-navigation nav button > span {
+    font-size: clamp(29px, 10vw, 40px);
+  }
+
+  .lumora-overlay-navigation nav button > small { display: none; }
+
+  .lumora-overlay-preview {
+    min-height: 260px;
+    border-radius: 14px;
+  }
+
+  .lumora-overlay-preview-copy h2 { font-size: 42px; }
+  .lumora-overlay-preview-copy p { font-size: 14px; }
+
+  .lumora-overlay-footer {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+
+  .lumora-overlay-actions {
+    display: grid;
+    grid-template-columns: .7fr 1.3fr;
+  }
+
+  .lumora-overlay-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumora-landing .lumora-overlay-header > button:hover,
+  .lumora-landing .lumora-overlay-navigation nav button:hover,
+  .lumora-landing .lumora-overlay-navigation nav button.is-active,
+  .lumora-overlay-navigation nav button:hover > svg,
+  .lumora-overlay-navigation nav button.is-active > svg {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   FLORIVOW — CONNECTED EDITORIAL WEEK STRIP
+   Replaces the seven dashboard-like boxes with one calm story rail.
+   ========================================================= */
+.lumora-landing .lumora-return-visual {
+  justify-content: center;
+  gap: 22px;
+  padding: clamp(28px, 4vw, 54px);
+  background: #151515;
+}
+
+.lumora-landing .lumora-week-heading {
+  align-items: end;
+  padding: 0;
+}
+
+.lumora-landing .lumora-week-heading > div {
+  display: grid;
+  gap: 6px;
+}
+
+.lumora-landing .lumora-week-heading span {
+  color: #fdfdfd;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.lumora-landing .lumora-week-heading small {
+  color: #737373;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lumora-landing .lumora-week-heading b {
+  color: #d4d4d4;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lumora-landing .lumora-week-strip {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: #1b1b1b;
+}
+
+.lumora-landing .lumora-week-line {
+  position: absolute;
+  z-index: -1;
+  top: 67px;
+  right: 40px;
+  left: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, #4f8f5d 0 57%, #333 57% 100%);
+  opacity: .7;
+  pointer-events: none;
+}
+
+.lumora-landing .lumora-week-day {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 112px;
+  flex: 1 1 0;
+  grid-template-rows: auto 34px auto;
+  align-items: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 13px 8px 12px;
+  border: 0;
+  border-radius: 11px;
+  color: #a3a3a3;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  transition:
+    flex .42s cubic-bezier(.16,1,.3,1),
+    color .28s ease,
+    background .28s ease,
+    transform .35s cubic-bezier(.16,1,.3,1);
+}
+
+.lumora-landing .lumora-week-day:hover {
+  color: #fdfdfd;
+  background: #232323;
+  outline: 0;
+  transform: translateY(-2px);
+}
+
+.lumora-landing .lumora-week-day.is-selected {
+  flex: 1.26 1 0;
+  color: #fdfdfd;
+  background: #252a24;
+  outline: 1px solid rgba(185,220,152,.52);
+  outline-offset: -1px;
+  transform: none;
+}
+
+.lumora-landing .lumora-week-day-name {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.lumora-landing .lumora-week-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9999px;
+  background: #1b1b1b;
+}
+
+.lumora-landing .lumora-week-marker i {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid #454545;
+  border-radius: 9999px;
+  color: #737373;
+  background: #1b1b1b;
+  transition: transform .3s cubic-bezier(.16,1,.3,1), border-color .25s ease, color .25s ease, background .25s ease;
+}
+
+.lumora-landing .lumora-week-day b {
+  overflow: visible;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.lumora-landing .lumora-week-day.done {
+  color: #dfeeda;
+  background: transparent;
+}
+
+.lumora-landing .lumora-week-day.done .lumora-week-marker i {
+  border-color: #4b8f5b;
+  color: #08150c;
+  background: #9dcf84;
+}
+
+.lumora-landing .lumora-week-day.paused {
+  color: #b3b3b3;
+  background: transparent;
+}
+
+.lumora-landing .lumora-week-day.paused .lumora-week-marker i {
+  border-color: #505050;
+  color: #b8b8b8;
+  background: #303030;
+}
+
+.lumora-landing .lumora-week-day.today {
+  color: #dff1c3;
+  background: transparent;
+}
+
+.lumora-landing .lumora-week-day.today .lumora-week-marker i {
+  border-color: #b9dc98;
+  color: #08150c;
+  background: #cfe6a3;
+}
+
+.lumora-landing .lumora-week-day.today.is-selected {
+  color: #eef8e4;
+  background: #263023;
+}
+
+.lumora-landing .lumora-week-day.open {
+  color: #656565;
+  background: transparent;
+  opacity: 1;
+}
+
+.lumora-landing .lumora-week-day.open .lumora-week-marker i::after {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4b4b4b;
+  content: "";
+}
+
+.lumora-landing .lumora-week-day:hover .lumora-week-marker i,
+.lumora-landing .lumora-week-day.is-selected .lumora-week-marker i {
+  transform: scale(1.08);
+}
+
+.lumora-landing .lumora-week-day:focus-visible {
+  outline: 2px solid #9dcf84;
+  outline-offset: 2px;
+}
+
+.lumora-landing .lumora-return-outcome {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 14px;
+  min-height: 92px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 14px;
+  color: #fdfdfd;
+  background: #1e1e1e;
+}
+
+.lumora-landing .lumora-return-sprout {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  color: #eaf5df;
+  background: #2f7a45;
+}
+
+.lumora-landing .lumora-return-outcome-copy {
+  min-width: 0;
+}
+
+.lumora-landing .lumora-return-outcome small {
+  display: block;
+  margin: 0 0 5px;
+  color: #9dcf84;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.lumora-landing .lumora-return-outcome strong {
+  display: block;
+  overflow: visible;
+  color: #fdfdfd;
+  font-size: clamp(15px, 1.3vw, 17px);
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.lumora-landing .lumora-return-cta {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  color: #07150e;
+  background: #b9dc98;
+}
+
+.lumora-landing .lumora-return-cta:hover {
+  color: #07150e;
+  background: #cfe6a3;
+  transform: translateX(2px);
+}
+
+@media (max-width: 980px) {
+  .lumora-landing .lumora-return-visual {
+    min-height: auto;
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .lumora-landing .lumora-week-heading {
+    align-items: start;
+  }
+
+  .lumora-landing .lumora-week-heading b {
+    padding-top: 2px;
+    font-size: 12px;
+  }
+
+  .lumora-landing .lumora-week-strip {
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 10px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .lumora-landing .lumora-week-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lumora-landing .lumora-week-line {
+    display: none;
+  }
+
+  .lumora-landing .lumora-week-day,
+  .lumora-landing .lumora-week-day.is-selected {
+    min-width: 82px;
+    min-height: 106px;
+    flex: 0 0 82px;
+    scroll-snap-align: start;
+  }
+
+  .lumora-landing .lumora-return-outcome {
+    grid-template-columns: 42px minmax(0, 1fr) 38px;
+    gap: 11px;
+    min-height: 88px;
+    padding: 12px;
+  }
+
+  .lumora-landing .lumora-return-sprout {
+    width: 42px;
+    height: 42px;
+  }
+
+  .lumora-landing .lumora-return-cta {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumora-landing .lumora-week-day,
+  .lumora-landing .lumora-week-marker i,
+  .lumora-landing .lumora-return-cta {
+    transition: none;
+  }
+}

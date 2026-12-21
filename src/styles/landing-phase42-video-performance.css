@@ -1,0 +1,47 @@
+/* ================================================================
+   Phase 42 — adaptive, lighter scroll-film delivery
+   ================================================================ */
+
+.lumora-growth-load-video {
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+}
+
+.lumora-growth-load-video:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, .22);
+  border-color: rgba(255, 255, 255, .36);
+}
+
+.lumora-growth-load-video:focus-visible {
+  outline: 3px solid rgba(214, 233, 174, .92);
+  outline-offset: 3px;
+}
+
+/* A slow connection receives a complete, usable hero without downloading the
+   film or forcing the visitor through an empty multi-screen scrub track. */
+.lumora-growth-hero.is-poster-only,
+.lumora-growth-hero.is-poster-only.is-scrub,
+.lumora-growth-hero.is-poster-only.is-reduced {
+  height: auto;
+  min-height: 100svh;
+}
+
+.lumora-growth-hero.is-poster-only .lumora-growth-sticky {
+  position: relative;
+  top: auto;
+}
+
+.lumora-growth-hero.is-poster-only .lumora-growth-stage-tabs,
+.lumora-growth-hero.is-poster-only .lumora-growth-scroll-meter {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .lumora-growth-load-video {
+    min-height: 2.75rem;
+    padding-inline: .8rem;
+  }
+}

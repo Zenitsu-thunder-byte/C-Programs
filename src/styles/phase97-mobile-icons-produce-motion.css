@@ -1,0 +1,386 @@
+/* Phase 97 — resilient mobile icons, cohesive produce artwork and quieter motion.
+   This layer intentionally loads last so responsive visibility cannot be undone
+   by earlier compact-layout rules. */
+
+:root {
+  --bloom-press-ease: cubic-bezier(.2, .8, .2, 1);
+  --bloom-spring-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Preserve icon geometry through route changes and pointer-active states. */
+.mobile-dock-link,
+.mobile-dock-wallet {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-dock-link__icon {
+  position: relative;
+  z-index: 2;
+  display: grid !important;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 1.75rem;
+  place-items: center;
+  border-radius: .65rem;
+  color: currentColor;
+  transition: color .22s ease, background .22s ease, transform .22s var(--bloom-spring-ease);
+}
+
+.mobile-dock-link__icon > svg,
+.mobile-dock-link > svg,
+.mobile-dock-wallet > svg {
+  display: block !important;
+  visibility: visible !important;
+  width: 1.18rem !important;
+  height: 1.18rem !important;
+  opacity: 1 !important;
+  color: currentColor !important;
+  stroke: currentColor !important;
+  fill: none;
+}
+
+.mobile-dock-link__label {
+  position: relative;
+  z-index: 2;
+  display: block !important;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Refined garden imagery: the same generated asset now reads consistently in
+   plot, picker, seed bank, harvest and Today preview contexts. */
+.seed-bank-visual,
+.garden-picker-art,
+.harvest-art,
+.bush-species-picture,
+.bush-fruit-photo,
+.today-garden-preview-artwork {
+  background: linear-gradient(145deg, rgba(255,253,243,.96), rgba(232,242,218,.9));
+  box-shadow: inset 0 1px rgba(255,255,255,.9), 0 .65rem 1.4rem rgba(38,77,43,.08);
+}
+
+.seed-bank-visual > div,
+.garden-picker-art > div,
+.harvest-art > div,
+.bush-species-picture > div,
+.bush-fruit-photo > div,
+.today-garden-preview-artwork {
+  background: transparent !important;
+}
+
+.seed-bank-visual img,
+.garden-picker-art img,
+.harvest-art img,
+.bush-species-picture img,
+.bush-fruit-photo img,
+.today-garden-preview-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  object-position: center;
+  padding: 0 !important;
+  filter: saturate(.98) contrast(1.02);
+  transform: translateZ(0);
+  transition: transform .45s var(--bloom-spring-ease), filter .3s ease;
+}
+
+.seed-bank-visual > div { width: 100% !important; height: 100% !important; }
+.garden-picker-art > div,
+.harvest-art > div { width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; }
+.bush-species-picture,
+.bush-fruit-photo { border: 2px solid rgba(255,255,255,.82); }
+
+@media (hover: hover) and (pointer: fine) {
+  .seed-bank-card.is-unlocked:hover .seed-bank-visual img,
+  .garden-picker-card:hover .garden-picker-art img,
+  .harvest-inventory-grid article:hover .harvest-art img {
+    transform: scale(1.055);
+    filter: saturate(1.05) contrast(1.03);
+  }
+
+  .bush-plant-touch:hover .bush-species-picture img,
+  .bush-fruit-button:hover .bush-fruit-photo img {
+    transform: scale(1.08);
+  }
+
+  .lumora-primary-button:hover svg,
+  .today-focus-action:hover svg:last-child,
+  .garden-status-action:hover svg,
+  .garden-guided-tour-actions button:hover svg,
+  .lumora-landing a:hover svg:last-child,
+  .lumora-landing button:hover svg:last-child {
+    transform: translateX(.18rem);
+  }
+}
+
+/* Coherent interaction language across public and authenticated surfaces. */
+.lumora-landing button,
+.lumora-landing a,
+.app-shell-lumora button,
+.app-shell-lumora a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lumora-primary-button,
+.today-focus-action,
+.garden-status-action,
+.garden-guided-tour-actions button,
+.demo-garden-banner__primary,
+.seed-detail-footer button,
+.harvest-stock-actions button,
+.lumora-landing .lumora-primary-cta,
+.lumora-landing .lumora-footer-cta-button {
+  transition: color .22s ease, background-color .22s ease, border-color .22s ease,
+    box-shadow .28s ease, transform .22s var(--bloom-press-ease) !important;
+}
+
+.lumora-primary-button:active,
+.today-focus-action:active,
+.garden-status-action:active,
+.garden-guided-tour-actions button:active,
+.demo-garden-banner__primary:active,
+.seed-detail-footer button:active,
+.harvest-stock-actions button:active,
+.lumora-landing button:active,
+.lumora-landing a:active {
+  transform: translateY(1px) scale(.975) !important;
+}
+
+.lumora-primary-button svg,
+.today-focus-action svg,
+.garden-status-action svg,
+.garden-guided-tour-actions button svg,
+.lumora-landing button svg,
+.lumora-landing a svg {
+  transition: transform .24s var(--bloom-spring-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lumora-card,
+  .today-mission-card,
+  .today-support-card,
+  .seed-bank-card,
+  .harvest-inventory-grid article,
+  .progress-metric-card,
+  .profile-section-card,
+  .lumora-landing .lumora-demo-step,
+  .lumora-landing .lumora-system-card,
+  .lumora-landing .lumora-proof-card {
+    transition: border-color .3s ease, box-shadow .35s ease, transform .35s var(--bloom-spring-ease);
+  }
+
+  .today-mission-card:hover,
+  .today-support-card:hover,
+  .seed-bank-card:hover,
+  .harvest-inventory-grid article:hover,
+  .progress-metric-card:hover,
+  .profile-section-card:hover,
+  .lumora-landing .lumora-system-card:hover,
+  .lumora-landing .lumora-proof-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1.2rem 2.5rem rgba(27,68,40,.12);
+  }
+}
+
+/* Mobile-first repair. Earlier compact styles hid these icons to save space;
+   a compact icon frame keeps the controls readable without that trade-off. */
+@media (max-width: 1023px) {
+  .mobile-dock {
+    right: .55rem !important;
+    bottom: .55rem !important;
+    left: .55rem !important;
+    width: auto !important;
+    gap: .2rem;
+    padding: .35rem .4rem max(.35rem, env(safe-area-inset-bottom)) !important;
+    border: 1px solid rgba(255,255,255,.75) !important;
+    border-radius: 1.25rem !important;
+    background: rgba(249,251,243,.88) !important;
+    box-shadow: 0 1rem 2.8rem rgba(13,46,27,.2), inset 0 1px rgba(255,255,255,.9) !important;
+    backdrop-filter: blur(20px) saturate(145%);
+  }
+
+  .mobile-dock-link,
+  .mobile-dock-wallet {
+    min-width: 0;
+    min-height: 3.55rem;
+    gap: .08rem;
+    justify-content: center;
+    overflow: hidden;
+    padding: .25rem .08rem .3rem;
+    border: 0;
+    border-radius: .9rem;
+    color: #6f7b72;
+    background: transparent;
+    font-size: .58rem;
+    font-weight: 760;
+    line-height: 1;
+    letter-spacing: -.01em;
+    transform: none !important;
+    transition: color .22s ease, background .22s ease, box-shadow .22s ease !important;
+  }
+
+  .mobile-dock-link.is-active {
+    color: #17472b !important;
+    background: linear-gradient(145deg, #edf7dd, #dceec7) !important;
+    box-shadow: inset 0 0 0 1px rgba(45,101,57,.11), 0 .35rem .85rem rgba(27,77,39,.1) !important;
+  }
+
+  .mobile-dock-link.is-active .mobile-dock-link__icon {
+    color: #fff !important;
+    background: linear-gradient(145deg, #2d7042, #17482c);
+    box-shadow: 0 .3rem .75rem rgba(25,77,42,.2), inset 0 1px rgba(255,255,255,.22);
+  }
+
+  .mobile-dock-link:active .mobile-dock-link__icon,
+  .mobile-dock-wallet:active .mobile-dock-link__icon {
+    transform: scale(.86);
+  }
+
+  .mobile-dock-link:focus-visible,
+  .mobile-dock-wallet:focus-visible {
+    outline-offset: 1px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .garden-window-section-tabs {
+    gap: .22rem !important;
+    padding: .2rem !important;
+  }
+
+  .garden-window-section-tabs .workspace-section-tabs {
+    display: grid !important;
+    min-width: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: .12rem !important;
+  }
+
+  .garden-window-section-tabs .workspace-section-tab {
+    display: grid !important;
+    min-width: 0 !important;
+    min-height: 2.35rem !important;
+    grid-template-columns: 1.45rem minmax(0, 1fr);
+    gap: .18rem !important;
+    align-items: center;
+    padding: .25rem .3rem !important;
+    border-radius: .72rem !important;
+    color: #42674d !important;
+    background: rgba(255,255,255,.7) !important;
+    box-shadow: inset 0 0 0 1px rgba(50,91,59,.07);
+  }
+
+  .garden-window-section-tabs .workspace-section-tab > span {
+    display: grid !important;
+    visibility: visible !important;
+    width: 1.42rem !important;
+    height: 1.42rem !important;
+    place-items: center;
+    border-radius: .48rem;
+    opacity: 1 !important;
+    color: #4f7959;
+    background: rgba(111,158,87,.12);
+  }
+
+  .garden-window-section-tabs .workspace-section-tab svg,
+  .garden-live-summary svg,
+  .today-focus-summary span > svg {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .garden-window-section-tabs .workspace-section-tab svg {
+    width: .86rem !important;
+    height: .86rem !important;
+  }
+
+  .garden-window-section-tabs .workspace-section-tab.is-active > span {
+    color: #fff;
+    background: linear-gradient(145deg, #39794a, #1a4c2d);
+  }
+
+  .garden-window-section-tabs .workspace-section-tab.is-active {
+    color: #173f27 !important;
+    background: linear-gradient(145deg, #eef7dd, #e2f0cc) !important;
+    box-shadow: inset 0 0 0 1px rgba(48,101,57,.12), 0 .3rem .7rem rgba(39,88,48,.08);
+  }
+
+  .garden-window-section-tabs .workspace-section-tab > div { min-width: 0; }
+  .garden-window-section-tabs .workspace-section-tab b {
+    display: block;
+    overflow: hidden;
+    font-size: .53rem !important;
+    line-height: 1.05;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: currentColor !important;
+  }
+
+  .garden-live-summary > span {
+    min-width: 1.9rem !important;
+    grid-template-columns: .75rem auto !important;
+    padding-inline: .2rem !important;
+  }
+
+  .garden-live-summary svg { width: .68rem !important; height: .68rem !important; }
+
+  .today-focus-summary span {
+    display: grid !important;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: .12rem .25rem !important;
+  }
+
+  .today-focus-summary span > svg { width: .78rem; height: .78rem; }
+}
+
+@media (max-width: 430px) {
+  .garden-window-section-tabs .workspace-section-tab {
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    padding-inline: .18rem !important;
+  }
+  .garden-window-section-tabs .workspace-section-tab > span { width: 1.22rem !important; height: 1.22rem !important; }
+  .garden-live-summary > span { min-width: 1.6rem !important; }
+  .mobile-dock-link__label { font-size: .55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-dock-link__icon,
+  .seed-bank-visual img,
+  .garden-picker-art img,
+  .harvest-art img,
+  .bush-species-picture img,
+  .bush-fruit-photo img,
+  .lumora-landing button,
+  .lumora-landing a,
+  .app-shell-lumora button,
+  .app-shell-lumora a {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+html[data-reduced-motion="true"] .mobile-dock-link__icon,
+html[data-reduced-motion="true"] .seed-bank-visual img,
+html[data-reduced-motion="true"] .garden-picker-art img,
+html[data-reduced-motion="true"] .harvest-art img,
+html[data-reduced-motion="true"] .bush-species-picture img,
+html[data-reduced-motion="true"] .bush-fruit-photo img {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .mobile-dock { background: #fbfcf7 !important; backdrop-filter: none !important; }
+}
+
+html[data-reduced-transparency="true"] .mobile-dock {
+  background: #fbfcf7 !important;
+  backdrop-filter: none !important;
+}

@@ -1,0 +1,227 @@
+/* Dashboard route code-splitting fallbacks */
+.app-chunk-loader,
+.dashboard-route-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  min-height: 18rem;
+  width: 100%;
+  color: #153122;
+}
+
+.app-chunk-loader {
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(175, 209, 146, 0.24), transparent 34rem),
+    #f7f6f0;
+}
+
+.dashboard-route-loader.is-fullscreen {
+  min-height: 100svh;
+  background: #f7f6f0;
+}
+
+.app-chunk-loader__seed,
+.dashboard-route-loader__mark {
+  display: grid;
+  place-items: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  flex: 0 0 auto;
+  border: 1px solid rgba(31, 76, 49, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 14px 36px rgba(24, 61, 39, 0.1);
+  color: #386543;
+}
+
+.app-chunk-loader__seed {
+  animation: florivow-chunk-pulse 1.1s ease-in-out infinite;
+}
+
+.app-chunk-loader div,
+.dashboard-route-loader div {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.app-chunk-loader b,
+.dashboard-route-loader b {
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+
+.app-chunk-loader span:not(.app-chunk-loader__seed),
+.dashboard-route-loader div span {
+  color: rgba(21, 49, 34, 0.56);
+  font-size: 0.76rem;
+}
+
+@keyframes florivow-chunk-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.72; }
+  50% { transform: scale(1.08) rotate(10deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-chunk-loader__seed { animation: none; }
+}
+
+/* Phase 8 — whole-app recovery surface */
+.app-error-boundary {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 18% 10%, rgba(183, 213, 151, .28), transparent 34%),
+    linear-gradient(145deg, #f8f5ed 0%, #edf3e5 100%);
+  color: #183c2c;
+}
+
+.app-error-boundary__card {
+  width: min(100%, 620px);
+  padding: clamp(28px, 5vw, 52px);
+  border: 1px solid rgba(24, 60, 44, .12);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 28px 90px rgba(24, 60, 44, .12);
+  backdrop-filter: blur(18px);
+}
+
+.app-error-boundary__mark {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 18px;
+  background: #183c2c;
+  font-size: 25px;
+}
+
+.app-error-boundary__eyebrow {
+  margin: 24px 0 8px;
+  color: #5e7b6a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.app-error-boundary h1 {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+
+.app-error-boundary h1 + p {
+  margin: 20px 0 0;
+  color: rgba(24, 60, 44, .68);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.app-error-boundary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.app-error-boundary__actions button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid #183c2c;
+  border-radius: 999px;
+  background: #183c2c;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.app-error-boundary__actions button.is-secondary {
+  background: transparent;
+  color: #183c2c;
+}
+
+.app-error-boundary details {
+  margin-top: 28px;
+  color: rgba(24, 60, 44, .72);
+  font-size: 13px;
+}
+
+.app-error-boundary pre {
+  max-height: 220px;
+  overflow: auto;
+  padding: 14px;
+  border-radius: 14px;
+  background: #11251a;
+  color: #d8ecc7;
+  white-space: pre-wrap;
+}
+
+/* Release 1.66 — surface-independent lazy Garden Gate fallback.
+   Kept outside auth.css so the loader is styled while the auth chunk is downloading. */
+.lumora-auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  background:
+    radial-gradient(circle at 50% 36%, rgba(158, 190, 103, .18), transparent 32%),
+    linear-gradient(145deg, #173421, #0b2416);
+}
+
+.lumora-auth-shell--loading {
+  width: min(520px, calc(100vw - 40px));
+  min-height: min(340px, calc(100dvh - 40px));
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid rgba(239, 255, 218, .26);
+  border-radius: 32px;
+  background: rgba(20, 55, 32, .62);
+  box-shadow: 0 28px 70px rgba(0, 17, 8, .34);
+  backdrop-filter: blur(18px);
+}
+
+.lumora-auth-loading {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: .45rem;
+  max-width: 24rem;
+  text-align: center;
+  color: #fffef4;
+}
+
+.lumora-auth-loading__seed {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #214829;
+  background: rgba(239, 255, 218, .9);
+  border: 1px solid rgba(231, 255, 205, .5);
+  font-size: 1.15rem;
+  animation: florivow-auth-loading-pulse 1.35s ease-in-out infinite;
+}
+
+.lumora-auth-loading b { font-size: clamp(1rem, 2vw, 1.15rem); }
+.lumora-auth-loading small { color: rgba(255, 253, 240, .72); font-size: .82rem; }
+
+@keyframes florivow-auth-loading-pulse {
+  0%, 100% { transform: scale(.96); opacity: .72; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumora-auth-loading__seed { animation: none; }
+}

@@ -1,0 +1,315 @@
+/* =========================================================
+   PHASE 35 — REWARDING PLANT GROWTH STAGES
+   Seed -> sprout -> bush -> flowers -> ripe harvest
+   ========================================================= */
+.bush-stage-animation {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: block;
+  pointer-events: none;
+  transform-origin: 50% 78%;
+}
+
+.bush-seed-stage {
+  position: absolute;
+  top: 47px;
+  left: 50%;
+  width: 74px;
+  height: 48px;
+  transform: translateX(-50%);
+}
+.bush-seed-stage::before {
+  position: absolute;
+  right: 5px;
+  bottom: 2px;
+  left: 5px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #8f603b, #65412b);
+  box-shadow: inset 0 6px 0 rgba(217, 169, 106, .2), 0 5px 7px rgba(46, 73, 34, .15);
+  content: '';
+}
+.bush-seed-stage i {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  z-index: 2;
+  width: 20px;
+  height: 28px;
+  border: 2px solid rgba(102, 61, 30, .24);
+  border-radius: 62% 38% 58% 42% / 68% 44% 56% 32%;
+  background: linear-gradient(145deg, #e9be6c, #a96d32);
+  box-shadow: inset 4px 3px 0 rgba(255, 239, 170, .28), 0 5px 8px rgba(65, 49, 26, .18);
+  transform: translateX(-50%) rotate(18deg);
+}
+.bush-seed-stage b {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 7px);
+  z-index: 3;
+  width: 14px;
+  height: 9px;
+  border-radius: 100% 0 100% 0;
+  background: #7eaa4a;
+  transform: rotate(-23deg);
+  transform-origin: left bottom;
+}
+
+.bush-sprout-stage {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  width: 78px;
+  height: 72px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 7px 7px rgba(31, 76, 34, .15));
+}
+.bush-sprout-stage::after {
+  position: absolute;
+  right: 7px;
+  bottom: 1px;
+  left: 7px;
+  height: 21px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #966541, #67442d);
+  box-shadow: inset 0 5px 0 rgba(222, 174, 111, .2);
+  content: '';
+}
+.bush-sprout-stage i {
+  position: absolute;
+  bottom: 17px;
+  left: 50%;
+  z-index: 2;
+  width: 7px;
+  height: 39px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #376f38, #68a84c, #2f6834);
+  transform: translateX(-50%);
+}
+.bush-sprout-stage b,
+.bush-sprout-stage em {
+  position: absolute;
+  z-index: 3;
+  width: 31px;
+  height: 19px;
+  border-radius: 100% 12% 100% 12%;
+  background: linear-gradient(145deg, #8fc85e, #4b9645);
+  box-shadow: inset 3px 3px 0 rgba(235, 255, 198, .18);
+}
+.bush-sprout-stage b {
+  top: 22px;
+  left: 11px;
+  transform: rotate(20deg);
+}
+.bush-sprout-stage em {
+  top: 11px;
+  right: 11px;
+  transform: scaleX(-1) rotate(17deg);
+}
+
+.bush-stage-animation.is-growing .bush-canopy {
+  filter: saturate(.9) drop-shadow(0 7px 7px rgba(31, 70, 30, .13));
+}
+.bush-stage-animation.is-blooming .bush-canopy,
+.bush-stage-animation.is-ready .bush-canopy {
+  filter: saturate(1.08) drop-shadow(0 9px 9px rgba(31, 70, 30, .17));
+}
+.bush-stage-animation.is-growing .bush-species-picture {
+  transform: translateX(-50%) scale(.88);
+  opacity: .88;
+}
+.bush-stage-animation.is-blooming .bush-species-picture,
+.bush-stage-animation.is-ready .bush-species-picture {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+}
+
+.bush-bloom-layer {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  z-index: 7;
+  width: 110px;
+  height: 67px;
+  transform: translateX(-50%) scale(var(--bush-growth-scale, 1));
+  transform-origin: center bottom;
+}
+.bush-bloom-layer i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border: 2px solid rgba(255, 255, 255, .72);
+  border-radius: 50% 42% 50% 45%;
+  background: radial-gradient(circle at 50% 52%, #f2ba44 0 20%, #ffe7a4 21% 38%, #fff7d5 39% 100%);
+  box-shadow: 0 3px 5px rgba(52, 67, 32, .16);
+}
+.bush-bloom-layer i:nth-child(1) { top: 8px; left: 27px; }
+.bush-bloom-layer i:nth-child(2) { top: 2px; right: 28px; transform: scale(.8); }
+.bush-bloom-layer i:nth-child(3) { top: 28px; left: 7px; transform: scale(.72); }
+.bush-bloom-layer i:nth-child(4) { top: 31px; right: 8px; }
+.bush-bloom-layer i:nth-child(5) { bottom: 3px; left: 36px; transform: scale(.82); }
+.bush-bloom-layer i:nth-child(6) { right: 34px; bottom: 1px; transform: scale(.68); }
+.bush-stage-animation.is-ready .bush-bloom-layer i {
+  background: radial-gradient(circle at 50% 52%, #efad35 0 22%, #ffe09a 23% 42%, #f8f1c1 43% 100%);
+  opacity: .78;
+}
+
+.bush-ready-sparkles {
+  position: absolute;
+  inset: 16px 20% 39px;
+  z-index: 10;
+}
+.bush-ready-sparkles i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transform: rotate(45deg) scale(.35);
+  animation: bush-ready-sparkle 1.9s ease-in-out infinite;
+}
+.bush-ready-sparkles i::before,
+.bush-ready-sparkles i::after {
+  position: absolute;
+  border-radius: 999px;
+  background: #fff7a9;
+  box-shadow: 0 0 8px rgba(248, 245, 123, .72);
+  content: '';
+}
+.bush-ready-sparkles i::before { top: 0; left: 5px; width: 2px; height: 12px; }
+.bush-ready-sparkles i::after { top: 5px; left: 0; width: 12px; height: 2px; }
+.bush-ready-sparkles i:nth-child(1) { top: 3px; left: 4px; }
+.bush-ready-sparkles i:nth-child(2) { top: 20px; right: 0; animation-delay: .42s; }
+.bush-ready-sparkles i:nth-child(3) { bottom: 3px; left: 18px; animation-delay: .84s; }
+.bush-ready-sparkles i:nth-child(4) { top: 1px; right: 25px; animation-delay: 1.2s; }
+
+.bush-plot.is-ready .bush-stage-animation {
+  animation: bush-ready-bounce 2.35s ease-in-out infinite;
+}
+.bush-plot.is-ready .bush-fruit-button {
+  box-shadow: 0 6px 12px rgba(35, 64, 32, .24), 0 0 0 4px rgba(237, 248, 128, .14);
+}
+
+.bush-growth-status {
+  position: absolute;
+  top: 35px;
+  right: 13px;
+  z-index: 11;
+  display: inline-flex;
+  max-width: 102px;
+  min-height: 20px;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  padding: 3px 7px;
+  border: 1px solid rgba(64, 89, 47, .12);
+  border-radius: 999px;
+  color: #53614f;
+  background: rgba(255, 251, 228, .84);
+  box-shadow: 0 4px 7px rgba(44, 70, 36, .09);
+  font-size: 6px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bush-growth-status.is-ready {
+  color: #385b2d;
+  background: rgba(242, 250, 166, .94);
+}
+.bush-growth-status.is-seed,
+.bush-growth-status.is-sprout {
+  color: #65573e;
+  background: rgba(255, 244, 208, .9);
+}
+
+.bush-stage-steps {
+  position: absolute;
+  right: 18px;
+  bottom: 66px;
+  left: 18px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.bush-stage-steps i {
+  display: block;
+  width: 13px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(39, 76, 42, .17);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+.bush-stage-steps i.is-complete {
+  background: linear-gradient(90deg, #76ad50, #d4e86d);
+}
+.bush-plot.is-ready .bush-stage-steps i.is-complete {
+  background: linear-gradient(90deg, #739f3e, #edf57c);
+}
+
+.bush-plot.is-thirsty .bush-soil {
+  border-color: rgba(102, 66, 36, .3);
+  background:
+    radial-gradient(circle at 25% 30%, rgba(236, 194, 124, .6) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 64% 22%, rgba(236, 194, 124, .44) 0 2px, transparent 2.5px),
+    linear-gradient(180deg, #a46f43, #6a422b);
+  filter: saturate(.8) brightness(1.05);
+}
+.bush-plot.is-thirsty .bush-soil::before,
+.bush-plot.is-thirsty .bush-soil::after {
+  position: absolute;
+  z-index: 2;
+  width: 27px;
+  height: 16px;
+  opacity: .48;
+  background:
+    linear-gradient(54deg, transparent 0 43%, #4f3426 44% 51%, transparent 52% 100%),
+    linear-gradient(118deg, transparent 0 46%, #4f3426 47% 53%, transparent 54% 100%);
+  content: '';
+}
+.bush-plot.is-thirsty .bush-soil::before { top: 13px; left: 27%; transform: rotate(-7deg); }
+.bush-plot.is-thirsty .bush-soil::after { top: 17px; right: 24%; transform: scale(.78) rotate(12deg); }
+.bush-plot.is-ready .bush-soil {
+  filter: saturate(1.05);
+}
+
+@keyframes bush-ready-bounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-4px) rotate(-.5deg); }
+  62% { transform: translateY(-2px) rotate(.5deg); }
+}
+@keyframes bush-ready-sparkle {
+  0%, 24%, 100% { opacity: 0; transform: rotate(45deg) scale(.35); }
+  42%, 65% { opacity: 1; transform: rotate(45deg) scale(1); }
+}
+
+@media (max-width: 900px) {
+  .bush-growth-status { top: 31px; right: 8px; max-width: 84px; padding-inline: 5px; }
+  .bush-stage-steps { right: 12px; bottom: 57px; left: 12px; gap: 3px; }
+  .bush-stage-steps i { width: 10px; height: 3px; }
+  .bush-seed-stage { top: 41px; transform: translateX(-50%) scale(.84); }
+  .bush-sprout-stage { top: 28px; transform: translateX(-50%) scale(.82); }
+  .bush-bloom-layer { top: 25px; transform: translateX(-50%) scale(.83); }
+}
+
+@media (max-width: 640px) {
+  .bush-growth-status { top: 25px; right: 5px; max-width: 66px; min-height: 16px; gap: 2px; padding: 2px 4px; font-size: 5px; }
+  .bush-growth-status svg { width: 7px; height: 7px; }
+  .bush-stage-label { max-width: 57px; padding: 3px 4px; }
+  .bush-stage-steps { right: 8px; bottom: 41px; left: 8px; gap: 2px; }
+  .bush-stage-steps i { width: 7px; height: 2px; }
+  .bush-seed-stage { top: 26px; transform: translateX(-50%) scale(.62); }
+  .bush-sprout-stage { top: 18px; transform: translateX(-50%) scale(.58); }
+  .bush-bloom-layer { top: 18px; transform: translateX(-50%) scale(.64); }
+  .bush-ready-sparkles { inset: 10px 12% 28px; transform: scale(.72); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bush-plot.is-ready .bush-stage-animation,
+  .bush-ready-sparkles i {
+    animation: none !important;
+  }
+  .bush-ready-sparkles i { opacity: .72; transform: rotate(45deg) scale(.75); }
+}

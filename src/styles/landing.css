@@ -1,0 +1,28 @@
+/*
+ * Florivow public landing stylesheet manifest — 1.65.2 layout-isolation patch.
+ *
+ * Keep public-surface cascade order explicit in one place. LandingPage imports
+ * only this manifest so future visual ownership changes do not require editing
+ * the React component.
+ */
+@import './landing-foundation.css';
+@import './landing-editorial.css';
+@import './landing-design-system.css';
+@import './landing-components.css';
+@import './landing-performance.css';
+@import './landing-cinematic-consistency.css';
+@import './landing-scroll-effects.css';
+@import './landing-phase4-product-preview.css';
+@import './landing-phase20-refined-sections.css';
+@import './landing-phase42-video-performance.css';
+@import './landing-phase45-2-scroll-performance.css';
+@import './brand-consistency.css';
+@import './phase75-accessibility.css';
+@import './typography-system.css';
+@import './landing-phase92-smooth-motion.css';
+@import './phase94-reference-redesign.css';
+@import './phase95-botanical-controls-typography.css';
+@import './phase96-expert-glass-redesign.css';
+@import './phase97-mobile-icons-produce-motion.css';
+@import './landing-media-refresh.css';
+@import './landing-reference-160.css';

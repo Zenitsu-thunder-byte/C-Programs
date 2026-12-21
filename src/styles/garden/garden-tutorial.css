@@ -1,0 +1,290 @@
+/* Phase 70 — guided first-time garden tour */
+.garden-window {
+  position: relative;
+}
+
+.garden-guided-tour {
+  position: absolute;
+  z-index: 70;
+  top: 78px;
+  left: 50%;
+  display: grid;
+  width: min(680px, calc(100% - 220px));
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 13px;
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 20px;
+  color: #173b2c;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .91), rgba(239, 248, 227, .84)),
+    rgba(250, 252, 244, .78);
+  box-shadow:
+    0 18px 50px rgba(26, 58, 38, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .95);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  transform: translateX(-50%);
+}
+
+.garden-guided-tour-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(59, 111, 70, .16);
+  border-radius: 14px;
+  color: #315f38;
+  background: linear-gradient(145deg, #eef8d5, #d8edb1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+
+.garden-guided-tour-copy {
+  min-width: 0;
+}
+
+.garden-guided-tour-copy > small {
+  display: block;
+  color: #6f7f62;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.garden-guided-tour-copy > b {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.15;
+}
+
+.garden-guided-tour-copy > p {
+  margin: 3px 0 0;
+  color: #586b5d;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.garden-guided-tour-progress {
+  display: flex;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.garden-guided-tour-progress i {
+  display: block;
+  width: 18px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(67, 94, 68, .15);
+}
+
+.garden-guided-tour-progress i.is-active {
+  background: linear-gradient(90deg, #5d9744, #a9ce5d);
+}
+
+.garden-guided-tour-actions {
+  display: flex;
+  min-width: 116px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.garden-guided-tour-actions button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 11px;
+  font-size: 9px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.garden-guided-tour-actions .is-primary {
+  padding: 7px 10px;
+  color: #fff;
+  background: linear-gradient(180deg, #4f8241, #356532);
+  box-shadow: 0 8px 18px rgba(41, 89, 46, .2);
+}
+
+.garden-guided-tour-actions .is-primary:hover {
+  transform: translateY(-1px);
+}
+
+.garden-guided-tour-actions .is-skip {
+  min-height: 28px;
+  color: #657260;
+  background: transparent;
+}
+
+.garden-guided-tour-actions .is-skip:hover {
+  color: #294f31;
+  background: rgba(78, 116, 65, .08);
+}
+
+.garden-window.has-guided-tour .bush-plot.is-tutorial-target {
+  z-index: 26;
+}
+
+.bush-plot.is-tutorial-target::after {
+  position: absolute;
+  z-index: 30;
+  inset: -7px;
+  border: 3px solid rgba(248, 255, 190, .95);
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 5px rgba(85, 151, 73, .32),
+    0 0 30px rgba(225, 246, 132, .78);
+  content: '';
+  pointer-events: none;
+  animation: garden-tutorial-target-pulse 1.45s ease-in-out infinite;
+}
+
+.bush-action-button.is-tutorial-target,
+.garden-seed-picker-grid > button.is-tutorial-target,
+.bush-fruit-button.is-tutorial-target {
+  position: relative;
+  z-index: 42;
+  outline: 3px solid rgba(245, 255, 177, .96);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 6px rgba(70, 132, 63, .28),
+    0 12px 30px rgba(45, 88, 48, .3) !important;
+  animation: garden-tutorial-control-pulse 1.35s ease-in-out infinite;
+}
+
+.garden-seed-picker-grid > button.is-tutorial-target::before {
+  position: absolute;
+  z-index: 4;
+  top: 8px;
+  right: 8px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  color: #21452b;
+  background: #eff9b8;
+  box-shadow: 0 4px 12px rgba(33, 69, 43, .18);
+  content: 'Good first choice';
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.garden-guide-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.garden-tour-restart,
+.garden-guide-toggle {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border: 1px solid rgba(54, 101, 59, .14);
+  border-radius: 999px;
+  color: #42634a;
+  background: rgba(241, 248, 229, .8);
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.garden-tour-restart:hover,
+.garden-guide-toggle:hover,
+.garden-guide-toggle.is-active {
+  color: #21462a;
+  background: #e4f1c9;
+}
+
+@keyframes garden-tutorial-target-pulse {
+  0%, 100% { opacity: .72; transform: scale(.985); }
+  50% { opacity: 1; transform: scale(1.025); }
+}
+
+@keyframes garden-tutorial-control-pulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.02); }
+}
+
+@media (max-width: 1100px) {
+  .garden-guided-tour {
+    top: 72px;
+    width: min(580px, calc(100% - 90px));
+  }
+}
+
+@media (max-width: 760px) {
+  .garden-guided-tour {
+    top: 64px;
+    width: calc(100% - 24px);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 9px;
+    padding: 9px 10px;
+    border-radius: 17px;
+  }
+
+  .garden-guided-tour-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+
+  .garden-guided-tour-copy > b {
+    font-size: 14px;
+  }
+
+  .garden-guided-tour-copy > p {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 9px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .garden-guided-tour-actions {
+    grid-column: 1 / -1;
+    min-width: 0;
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .garden-guided-tour-actions button {
+    min-height: 32px;
+  }
+
+  .garden-guided-tour-actions .is-skip {
+    order: -1;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 761px) {
+  .garden-guided-tour {
+    top: 66px;
+    padding-block: 8px;
+  }
+
+  .garden-guided-tour-copy > p {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bush-plot.is-tutorial-target::after,
+  .bush-action-button.is-tutorial-target,
+  .garden-seed-picker-grid > button.is-tutorial-target,
+  .bush-fruit-button.is-tutorial-target {
+    animation: none !important;
+  }
+}

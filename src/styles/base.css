@@ -1,0 +1,148 @@
+:root {
+  --font-ui: "Manrope", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-serif: var(--font-display);
+  color: #14261a;
+  background: #fbf9f3;
+  font-family: var(--font-ui);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  /* clip avoids a scroll container that breaks position:sticky */
+  overflow-x: clip;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(168, 224, 108, 0.14), transparent 34%),
+    radial-gradient(circle at 88% 6%, rgba(61, 148, 92, 0.1), transparent 30%),
+    #fbf9f3;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(141, 187, 119, 0.85);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #1a1918;
+  background: rgba(141, 187, 119, 0.32);
+}
+
+.font-serif {
+  font-family: var(--font-display);
+}
+
+.font-plex {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .lumora-growth-hero.is-scrub {
+    height: auto;
+    min-height: 100svh;
+  }
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 10000;
+  transform: translateY(-180%);
+  border-radius: 999px;
+  background: #102117;
+  color: #fff;
+  padding: .8rem 1.1rem;
+  font-weight: 800;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .24);
+  transition: transform .18s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+[tabindex]:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="switch"]:focus-visible {
+  outline: 3px solid rgba(141, 187, 119, 0.9);
+  outline-offset: 3px;
+}
+
+[role="dialog"][tabindex="-1"]:focus {
+  outline: none;
+}
+
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Release 1.66 — installed/native product-surface baseline */
+html[data-florivow-surface='app'],
+html[data-florivow-surface='app'] body,
+body.florivow-app-surface {
+  min-height: 100%;
+  min-height: 100dvh;
+  background: #f3f6e8;
+  overscroll-behavior-y: none;
+}
+
+html[data-florivow-surface='app'] body {
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+@supports (padding: max(0px)) {
+  html[data-florivow-surface='app'] .app-chunk-loader {
+    padding-top: max(24px, env(safe-area-inset-top));
+    padding-right: max(24px, env(safe-area-inset-right));
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    padding-left: max(24px, env(safe-area-inset-left));
+  }
+}

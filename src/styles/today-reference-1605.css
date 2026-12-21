@@ -1,0 +1,588 @@
+/* ================================================================
+   Florivow 1.60.5 — authenticated Today reference composition
+   Uses the existing Today primitives and real project artwork; no new
+   duplicate component system is introduced.
+   ================================================================ */
+
+/* The Today header becomes a warm editorial hero instead of a generic bar. */
+.lumora-workspace .today-hero-topbar {
+  position: relative;
+  top: auto;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(43, 78, 49, .11);
+  background-color: #f4f0e5;
+  background-image:
+    linear-gradient(90deg, rgba(249,247,239,.99) 0%, rgba(249,247,239,.97) 38%, rgba(249,247,239,.79) 56%, rgba(249,247,239,.3) 79%, rgba(249,247,239,.12) 100%),
+    url('/system-card-sprout.jpg');
+  background-repeat: no-repeat;
+  background-position: center, right 47%;
+  background-size: 100% 100%, min(64rem, 66%) auto;
+  box-shadow: inset 0 -1px rgba(255,255,255,.86);
+  backdrop-filter: none;
+}
+
+.lumora-workspace .today-hero-topbar::after {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 10%, rgba(255, 241, 179, .28), transparent 18rem),
+    linear-gradient(180deg, transparent 62%, rgba(247,244,235,.48));
+  content: "";
+  pointer-events: none;
+}
+
+.lumora-workspace .today-hero-topbar .lumora-topbar-inner {
+  position: relative;
+  z-index: 1;
+  min-height: 12.1rem;
+  padding-top: 2rem;
+  padding-bottom: 2.1rem;
+  align-items: flex-end;
+}
+
+.lumora-workspace .today-hero-topbar .dashboard-heading-block {
+  max-width: min(46rem, 61%);
+}
+
+.lumora-workspace .today-hero-topbar .lumora-kicker {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  color: #214e31;
+  font-size: .98rem;
+  font-weight: 720;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.lumora-workspace .today-hero-topbar .lumora-kicker::before {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  background: currentColor;
+  content: "";
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 20h10'/%3E%3Cpath d='M10 20c5.5-2.5.8-6.4 3-10'/%3E%3Cpath d='M9.5 9.4c1.3.2 2.4 1.1 3 2.3-2.5.6-4.8-.4-5.5-2.7.8.1 1.7.2 2.5.4Z'/%3E%3Cpath d='M14.1 6c-1 .7-1.5 1.8-1.5 3.1 2.2-.1 3.8-1.4 4.4-3.5-1 .1-2 .2-2.9.4Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 20h10'/%3E%3Cpath d='M10 20c5.5-2.5.8-6.4 3-10'/%3E%3Cpath d='M9.5 9.4c1.3.2 2.4 1.1 3 2.3-2.5.6-4.8-.4-5.5-2.7.8.1 1.7.2 2.5.4Z'/%3E%3Cpath d='M14.1 6c-1 .7-1.5 1.8-1.5 3.1 2.2-.1 3.8-1.4 4.4-3.5-1 .1-2 .2-2.9.4Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.lumora-workspace .today-hero-topbar .lumora-page-title {
+  max-width: 15ch;
+  margin-top: .65rem;
+  color: #0d291a;
+  font-family: var(--font-ui);
+  font-size: clamp(2.45rem, 3.8vw, 4.25rem);
+  font-weight: 720;
+  letter-spacing: -.06em;
+  line-height: .96;
+  text-shadow: 0 1px rgba(255,255,255,.45);
+}
+
+.lumora-workspace .today-hero-topbar .lumora-page-subtitle {
+  max-width: 31rem;
+  margin-top: .85rem;
+  color: #536258;
+  font-size: .96rem;
+  font-weight: 510;
+  line-height: 1.5;
+}
+
+.lumora-workspace .today-hero-topbar .resource-row {
+  max-width: 29rem;
+  align-self: flex-end;
+  gap: .45rem;
+}
+
+.lumora-workspace .today-hero-topbar .resource-chip {
+  min-width: 6.25rem;
+  min-height: 4rem;
+  padding: .55rem .7rem;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 1rem;
+  background: rgba(252,250,244,.82);
+  box-shadow: 0 .75rem 2rem rgba(38, 61, 38, .09), inset 0 1px rgba(255,255,255,.82);
+  -webkit-backdrop-filter: blur(14px) saturate(1.08);
+  backdrop-filter: blur(14px) saturate(1.08);
+}
+
+.lumora-workspace .today-hero-topbar .resource-value {
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.lumora-workspace .today-hero-topbar .resource-label {
+  color: #68736b;
+  font-size: .62rem;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+.today-create-account {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .7rem 1rem;
+  border: 1px solid rgba(220,240,205,.22);
+  border-radius: 1rem;
+  color: #f6fff0;
+  background: linear-gradient(145deg, #0b2c1c, #174d2c);
+  box-shadow: 0 .65rem 1.7rem rgba(13,42,25,.18), inset 0 1px rgba(255,255,255,.08);
+  font-size: .77rem;
+  font-weight: 720;
+  white-space: nowrap;
+}
+
+.today-create-account:hover { transform: translateY(-1px); background: linear-gradient(145deg, #0c3520, #1a5831); }
+
+/* Tabs sit like a single product switcher attached to the hero. */
+.today-dashboard > .workspace-section-tabs {
+  position: relative;
+  z-index: 5;
+  min-height: 4.3rem;
+  margin-top: -1.8rem;
+  padding: .38rem;
+  border: 1px solid rgba(51,85,55,.08);
+  border-radius: 1.25rem;
+  background: rgba(252,251,246,.93);
+  box-shadow: 0 .9rem 2.4rem rgba(32,61,38,.11), inset 0 1px rgba(255,255,255,.9);
+  -webkit-backdrop-filter: blur(16px) saturate(1.04);
+  backdrop-filter: blur(16px) saturate(1.04);
+}
+
+.today-dashboard > .workspace-section-tabs .workspace-section-tab {
+  min-height: 3.5rem;
+  border-radius: 1rem;
+}
+
+.today-dashboard > .workspace-section-tabs .workspace-section-tab.is-active {
+  color: #fff;
+  background: linear-gradient(145deg, #0d341f, #174d2c);
+  box-shadow: 0 .65rem 1.6rem rgba(17,62,34,.18);
+}
+
+.today-dashboard > .workspace-section-tabs .workspace-section-tab.is-active > span {
+  color: #173824;
+  background: #eef4df;
+}
+
+/* Reference dashboard overview: glance + focus + living garden. */
+.today-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(13.2rem, .7fr) minmax(31rem, 1.78fr) minmax(17.5rem, .92fr);
+  gap: .9rem;
+  align-items: stretch;
+}
+
+.today-at-glance-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 19rem;
+  grid-template-rows: auto 1fr auto;
+  gap: .9rem;
+  overflow: hidden;
+  padding: 1.35rem;
+  border: 1px solid rgba(55,91,57,.09);
+  border-radius: 1.45rem;
+  color: #173322;
+  background:
+    radial-gradient(circle at 82% 78%, rgba(129,179,92,.22), transparent 10rem),
+    linear-gradient(150deg, #fbfaf4 8%, #eff5df 100%);
+  box-shadow: 0 1rem 2.5rem rgba(30, 61, 35, .08), inset 0 1px rgba(255,255,255,.92);
+}
+
+.today-at-glance-card::after {
+  position: absolute;
+  right: -2.4rem;
+  bottom: 2.8rem;
+  width: 11rem;
+  height: 7.4rem;
+  opacity: .12;
+  background: url('/system-card-sprout.jpg') center 60%/cover no-repeat;
+  border-radius: 50% 0 0 50%;
+  content: "";
+  filter: saturate(.85);
+  pointer-events: none;
+}
+
+.today-at-glance-copy { position: relative; z-index: 1; }
+.today-at-glance-copy > small {
+  color: #37704b;
+  font-size: .65rem;
+  font-weight: 820;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.today-at-glance-copy h2 {
+  max-width: 14ch;
+  margin: 1rem 0 0;
+  color: #173322;
+  font-family: var(--font-ui);
+  font-size: clamp(1.45rem, 2vw, 2.15rem);
+  font-weight: 720;
+  letter-spacing: -.045em;
+  line-height: 1.02;
+}
+.today-at-glance-copy p {
+  max-width: 24rem;
+  margin: 1rem 0 0;
+  color: #68756a;
+  font-size: .79rem;
+  line-height: 1.65;
+}
+.today-at-glance-visual {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 8rem;
+  height: 8rem;
+  align-self: end;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  border-radius: 999px;
+  background: conic-gradient(#58a552 0 var(--today-vitality), rgba(72,112,65,.12) var(--today-vitality) 100%);
+  box-shadow: inset 0 0 0 .75rem rgba(251,252,245,.9), 0 .8rem 1.6rem rgba(48,93,46,.08);
+}
+.today-at-glance-visual::before {
+  position: absolute;
+  inset: 1.15rem;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 36%, #fbfff6, #e7f1d8);
+  content: "";
+}
+.today-at-glance-visual > span,
+.today-at-glance-visual > div { position: relative; z-index: 1; }
+.today-at-glance-visual > span { display: grid; color: #34733f; place-items: center; }
+.today-at-glance-visual > div { display: none; }
+.today-at-glance-card > button {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  width: max-content;
+  min-height: 2.85rem;
+  align-items: center;
+  gap: .45rem;
+  padding: .7rem .9rem;
+  border-radius: .9rem;
+  color: #f8fff4;
+  background: linear-gradient(145deg, #113b24, #174d2c);
+  box-shadow: 0 .65rem 1.4rem rgba(18,58,31,.16);
+  font-size: .73rem;
+  font-weight: 730;
+}
+.today-at-glance-card > button svg:last-child { margin-left: .1rem; }
+
+/* The focus card becomes a bright utility panel like the supplied reference. */
+.today-focus-card {
+  min-height: 19rem;
+  grid-template-columns: minmax(8.3rem, .72fr) minmax(11.5rem, 1.1fr) minmax(9.5rem, .75fr);
+  gap: .85rem;
+  align-items: stretch;
+  padding: .85rem;
+  border: 1px solid rgba(45,78,51,.09);
+  border-radius: 1.45rem;
+  color: #173322;
+  background: rgba(255,254,249,.97);
+  box-shadow: 0 1rem 2.6rem rgba(31,61,36,.08), inset 0 1px rgba(255,255,255,.92);
+}
+.today-focus-card::before,
+.today-focus-card::after { display: none; }
+.today-focus-photo {
+  min-height: 17.25rem;
+  max-height: none;
+  border: 0;
+  border-radius: 1.05rem;
+  box-shadow: 0 .7rem 1.7rem rgba(26,53,31,.12);
+}
+.today-focus-photo::after { inset: 56% 0 0; }
+.today-focus-photo figcaption { right: .8rem; bottom: .75rem; left: .8rem; }
+.today-focus-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: .55rem .15rem;
+}
+.today-focus-kicker {
+  color: #5d6d61;
+  font-size: .62rem;
+  letter-spacing: .11em;
+}
+.today-focus-kicker svg { color: #2f7344; }
+.today-focus-card h2 {
+  display: block;
+  max-width: 16ch;
+  margin-top: .75rem;
+  color: #152f20;
+  font-family: var(--font-ui);
+  font-size: clamp(1.65rem, 2.3vw, 2.55rem);
+  font-weight: 730;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+.today-focus-card h2 .today-focus-emoji { display: none; }
+.today-focus-card > .today-focus-copy > p {
+  max-width: 29rem;
+  margin-top: .7rem;
+  color: #657167;
+  font-size: .75rem;
+  line-height: 1.55;
+}
+.today-focus-action {
+  min-height: 2.75rem;
+  margin-top: .85rem;
+  padding: .66rem .9rem;
+  border-radius: .8rem;
+  color: #fff;
+  background: linear-gradient(145deg, #0f3822, #19532f);
+  box-shadow: 0 .55rem 1.3rem rgba(21,72,39,.16);
+  font-size: .72rem;
+}
+.today-focus-action:hover { color: #fff; background: linear-gradient(145deg, #123f27, #1d6036); }
+.today-focus-summary {
+  display: flex;
+  width: 100%;
+  gap: .35rem;
+  margin-top: auto;
+  padding-top: .75rem;
+  border-top: 1px solid rgba(49,82,53,.08);
+}
+.today-focus-summary span {
+  min-height: 0;
+  padding: .1rem .18rem;
+  border: 0;
+  border-radius: 0;
+  color: #788279;
+  background: transparent;
+  font-size: .6rem;
+}
+.today-focus-summary svg { color: #4f8b55; }
+.today-focus-summary b { color: #25432d; }
+.today-focus-reward-preview {
+  width: 100%;
+  margin-top: .45rem;
+  color: #607066;
+}
+.today-focus-reward-preview span { color: #456d4e; }
+.today-focus-reward-preview small { display: none; }
+.today-focus-progress {
+  min-width: 0;
+  align-content: center;
+  justify-items: stretch;
+  padding: .55rem;
+  border-left: 1px solid rgba(48,82,52,.08);
+  text-align: left;
+}
+.today-focus-plan-list { width: 100%; gap: .38rem; }
+.today-focus-plan-list::before {
+  display: block;
+  margin: 0 0 .2rem .15rem;
+  color: #6c786f;
+  content: "Up next";
+  font-size: .58rem;
+  font-weight: 820;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.today-focus-plan-list > button {
+  min-height: 3.35rem;
+  grid-template-columns: 1.65rem minmax(0,1fr) auto;
+  padding: .55rem;
+  border: 1px solid transparent;
+  border-radius: .85rem;
+  background: rgba(242,246,234,.78);
+}
+.today-focus-plan-list > button > span {
+  width: 1.65rem;
+  height: 1.65rem;
+  color: #48664c;
+  background: #e2ead3;
+}
+.today-focus-plan-list b { color: #304334; font-size: .68rem; }
+.today-focus-plan-list small { font-size: .56rem; }
+
+/* The garden preview gets the airy blue/green panel hierarchy from the target. */
+.today-garden-preview {
+  min-height: 19rem;
+  border: 1px solid rgba(60,108,67,.1);
+  border-radius: 1.45rem;
+  background:
+    linear-gradient(180deg, rgba(218,241,249,.96) 0%, rgba(229,244,226,.94) 48%, rgba(117,172,79,.96) 100%);
+  box-shadow: 0 1rem 2.5rem rgba(35,77,41,.09), inset 0 1px rgba(255,255,255,.88);
+}
+.today-garden-preview header { padding: 1rem 1rem .6rem; }
+.today-garden-preview header small { color: #2d8aa0; }
+.today-garden-preview header b { color: #173722; }
+.today-garden-preview header button {
+  min-height: 2.25rem;
+  padding: .5rem .7rem;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: .8rem;
+  color: #2d4d36;
+  background: rgba(255,255,255,.78);
+}
+.today-garden-preview-plots { gap: .55rem; padding: .45rem .75rem .7rem; }
+.today-garden-preview-plots > span {
+  min-height: 7.5rem;
+  border: 1px solid rgba(255,255,255,.34);
+  border-radius: 1.15rem;
+  background: linear-gradient(180deg, rgba(196,226,138,.72), rgba(81,137,52,.86));
+  box-shadow: inset 0 1px rgba(255,255,255,.35), 0 .5rem 1rem rgba(41,87,44,.1);
+}
+.today-garden-preview footer {
+  margin: 0 .65rem .65rem;
+  padding: .72rem .8rem;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: .85rem;
+  background: rgba(251,253,244,.9);
+}
+.today-garden-preview footer b { color: #29472f; }
+.today-garden-preview footer button { color: #2c643a; }
+
+/* All missions becomes one continuous visual grid rather than fragmented rows. */
+.today-missions-section {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1rem;
+  row-gap: .9rem;
+  padding-top: .45rem;
+}
+.today-section-head,
+.today-filter-row,
+.today-empty-state,
+.today-view-all-footer { grid-column: 1 / -1; }
+.today-section-head { margin-bottom: .05rem; }
+.today-section-head h2 {
+  margin-top: .35rem;
+  color: #14301f;
+  font-family: var(--font-ui);
+  font-size: clamp(2.25rem, 3vw, 3.4rem);
+  font-weight: 740;
+  letter-spacing: -.055em;
+  line-height: .96;
+}
+.today-section-head > div:first-child > p:last-child { max-width: 34rem; }
+.today-section-actions .lumora-primary-button,
+.today-view-toggle { border-radius: .85rem; }
+.today-filter-row { margin-top: -.1rem; }
+.today-filter-row button {
+  min-height: 2.35rem;
+  padding-inline: .95rem;
+  border-radius: 999px;
+  background: rgba(255,255,252,.88);
+}
+.today-period { display: contents; }
+.today-period > header { display: none; }
+.today-period > .today-mission-grid { display: contents; }
+.today-mission-card {
+  min-height: 21.6rem;
+  align-content: start;
+  border-radius: 1.25rem;
+  background: rgba(255,255,252,.98);
+  box-shadow: 0 .9rem 2rem rgba(31,61,36,.07);
+}
+.today-mission-card-main { border-radius: 1.2rem 1.2rem 0 0; }
+.today-mission-photo-wrap {
+  aspect-ratio: 1.72 / 1;
+  border-radius: 1.2rem 1.2rem 0 0;
+  background: #dfe8d8;
+}
+.today-mission-content { padding: .9rem .95rem .75rem; }
+.today-mission-tags span { background: #f8f8f2; }
+.today-mission-card h4 {
+  margin-top: .65rem;
+  color: #173422;
+  font-size: 1rem;
+  font-weight: 720;
+}
+.today-mission-note { min-height: 2.15rem; }
+.today-mission-actions { padding: .7rem .9rem .9rem; }
+.today-mission-action {
+  min-height: 2.75rem;
+  border-radius: .85rem;
+  background: linear-gradient(145deg, #16472b, #1b6236);
+}
+.today-mission-menu-trigger { border-radius: .85rem; }
+
+/* Sidebar vitality now stays consistent with the botanical navigation system. */
+.app-shell-lumora[data-page="today"] .sidebar-vitality-card {
+  overflow: hidden;
+}
+
+@media (max-width: 1180px) {
+  .today-overview-grid {
+    grid-template-columns: minmax(13rem, .72fr) minmax(0, 1.65fr);
+  }
+  .today-garden-preview { grid-column: 1 / -1; min-height: 16rem; }
+  .today-garden-preview-plots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .today-missions-section { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+@media (max-width: 900px) {
+  .lumora-workspace .today-hero-topbar {
+    background-image:
+      linear-gradient(90deg, rgba(249,247,239,.98), rgba(249,247,239,.85)),
+      url('/system-card-sprout.jpg');
+    background-position: center, 78% 55%;
+    background-size: 100% 100%, cover;
+  }
+  .lumora-workspace .today-hero-topbar .lumora-topbar-inner {
+    min-height: 0 !important;
+    padding-top: 1.45rem !important;
+    padding-bottom: 2.4rem !important;
+  }
+  .lumora-workspace .today-hero-topbar .dashboard-heading-block { max-width: 100%; }
+  .lumora-workspace .today-hero-topbar .lumora-page-title {
+    max-width: 16ch;
+    font-size: clamp(2rem, 7.5vw, 3.35rem) !important;
+  }
+  .lumora-workspace .today-hero-topbar .lumora-page-subtitle { font-size: .85rem !important; }
+  .lumora-workspace .today-hero-topbar .resource-row { max-width: none; }
+  .today-dashboard > .workspace-section-tabs { margin-top: -1.7rem; }
+  .today-overview-grid { grid-template-columns: 1fr; }
+  .today-at-glance-card { min-height: 16.5rem; }
+  .today-focus-card { grid-template-columns: minmax(9rem, .65fr) minmax(0,1.35fr); }
+  .today-focus-progress { grid-column: 1 / -1; border-top: 1px solid rgba(48,82,52,.08); border-left: 0; }
+  .today-focus-plan-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .today-missions-section { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media (max-width: 640px) {
+  .lumora-workspace .today-hero-topbar .lumora-topbar-inner {
+    padding: 1.1rem 1rem 2.2rem !important;
+  }
+  .lumora-workspace .today-hero-topbar .lumora-kicker { font-size: .84rem; }
+  .lumora-workspace .today-hero-topbar .lumora-page-title { font-size: clamp(1.95rem, 10vw, 2.65rem) !important; }
+  .lumora-workspace .today-hero-topbar .resource-row { display: grid; width: 100%; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .lumora-workspace .today-hero-topbar .today-create-account { grid-column: 1 / -1; justify-self: start; }
+  .lumora-workspace .today-hero-topbar .resource-chip { min-width: 0; min-height: 3.7rem; }
+  .today-dashboard { padding-right: 1rem !important; padding-left: 1rem !important; }
+  .today-dashboard > .workspace-section-tabs { margin-top: -1.45rem; }
+  .today-dashboard > .workspace-section-tabs .workspace-section-tab { min-height: 3.35rem; }
+  .today-at-glance-card { min-height: 15rem; padding: 1.1rem; }
+  .today-at-glance-copy h2 { font-size: 1.5rem; }
+  .today-at-glance-visual { width: 6.6rem; height: 6.6rem; }
+  .today-focus-card { grid-template-columns: 1fr; min-height: 0; padding: .75rem; }
+  .today-focus-photo { min-height: 13rem; max-height: 15rem; }
+  .today-focus-copy { padding: .55rem; }
+  .today-focus-card h2 { font-size: 1.8rem; }
+  .today-focus-progress { grid-column: auto; padding: .65rem .5rem .35rem; }
+  .today-focus-plan-list { grid-template-columns: 1fr; }
+  .today-focus-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .today-focus-summary span { justify-content: center; }
+  .today-garden-preview { grid-column: auto; min-height: 18rem; }
+  .today-missions-section { grid-template-columns: 1fr; }
+  .today-section-head { gap: .9rem; }
+  .today-section-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .today-section-head h2 { font-size: 2.15rem; }
+  .today-mission-card { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .today-create-account,
+  .today-at-glance-card > button { transition: none; }
+}
